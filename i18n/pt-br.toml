@@ -1,0 +1,155 @@
+[frank-lessons]
+other = "Lições"
+
+[frank-stories]
+other = "Histórias"
+
+[frank-words]
+other = "Minhas palavras"
+
+[frank-nav]
+other = "Navegação principal"
+
+[frank-browse]
+other = "Explorar"
+
+[frank-browse-all]
+other = "Explorar todas as páginas"
+
+[frank-home]
+other = "Início"
+
+[frank-jump-stories]
+other = "Ir para as histórias"
+
+[frank-level-first-stories]
+other = "Primeiras histórias"
+
+[frank-level-growing-readers]
+other = "Para quem já lê um pouco"
+
+[frank-level-longer-tales]
+other = "Contos mais longos"
+
+[frank-reading-room]
+other = "Sala de leitura em coreano"
+
+[frank-hero-title]
+other = "Leia em coreano,"
+
+[frank-hero-title-end]
+other = "uma palavra de cada vez."
+
+[frank-hero-intro]
+other = "Já reconhece as letras? Comece com algumas palavras que aparecem no coreano do dia a dia e nas primeiras histórias."
+
+[frank-start-words]
+other = "Começar pelas primeiras palavras"
+
+[frank-hero-alt]
+other = "Uma aldeia coreana na encosta e um tigre saem das páginas de um livro aberto."
+
+[frank-path]
+other = "Seu caminho de leitura"
+
+[frank-hangul]
+other = "Hangul"
+
+[frank-hangul-desc]
+other = "Letras, blocos silábicos e seus sons."
+
+[frank-everyday]
+other = "Coreano do dia a dia"
+
+[frank-everyday-desc]
+other = "Cumprimentos, contagem e palavras úteis em contexto."
+
+[frank-illustrated]
+other = "Histórias ilustradas"
+
+[frank-illustrated-desc]
+other = "Contos populares coreanos, das primeiras frases aos textos mais longos."
+
+[frank-first-story]
+other = "Primeira história"
+
+[frank-read-story]
+other = "Ler a história"
+
+[frank-guide]
+other = "Guia de estudo"
+
+[frank-in-lesson]
+other = "Nesta lição"
+
+[frank-reading-order]
+other = "Ordem de leitura"
+
+[frank-previous]
+other = "Anterior"
+
+[frank-next]
+other = "Próxima"
+
+[frank-start-hangul]
+other = "Começar pelo hangul"
+
+[frank-close-reference]
+other = "Fechar referência"
+
+[frank-source-article]
+other = "Artigo da fonte"
+
+[frank-original-source]
+other = "Visitar a fonte original"
+
+[frank-listen-passage]
+other = "Ouvir este trecho"
+
+[frank-translation]
+other = "Português"
+
+[frank-listen]
+other = "Ouvir"
+
+[frank-side-by-side]
+other = "Lado a lado"
+
+[frank-top-to-bottom]
+other = "De cima para baixo"
+
+[frank-final-below]
+other = "Consoante final embaixo"
+
+[frank-compass]
+other = "Pontos cardeais"
+
+[frank-color-mix]
+other = "Mistura de tintas"
+
+[frank-notebook-local]
+other = "As palavras ficam salvas neste navegador."
+
+[frank-notebook-instruction]
+other = "Toque em uma palavra em coreano em uma lição ou história e selecione"
+
+[frank-save-word]
+other = "Salvar palavra"
+
+[frank-find-word]
+other = "Buscar uma palavra salva"
+
+[frank-no-results]
+other = "Nenhuma palavra encontrada."
+
+[frank-enable-js]
+other = "Ative o JavaScript para usar o caderno de palavras."
+
+[skipToContent]
+other = "Ir para o conteúdo"
+
+[permalinkLabel]
+other = "Link para esta seção"
+
+[frank-page-missing]
+other = "Página não encontrada"

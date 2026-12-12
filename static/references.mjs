@@ -1,3 +1,5 @@
+import { ui } from './ui-language.mjs';
+
 const dialog = document.querySelector('#reference-dialog');
 
 if (dialog) {
@@ -27,7 +29,7 @@ if (dialog) {
       embedNote.textContent = link.dataset.embedNote ?? '';
       embedNote.hidden = !embedNote.textContent;
       if (embed) {
-        embedPublisher.textContent = link.dataset.embedPublisher + ' · Embedded source';
+        embedPublisher.textContent = link.dataset.embedPublisher + ' · ' + ui.embeddedSource;
         frame.title = link.dataset.embedPublisher + ' — ' + link.dataset.reference;
         frame.src = embed;
       }

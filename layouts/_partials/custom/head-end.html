@@ -3,3 +3,8 @@
 <script type="module" src="{{ "vocabulary.mjs" | relURL }}"></script>
 <script type="module" src="{{ "references.mjs" | relURL }}"></script>
 <script type="module" src="{{ "browse.mjs" | relURL }}"></script>
+{{ if .IsTranslated }}
+  {{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{ end }}
+{{ end }}

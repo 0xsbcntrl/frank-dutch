@@ -1,6 +1,6 @@
 # Frank Korean
 
-[Open Frank Korean](https://akitaonrails.github.io/frank-korean/)
+[Open Frank Korean](https://akitaonrails.github.io/frank-korean/) · [Português (Brasil)](https://akitaonrails.github.io/frank-korean/pt-br/)
 
 I made this for the point where I could sound out Hangul slowly and still had to look up almost every word. It’s a place to learn enough Korean to read a short story, then come back for another one.
 
@@ -10,7 +10,7 @@ I made this for the point where I could sound out Hangul slowly and still had to
 - [The tiger and the dried persimmon](https://akitaonrails.github.io/frank-korean/stories/persimmon/) is the first illustrated story. Read a passage, play the Korean audio at a study pace, and open the English when you get stuck.
 - [Hangul](https://akitaonrails.github.io/frank-korean/lessons/hangul/) covers syllable blocks, tricky sounds, and what changes when consonants meet. Use **Browse** at the top of the site to jump to any lesson or story.
 
-Under **In use**, you’ll find a couple of short examples for the word, each with English and its own audio. Save a word from its popup and you’ll see it highlighted when it comes up again, including forms like **집에**. [My words](https://akitaonrails.github.io/frank-korean/vocabulary/) lets you look it up or try recalling the meaning before revealing it. Your list stays in this browser. Clearing the site’s browser data clears the list.
+Under **In use**, you’ll find a couple of short examples for the word, each with English and its own audio. Save a word from its popup and you’ll see it highlighted when it comes up again, including forms like **집에**. [My words](https://akitaonrails.github.io/frank-korean/vocabulary/) lets you look it up or try recalling the meaning before revealing it. English and Brazilian Portuguese share the same list in this browser. Use the language link at the top to switch on any lesson or story. Clearing the site’s browser data clears the list.
 
 ## Run it locally
 
@@ -34,6 +34,8 @@ python3 -m unittest discover -s tests
 Lessons live in `content/lessons` and use `sequence` for reading order. Stories live in `content/stories` and use `weight` for order and `age` and `level` for the reading bands. In a story scene, put the Korean lines above `---` and the matching English paragraphs below it.
 
 An inline word looks like `{{< w "집에" "at home" "집" >}}`. The last argument is the optional dictionary form used by My words. In examples and scenes, use `집에~집~at home|가요.~가다~go, polite`. A leading `*` marks a word to pay attention to.
+
+For Brazilian Portuguese, update the translations in `data/pt-br-translations.json` and run `python3 scripts/build-pt-br.py` to rebuild the localized pages and popups. Use `python3 scripts/build-pt-br.py --collect /tmp/frank-korean-strings.json` to export the current English strings. Interface labels are in `i18n/` and `static/ui-language.mjs`.
 
 For a reference, add the title, publisher, and a short note to `data/references.yaml`. Add `embed` and `embed_publisher` for a source that allows framing or a credited companion on the same topic.
 
@@ -64,6 +66,6 @@ Popup examples live in `static/word-examples.json`. To rebuild the catalog, run 
 
 The [research notes](docs/research.md) cover the decisions behind the Hangul lessons and graded reading. The illustrations were generated with Google Nano Banana 3. You’ll find them in `static/art` and the font licenses in `static/fonts`.
 
-Popup examples marked as dictionary-derived use the National Institute of Korean Language’s [Korean Learners’ Dictionary](https://krdict.korean.go.kr/eng/mainAction) under [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/). The selected dictionary excerpts and their adapted English translations are available under the same license. Some English glosses were drafted with a local translation model.
+Popup examples marked as dictionary-derived use the National Institute of Korean Language’s [Korean Learners’ Dictionary](https://krdict.korean.go.kr/eng/mainAction) under [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/). The selected dictionary excerpts and their adapted English and Brazilian Portuguese translations are available under the same license. Some English glosses were drafted with a local translation model.
 
 The audio is synthesized using [Mimic 3’s CC0 Korean voice](https://github.com/MycroftAI/mimic3-voices/tree/master/voices/ko_KO/kss_low) via Sherpa-ONNX. The [Korean Single Speaker Speech Dataset](https://www.kaggle.com/datasets/bryanpark/korean-single-speaker-speech-dataset) used to train it lists CC BY-NC-SA.

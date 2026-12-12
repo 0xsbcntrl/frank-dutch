@@ -1,0 +1,72 @@
+const portuguese = globalThis.document?.documentElement.lang.toLowerCase() === 'pt-br';
+
+const english = {
+  listen: 'Listen',
+  listenExample: 'Listen to example',
+  savedWord: 'saved word',
+  remove: 'Remove',
+  removed: word => 'Removed ' + word + '.',
+  storageUnavailable: 'Browser storage is unavailable. This change applies to this page only.',
+  showMeaning: 'Show meaning',
+  inUse: 'In use',
+  exampleCredit: 'Some examples are from the Korean Learners’ Dictionary.',
+  loadingExamples: 'Loading examples…',
+  noExamples: 'No examples for this entry yet.',
+  examplesUnavailable: 'Examples could not load. Reopen this word to try again.',
+  closeWord: 'Close word',
+  saveWord: 'Save word',
+  saved: 'Saved',
+  saveMeaning: 'Save this meaning',
+  added: 'Added to My words.',
+  audioLoading: 'Loading audio…',
+  audioUnavailable: 'Audio could not play. Try Listen again.',
+  embeddedSource: 'Embedded source',
+  meaningsUnavailable: 'Translations could not load. Reload the page to try again.',
+};
+
+const brazilian = {
+  listen: 'Ouvir',
+  listenExample: 'Ouvir exemplo',
+  savedWord: 'palavra salva',
+  remove: 'Remover',
+  removed: word => word + ' foi removida.',
+  storageUnavailable: 'O navegador bloqueou o armazenamento. A mudança vale só nesta página.',
+  showMeaning: 'Mostrar significado',
+  inUse: 'Exemplos de uso',
+  exampleCredit: 'Alguns exemplos vêm do Dicionário Coreano para Estudantes.',
+  loadingExamples: 'Carregando exemplos…',
+  noExamples: 'Ainda não há exemplos para esta palavra.',
+  examplesUnavailable: 'Não foi possível carregar os exemplos. Abra a palavra novamente para tentar de novo.',
+  closeWord: 'Fechar palavra',
+  saveWord: 'Salvar palavra',
+  saved: 'Salva',
+  saveMeaning: 'Salvar este significado',
+  added: 'Adicionada a Minhas palavras.',
+  audioLoading: 'Carregando áudio…',
+  audioUnavailable: 'Não foi possível reproduzir o áudio. Toque em Ouvir para tentar de novo.',
+  embeddedSource: 'Fonte incorporada',
+  meaningsUnavailable: 'Não foi possível carregar as traduções. Recarregue a página para tentar de novo.',
+};
+
+export const ui = portuguese ? brazilian : english;
+
+let pending;
+let glosses = {};
+export function localizedGloss(english) {
+  return Object.hasOwn(glosses, english) ? glosses[english] : english;
+}
+
+export async function loadGlosses() {
+  if (!portuguese) return;
+  pending ??= fetch(new URL('./pt-br-glosses.json', import.meta.url))
+    .then(response => {
+      if (!response.ok) throw new Error('Portuguese translations could not be fetched.');
+      return response.json();
+    })
+    .then(translations => { glosses = translations; })
+    .catch(error => {
+      pending = undefined;
+      throw error;
+    });
+  await pending;
+}

@@ -78,3 +78,10 @@ test('retains unsaved session changes when writing fails but reading still works
   assert.equal(book.save('집', 'home'), true);
   assert.deepEqual(vocabulary(data).entries, new Map([['물', ['water']], ['집', ['home']]]));
 });
+
+test('finds a localized meaning without replacing its stored identity', () => {
+  const entries = new Map([['집', ['home or house']]]);
+  const localize = meaning => meaning === 'home or house' ? 'casa ou lar' : meaning;
+  assert.deepEqual(matches(entries, 'casa', localize), [['집', ['home or house']]]);
+  assert.deepEqual(matches(entries, 'house'), [['집', ['home or house']]]);
+});

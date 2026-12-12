@@ -3,7 +3,18 @@
 {{- $external := and (in (slice "http" "https") $url.Scheme) (ne $url.Host (urls.Parse site.BaseURL).Host) -}}
 {{- if $external -}}
   {{- $reference := index hugo.Data.references $destination | default dict -}}
-  <a href="{{ $destination }}" aria-haspopup="dialog" data-reference="{{ $reference.title | default .PlainText }}" data-publisher="{{ $reference.publisher | default $url.Host }}" data-reference-note="{{ $reference.note }}"{{ with $reference.embed }} data-reference-embed="{{ . }}" data-embed-publisher="{{ $reference.embed_publisher }}"{{ end }}{{ with $reference.embed_note }} data-embed-note="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+  {{- $title := $reference.title | default .PlainText -}}
+  {{- $publisher := $reference.publisher | default $url.Host -}}
+  {{- $note := $reference.note | default "" -}}
+  {{- $embedNote := $reference.embed_note | default "" -}}
+  {{- if eq site.Language.Lang "pt-br" -}}
+    {{- $copy := index hugo.Data "pt-br-copy" -}}
+    {{- $title = index $copy $title | default $title -}}
+    {{- $publisher = index $copy $publisher | default $publisher -}}
+    {{- $note = index $copy $note | default $note -}}
+    {{- $embedNote = index $copy $embedNote | default $embedNote -}}
+  {{- end -}}
+  <a href="{{ $destination }}" aria-haspopup="dialog" data-reference="{{ $title }}" data-publisher="{{ $publisher }}" data-reference-note="{{ $note }}"{{ with $reference.embed }} data-reference-embed="{{ . }}" data-embed-publisher="{{ $reference.embed_publisher }}"{{ end }}{{ with $embedNote }} data-embed-note="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- else -}}
   {{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") -}}
     {{- with .PageInner.GetPage $url.Path -}}

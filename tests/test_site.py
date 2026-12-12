@@ -246,3 +246,53 @@ class PublishedSite(unittest.TestCase):
         self.assertGreaterEqual(len(swatches), 15)
         self.assertIn("background:#bc3c36", [s["style"] for s in swatches])
         self.assertIn(("빨간색", "red"), {(w["data-word"], w["data-gloss"]) for w in colors.words})
+
+    def test_brazilian_portuguese_covers_the_full_curriculum(self):
+        localized = PUBLIC / "pt-br"
+        pages = [Path("index.html"), Path("vocabulary/index.html")]
+        for section in ["lessons", "stories"]:
+            pages.extend(path.relative_to(PUBLIC) for path in (PUBLIC / section).rglob("index.html"))
+        for path in pages:
+            with self.subTest(page=path):
+                english = Page(PUBLIC / path)
+                portuguese = Page(localized / path)
+                slug = str(path.parent).removeprefix(".").strip("/")
+                english_url = BASE + (slug + "/" if slug else "")
+                portuguese_url = BASE + "pt-br/" + (slug + "/" if slug else "")
+                for page, language, other_language, target in [
+                    (english, "en", "pt-BR", portuguese_url),
+                    (portuguese, "pt-br", "en", english_url),
+                ]:
+                    self.assertEqual(page.select("html")[0]["lang"].lower(), language)
+                    [switch] = page.select("a", attr="class", value="language-switch")
+                    self.assertEqual(switch["href"], target)
+                    self.assertEqual(switch["hreflang"], other_language)
+                self.assertEqual(portuguese.full_lines, english.full_lines)
+                self.assertEqual(
+                    [audio["src"] for audio in portuguese.select("audio")],
+                    [audio["src"] for audio in english.select("audio")],
+                )
+                for tag in ("table", "tr", "td", "th", "h2", "h3"):
+                    self.assertEqual(len(english.select(tag)), len(portuguese.select(tag)), tag)
+                self.assertEqual(
+                    [(word["data-word"], word["data-gloss-key"]) for word in portuguese.words],
+                    [(word["data-word"], word["data-gloss"]) for word in english.words],
+                )
+                for link in portuguese.select("a"):
+                    if "data-browse-page" in link:
+                        self.assertTrue(link["href"].startswith(BASE + "pt-br/"))
+
+    def test_brazilian_portuguese_glosses_cover_words_and_spoken_examples(self):
+        translations = json.loads((PUBLIC / "pt-br-glosses.json").read_text(encoding="utf-8"))
+        for path in (PUBLIC / "pt-br").rglob("index.html"):
+            for word in Page(path).words:
+                self.assertEqual(translations[word["data-gloss-key"]], word["data-gloss"])
+        catalog = json.loads((PUBLIC / "word-examples.json").read_text(encoding="utf-8"))
+        groups = list(catalog["words"].values())
+        groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
+        for rows in groups:
+            for _, english, _, _ in rows:
+                self.assertTrue(translations[english])
+        self.assertEqual(translations["home or house"], "casa ou lar")
+        first_sentence = catalog["words"]["집"][0][1]
+        self.assertEqual(translations[first_sentence], "Vou para casa.")

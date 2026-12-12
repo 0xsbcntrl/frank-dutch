@@ -19,7 +19,7 @@ class WordButtons(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "button" and "data-word" in attrs:
-            self.current = (attrs["data-word"], attrs["data-gloss"])
+            self.current = (attrs["data-word"], attrs.get("data-gloss-key", attrs["data-gloss"]))
             self.surface = ""
 
     def handle_data(self, data):

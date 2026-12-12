@@ -1,7 +1,7 @@
 {{ define "main" }}
 <main id="content" class="shell directory">
   <header class="page-heading">
-    {{ if eq .Section "lessons" }}<p class="eyebrow">Study guide</p>{{ end }}
+    {{ if eq .Section "lessons" }}<p class="eyebrow">{{ T "frank-guide" }}</p>{{ end }}
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </header>
@@ -9,7 +9,7 @@
   {{ if eq .Section "stories" }}
     {{ range .RegularPages.GroupByParam "level" }}
       <section class="story-group" id="{{ .Key | urlize }}">
-        <h2>{{ .Key }}</h2>
+        <h2>{{ T (printf "frank-level-%s" (.Key | urlize)) }}</h2>
         <div class="story-grid">
           {{ range .Pages.ByWeight }}
           <a class="story-card" href="{{ .RelPermalink }}">

@@ -1,3 +1,5 @@
+import { ui } from './ui-language.mjs';
+
 const staticAudio = new URL('./audio/', import.meta.url);
 let audioContext;
 let currentSource;
@@ -48,7 +50,7 @@ export function stopKorean() {
 
 export async function playKorean(text, status, library) {
   stopKorean();
-  status.textContent = 'Loading audio…';
+  status.textContent = ui.audioLoading;
   const controller = new AbortController();
   const request = { controller, status };
   currentRequest = request;
@@ -75,7 +77,7 @@ export async function playKorean(text, status, library) {
     currentSource = source;
     status.textContent = '';
   } catch {
-    if (!controller.signal.aborted) status.textContent = 'Audio could not play. Try Listen again.';
+    if (!controller.signal.aborted) status.textContent = ui.audioUnavailable;
   } finally {
     if (currentRequest === request) currentRequest = undefined;
   }

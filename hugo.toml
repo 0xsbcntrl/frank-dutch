@@ -1,5 +1,6 @@
 baseURL = 'https://akitaonrails.github.io/frank-korean/'
 locale = 'en'
+defaultContentLanguage = "en"
 title = 'Frank Korean'
 enableRobotsTXT = true
 
@@ -21,3 +22,18 @@ enableRobotsTXT = true
 
 [markup.goldmark.renderer]
   unsafe = false
+
+[languages.en]
+  locale = 'en'
+  label = 'English'
+  weight = 1
+  contentDir = 'content'
+
+[languages.pt-br]
+  locale = 'pt-BR'
+  label = 'Português (Brasil)'
+  weight = 2
+  contentDir = 'content-pt-br'
+
+[languages.pt-br.params]
+  description = 'Um lugar tranquilo para aprender a ler em coreano.'

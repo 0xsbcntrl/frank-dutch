@@ -173,6 +173,15 @@ input {
   font-size: 1.2rem;
   font-weight: 600;
 }
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: auto;
+  color: var(--green);
+  font-size: 1rem;
+  text-underline-offset: 0.24em;
+}
 .primary-nav {
   display: flex;
   gap: clamp(0.5rem, 3vw, 2.2rem);
@@ -1133,7 +1142,7 @@ summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 440px) {
+@media (max-width: 640px) {
   .masthead-inner {
     flex-wrap: wrap;
     gap: 0;
@@ -1157,6 +1166,8 @@ summary {
     gap: 0.4rem;
     padding-inline: 0.55rem;
   }
+}
+@media (max-width: 440px) {
   .reference-dialog.has-frame {
     width: 100%;
     padding-inline: 1rem;
@@ -1189,5 +1200,14 @@ summary {
   *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .masthead-navigation {
+    flex-wrap: wrap;
+  }
+  .primary-nav {
+    flex-basis: 100%;
   }
 }

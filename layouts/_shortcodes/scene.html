@@ -17,11 +17,11 @@
     <figure class="spread-art"><img src="{{ .Get 0 | relURL }}" alt="{{ .Get 1 }}" loading="lazy"></figure>
     <div class="spread-text">
       <div class="passage-audio">
-        <p>Listen to this passage</p>
-        <audio controls preload="none" src="{{ $audio | relURL }}" aria-label="Listen to this passage" data-passage="{{ $script }}"></audio>
+        <p>{{ T "frank-listen-passage" }}</p>
+        <audio controls preload="none" src="{{ $audio | relURL }}" aria-label="{{ T "frank-listen-passage" }}" data-passage="{{ $script }}"></audio>
       </div>
       {{ range $paragraphs }}<p class="korean-line" lang="ko">{{ partial "korean-line.html" .tokens }}</p>{{ end }}
-      <details><summary>English</summary>
+      <details><summary>{{ T "frank-translation" }}</summary>
         {{ range split (strings.TrimSpace (index $parts 1)) "\n" }}{{ with strings.TrimSpace . }}<p>{{ . }}</p>{{ end }}{{ end }}
       </details>
     </div>

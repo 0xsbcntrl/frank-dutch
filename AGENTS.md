@@ -12,6 +12,10 @@ blocks framing, use a clearly credited embeddable companion on the same topic
 where available. Keep the original source available in the same tab. Lesson
 and story navigation use ordinary links.
 
-Give each popup headword two or three short examples, with an English meaning
+Give each popup headword two or three short examples, with a meaning in both English and Brazilian Portuguese
 and an audio clip for each. Prefer common phrases and check that the examples
 match the meaning taught in the lesson or story.
+
+When editing lessons, stories, or examples, keep the Brazilian Portuguese
+version current. Preserve the Korean text, ear-first hints, and English gloss
+keys across both languages so audio and saved words keep working.

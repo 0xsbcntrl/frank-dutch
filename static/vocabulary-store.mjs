@@ -32,10 +32,10 @@ export function remember(entries, word, meaning) {
   return key;
 }
 
-export function matches(entries, query) {
+export function matches(entries, query, localize = meaning => meaning) {
   const needle = wordKey(query).toLocaleLowerCase('en');
   return [...entries].filter(([word, meanings]) =>
-    word.includes(needle) || meanings.some(meaning => meaning.toLocaleLowerCase('en').includes(needle))
+    word.includes(needle) || meanings.some(meaning => localize(meaning).toLocaleLowerCase('en').includes(needle))
   ).sort(([a], [b]) => a.localeCompare(b, 'ko'));
 }
 

@@ -1,0 +1,149 @@
+[frank-lessons]
+other = "Lessons"
+
+[frank-stories]
+other = "Stories"
+
+[frank-words]
+other = "My words"
+
+[frank-nav]
+other = "Main navigation"
+
+[frank-browse]
+other = "Browse"
+
+[frank-browse-all]
+other = "Browse all pages"
+
+[frank-home]
+other = "Home"
+
+[frank-jump-stories]
+other = "Jump to stories"
+
+[frank-level-first-stories]
+other = "First stories"
+
+[frank-level-growing-readers]
+other = "Growing readers"
+
+[frank-level-longer-tales]
+other = "Longer tales"
+
+[frank-reading-room]
+other = "Korean reading room"
+
+[frank-hero-title]
+other = "Read Korean,"
+
+[frank-hero-title-end]
+other = "one word at a time."
+
+[frank-hero-intro]
+other = "Recognize the letters? Start with a few words you’ll see again in everyday Korean and in the first stories."
+
+[frank-start-words]
+other = "Start with first words"
+
+[frank-hero-alt]
+other = "A Korean hillside village and a tiger rise from the pages of an open book."
+
+[frank-path]
+other = "Your reading path"
+
+[frank-hangul]
+other = "Hangul"
+
+[frank-hangul-desc]
+other = "Letters, blocks, and the sounds they make."
+
+[frank-everyday]
+other = "Everyday Korean"
+
+[frank-everyday-desc]
+other = "Greetings, counting, and useful words in context."
+
+[frank-illustrated]
+other = "Illustrated stories"
+
+[frank-illustrated-desc]
+other = "Korean folktales, from first lines to longer reads."
+
+[frank-first-story]
+other = "First story"
+
+[frank-read-story]
+other = "Read the story"
+
+[frank-guide]
+other = "Study guide"
+
+[frank-in-lesson]
+other = "In this lesson"
+
+[frank-reading-order]
+other = "Reading order"
+
+[frank-previous]
+other = "Previous"
+
+[frank-next]
+other = "Next"
+
+[frank-start-hangul]
+other = "Start with Hangul"
+
+[frank-close-reference]
+other = "Close reference"
+
+[frank-source-article]
+other = "Source article"
+
+[frank-original-source]
+other = "Visit original source"
+
+[frank-listen-passage]
+other = "Listen to this passage"
+
+[frank-translation]
+other = "English"
+
+[frank-listen]
+other = "Listen"
+
+[frank-side-by-side]
+other = "Side by side"
+
+[frank-top-to-bottom]
+other = "Top to bottom"
+
+[frank-final-below]
+other = "Final below"
+
+[frank-compass]
+other = "Compass directions"
+
+[frank-color-mix]
+other = "Paint color mix"
+
+[frank-notebook-local]
+other = "Words are saved in this browser."
+
+[frank-notebook-instruction]
+other = "Tap a Korean word in a lesson or story, then choose"
+
+[frank-save-word]
+other = "Save word"
+
+[frank-find-word]
+other = "Find a saved word"
+
+[frank-no-results]
+other = "No matching words."
+
+[frank-enable-js]
+other = "Enable JavaScript to use the word notebook."
+
+[frank-page-missing]
+other = "Page not found"

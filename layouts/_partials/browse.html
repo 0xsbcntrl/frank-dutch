@@ -1,12 +1,12 @@
 <details class="browse-menu" data-browse-menu>
-  <summary aria-controls="browse-panel">Browse <span class="browse-chevron" aria-hidden="true"></span></summary>
-  <nav id="browse-panel" class="browse-panel" aria-label="Browse all pages">
+  <summary aria-controls="browse-panel">{{ T "frank-browse" }} <span class="browse-chevron" aria-hidden="true"></span></summary>
+  <nav id="browse-panel" class="browse-panel" aria-label="{{ T "frank-browse-all" }}">
     <div class="browse-shortcuts">
-      <a href="{{ site.Home.RelPermalink }}" data-browse-page{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+      <a href="{{ site.Home.RelPermalink }}" data-browse-page{{ if .IsHome }} aria-current="page"{{ end }}>{{ T "frank-home" }}</a>
       {{ range where site.Home.Pages "Kind" "page" }}
         {{ partial "browse-page.html" (dict "page" . "current" $) }}
       {{ end }}
-      <a class="browse-jump" href="#browse-stories" data-browse-jump>Jump to stories ↓</a>
+      <a class="browse-jump" href="#browse-stories" data-browse-jump>{{ T "frank-jump-stories" }} ↓</a>
     </div>
     <div class="browse-columns">
       {{ with site.GetPage "/lessons" }}
@@ -26,7 +26,7 @@
           <ul class="browse-groups">
             {{ range .RegularPages.GroupByParam "level" }}
               <li>
-                <a href="{{ $stories }}#{{ .Key | urlize }}" data-browse-page>{{ .Key }}</a>
+                <a href="{{ $stories }}#{{ .Key | urlize }}" data-browse-page>{{ T (printf "frank-level-%s" (.Key | urlize)) }}</a>
                 <ul>
                   {{ range .Pages.ByWeight }}
                     <li>{{ partial "browse-page.html" (dict "page" . "current" $) }}</li>
