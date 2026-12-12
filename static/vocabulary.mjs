@@ -254,6 +254,22 @@ for (const hint of document.querySelectorAll('[data-phrase-pronunciation]')) {
   writePronunciation(hint, pronunciation(phrase), phrase);
 }
 
+const storyPronunciation = document.querySelector('[data-show-story-pronunciation]');
+if (storyPronunciation) {
+  const hints = document.querySelectorAll('[data-story-pronunciation]');
+  function showStoryPronunciation() {
+    for (const hint of hints) {
+      if (storyPronunciation.checked && !hint.textContent) {
+        hint.textContent = pronunciation(hint.dataset.storyPronunciation).hint;
+      }
+      hint.hidden = !storyPronunciation.checked;
+    }
+  }
+  storyPronunciation.addEventListener('change', showStoryPronunciation);
+  showStoryPronunciation();
+  storyPronunciation.closest('label').hidden = false;
+}
+
 for (const button of document.querySelectorAll('[data-say]')) {
   const status = button.parentElement.querySelector('[role=status]');
   button.addEventListener('click', () => speakWord(button.dataset.say, status, button.dataset.audioLibrary));

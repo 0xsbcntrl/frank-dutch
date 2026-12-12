@@ -189,6 +189,20 @@ class PublishedSite(unittest.TestCase):
                 self.assertEqual(clip[1] & 0xE0, 0xE0)
             self.assertEqual(spoken, page.full_lines)
 
+    def test_story_pronunciation_is_optional_and_covers_every_korean_line(self):
+        for root in (PUBLIC, PUBLIC / "pt-br"):
+            for path in (root / "stories").glob("*/index.html"):
+                with self.subTest(story=path):
+                    page = Page(path)
+                    [toggle] = [attrs for attrs in page.select("input") if "data-show-story-pronunciation" in attrs]
+                    self.assertEqual(toggle["type"], "checkbox")
+                    self.assertNotIn("checked", toggle)
+                    [label] = page.select("label", attr="class", value="story-pronunciation-toggle")
+                    self.assertIn("hidden", label)
+                    hints = [attrs for attrs in page.select("p") if "data-story-pronunciation" in attrs]
+                    self.assertEqual([hint["data-story-pronunciation"] for hint in hints], page.full_lines)
+                    self.assertTrue(all("hidden" in hint for hint in hints))
+
     def test_story_spreads_and_word_glosses(self):
         stories = sorted((PUBLIC / "stories").glob("*/index.html"))
         self.assertGreaterEqual(len(stories), 12)
@@ -276,10 +290,12 @@ class PublishedSite(unittest.TestCase):
                 self.assertIn(highlight, korean)
                 self.assertIn(source, ("site", "krdict"))
                 phrases.add(" ".join(korean.split()))
-        self.assertEqual(phrases, readings.keys())
+        story_lines = {line for path in (PUBLIC / "stories").glob("*/index.html") for line in Page(path).full_lines}
+        self.assertEqual(phrases | story_lines, readings.keys())
         self.assertEqual(phrases, index["clips"].keys())
-        for phrase in phrases:
+        for phrase in phrases | story_lines:
             self.assertRegex(readings[phrase], HANGUL)
+        for phrase in phrases:
             bucket, start, length = index["clips"][phrase]
             clip = packs[bucket][start : start + length]
             self.assertEqual(len(clip), length)

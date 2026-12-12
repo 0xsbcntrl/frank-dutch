@@ -3,15 +3,14 @@
   {{- errorf "A story scene at %s needs Korean and English separated by a line containing ---" .Position -}}
 {{- else -}}
   {{- $paragraphs := slice -}}
-  {{- $spoken := slice -}}
   {{- range split (strings.TrimSpace (index $parts 0)) "\n" -}}
     {{- with strings.TrimSpace . -}}
       {{- $tokens := partial "korean-tokens.html" . -}}
-      {{- $paragraphs = $paragraphs | append (dict "tokens" $tokens) -}}
-      {{- $spoken = $spoken | append (delimit (apply $tokens "index" "." "surface") " ") -}}
+      {{- $spoken := delimit (apply $tokens "index" "." "surface") " " -}}
+      {{- $paragraphs = $paragraphs | append (dict "tokens" $tokens "spoken" $spoken) -}}
     {{- end -}}
   {{- end -}}
-  {{- $script := delimit $spoken "\n" -}}
+  {{- $script := delimit (apply $paragraphs "index" "." "spoken") "\n" -}}
   {{- $audio := printf "audio/passages/%s.mp3" (substr (sha256 $script) 0 20) -}}
   <section class="spread">
     <figure class="spread-art"><img src="{{ .Get 0 | relURL }}" alt="{{ .Get 1 }}" loading="lazy"></figure>
@@ -20,7 +19,10 @@
         <p>{{ T "frank-listen-passage" }}</p>
         <audio controls preload="none" src="{{ $audio | relURL }}" aria-label="{{ T "frank-listen-passage" }}" data-passage="{{ $script }}"></audio>
       </div>
-      {{ range $paragraphs }}<p class="korean-line" lang="ko">{{ partial "korean-line.html" .tokens }}</p>{{ end }}
+      {{ range $paragraphs }}
+        <p class="korean-line" lang="ko">{{ partial "korean-line.html" .tokens }}</p>
+        <p class="pronunciation-hint story-pronunciation-hint" data-story-pronunciation="{{ .spoken }}" hidden></p>
+      {{ end }}
       <details><summary>{{ T "frank-translation" }}</summary>
         {{ range split (strings.TrimSpace (index $parts 1)) "\n" }}{{ with strings.TrimSpace . }}<p>{{ . }}</p>{{ end }}{{ end }}
       </details>

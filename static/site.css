@@ -906,10 +906,33 @@ summary {
   display: block;
   width: min(100%, 26rem);
 }
+.story-pronunciation-toggle:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--white);
+  color: var(--green);
+  cursor: pointer;
+}
+.story-pronunciation-toggle input {
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0;
+  accent-color: var(--green);
+}
 .spread-text .korean-line {
   font-size: clamp(1.5rem, 3vw, 2.13rem);
   line-height: 1.85;
   word-break: keep-all;
+}
+.spread-text .story-pronunciation-hint {
+  margin: 0 0 0.9rem;
+  line-height: 1.6;
 }
 .spread-text details {
   margin: 0.85rem 0 0;

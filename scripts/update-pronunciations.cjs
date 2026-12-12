@@ -39,7 +39,7 @@ function scan(directory) {
         readings.add(htmlText(headword));
         readings.add(htmlText(surface));
       }
-      for (const [, phrase] of html.matchAll(/\bdata-phrase-pronunciation="([^"]+)"/g)) {
+      for (const [, phrase] of html.matchAll(/\bdata-(?:phrase|story)-pronunciation="([^"]+)"/g)) {
         phrases.add(htmlText(phrase));
       }
     }
