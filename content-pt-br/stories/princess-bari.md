@@ -4,7 +4,7 @@ korean: "바리공주"
 description: "Uma princesa faz uma longa jornada para trazer água curativa."
 age: "A partir de 12 anos"
 level: "Longer tales"
-weight: 26
+weight: 55
 image: art/princess-bari-1.webp
 content_note: "Esta história inclui o abandono de uma criança."
 ---

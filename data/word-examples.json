@@ -1754,6 +1754,18 @@
         "가세요"
       ]
     ],
+    "가득하다": [
+      [
+        "박스가 선물로 가득해요.",
+        "The box is full of gifts.",
+        "가득해요"
+      ],
+      [
+        "방 안이 똑같은 아버지들로 가득해요!",
+        "The room is full of identical fathers!",
+        "가득해요"
+      ]
+    ],
     "가라앉다": [
       [
         "돌이 물에 가라앉았어요.",
@@ -1778,6 +1790,18 @@
         "가르쳤어요"
       ]
     ],
+    "가리다": [
+      [
+        "커튼이 햇빛을 가려요.",
+        "The curtain blocks the sunlight.",
+        "가려요"
+      ],
+      [
+        "눈이 해를 가려요.",
+        "The eyes block the sun.",
+        "가려요"
+      ]
+    ],
     "가리키다": [
       [
         "지도를 손가락으로 가리켰어요.",
@@ -1788,6 +1812,54 @@
         "아이에게 출구를 가리켜 줬어요.",
         "I pointed out the exit to the child.",
         "가리켜"
+      ]
+    ],
+    "가만히": [
+      [
+        "가만히 앉아 있어요.",
+        "Sit quietly.",
+        "가만히"
+      ],
+      [
+        "토끼가 사람과 호랑이의 말을 가만히 들었어요.",
+        "A rabbit listened quietly to the traveler and the tiger.",
+        "가만히"
+      ]
+    ],
+    "가면": [
+      [
+        "가면을 쓰고 놀아요.",
+        "Let's play wearing masks.",
+        "가면을"
+      ],
+      [
+        "소년이 소 가면을 써요.",
+        "The boy puts on the ox mask.",
+        "가면을"
+      ]
+    ],
+    "가야": [
+      [
+        "가야에 수로라는 임금이 있었다고 해요.",
+        "There is a tale of a king named Suro in Gaya.",
+        "가야에"
+      ],
+      [
+        "긴 항해 끝에 공주의 배가 가야에 닿았어요.",
+        "After a long voyage, the princess's ship reached Gaya.",
+        "가야에"
+      ]
+    ],
+    "가운데": [
+      [
+        "가운데 한 사람이 웃었어요.",
+        "One person in the middle laughed.",
+        "가운데"
+      ],
+      [
+        "그 가운데 자기 비단이 있었어요.",
+        "His own silk was among it.",
+        "가운데"
       ]
     ],
     "가을": [
@@ -1826,6 +1898,18 @@
         "가족"
       ]
     ],
+    "가지": [
+      [
+        "거기서도 몇 가지 시험을 더 치러야 했다.",
+        "She still had several trials to face there.",
+        "가지"
+      ],
+      [
+        "그곳에서 여러 가지 곡식의 씨앗을 받았어요.",
+        "There she received seeds for several kinds of grain.",
+        "가지"
+      ]
+    ],
     "가짜": [
       [
         "가짜 돈을 찾았어요.",
@@ -1836,6 +1920,66 @@
         "가짜 이름으로 살아요.",
         "I live under a fake name.",
         "가짜"
+      ]
+    ],
+    "가축": [
+      [
+        "사람들은 씨를 뿌리고 가축을 기르기 시작했어요.",
+        "The people began to sow seeds and raise livestock.",
+        "가축을"
+      ],
+      [
+        "세 여인이 배에서 내려 곡식과 가축을 가져왔어요.",
+        "Three women stepped off the ship, bringing grain and livestock.",
+        "가축을"
+      ]
+    ],
+    "각자": [
+      [
+        "각자 책을 읽어요.",
+        "Each person reads a book.",
+        "각자"
+      ],
+      [
+        "세 형제는 물건을 들고 각자 길을 나섰어요.",
+        "Each brother took his gift and set off.",
+        "각자"
+      ]
+    ],
+    "갇히다": [
+      [
+        "고양지가 갇혔어요.",
+        "The cat was trapped.",
+        "갇혔"
+      ],
+      [
+        "그는 꾀를 써서 괴물을 물리치고 갇힌 사람들을 풀어 주었다.",
+        "He outwitted the monster and freed the prisoners.",
+        "갇힌"
+      ]
+    ],
+    "갈다": [
+      [
+        "농부가 봄에 밭을 갈아요.",
+        "The farmer plows the field in spring.",
+        "갈아요"
+      ],
+      [
+        "먹물을 갈아서 써요.",
+        "Grind the ink stick and use it.",
+        "갈아서"
+      ]
+    ],
+    "갈라놓다": [
+      [
+        "바다가 두 나라를 갈라놓아요.",
+        "The sea separates two countries.",
+        "갈라놓아요"
+      ],
+      [
+        "하지만 은하수가 두 사람을 갈라놓아요.",
+        "But the Milky Way separates them.",
+        "갈라놓아요"
       ]
     ],
     "감사합니다": [
@@ -1879,6 +2023,42 @@
         "강가"
       ]
     ],
+    "강림": [
+      [
+        "그때부터 강림은 두 세계 사이를 오가게 되었다.",
+        "From then on he traveled between the two worlds.",
+        "강림은"
+      ],
+      [
+        "그 일을 마친 뒤 왕은 강림에게 다른 임무를 맡겼다.",
+        "After settling it, the king gave Gangnim another duty.",
+        "강림에게"
+      ]
+    ],
+    "같다": [
+      [
+        "그는 형이랑 똑같아요.",
+        "He is just like his older brother.",
+        "같아요"
+      ],
+      [
+        "한평생 같았던 꿈에서 깨어난 성진은 자신이 바라던 삶을 다시 생각했다.",
+        "Waking from a dream that felt like an entire lifetime, he reconsidered the life he had wanted.",
+        "같았던"
+      ]
+    ],
+    "갚다": [
+      [
+        "도깨비는 이튿날 돈을 갚았어요.",
+        "The dokkaebi repaid him the next day.",
+        "갚았어요"
+      ],
+      [
+        "이미 갚았다는 걸 자꾸 잊었어요.",
+        "It kept forgetting that it had already paid.",
+        "갚았다는"
+      ]
+    ],
     "개": [
       [
         "개가 짖어요.",
@@ -1896,6 +2076,18 @@
         "개와"
       ]
     ],
+    "거두다": [
+      [
+        "사람들은 그 씨앗을 심어 곡식을 거두었어요.",
+        "People planted the seeds and harvested grain.",
+        "거두었어요"
+      ],
+      [
+        "하지만 동료들은 그를 기다리지 않고 밧줄을 거두어 갔다.",
+        "But his companions took away the rope without waiting for him.",
+        "거두어"
+      ]
+    ],
     "거북이": [
       [
         "거북이가 천천히 걸어요.",
@@ -1906,6 +2098,18 @@
         "연못에 거북이가 있어요.",
         "There’s a turtle in the pond.",
         "거북이가"
+      ]
+    ],
+    "걱정하다": [
+      [
+        "엄마가 걱정하고 계세요.",
+        "Mom is worrying.",
+        "걱정하고"
+      ],
+      [
+        "아들들은 어머니가 추울까 봐 걱정했어요.",
+        "The sons worried that she would get cold.",
+        "걱정했어요"
       ]
     ],
     "건강해지다": [
@@ -1920,6 +2124,30 @@
         "건강해져요"
       ]
     ],
+    "건너": [
+      [
+        "학교 건너에 살아요.",
+        "I live on the other side of the school.",
+        "건너"
+      ],
+      [
+        "어느 날 바다 건너에서 배가 왔어요.",
+        "One day a ship arrived from across the sea.",
+        "건너에서"
+      ]
+    ],
+    "건네다": [
+      [
+        "인사를 건넸어요.",
+        "I greeted him.",
+        "건넸"
+      ],
+      [
+        "용이 되고 싶은 뱀도 오늘이에게 질문을 건넸어요.",
+        "A snake that wanted to become a dragon gave Oneuri a question, too.",
+        "건넸어요"
+      ]
+    ],
     "걷다": [
       [
         "공원에서 걸어요.",
@@ -1930,6 +2158,18 @@
         "학교까지 걸어서 가요.",
         "I walk to school.",
         "걸어서"
+      ]
+    ],
+    "걸": [
+      [
+        "이미 갚았다는 걸 자꾸 잊었어요.",
+        "It kept forgetting that it had already paid.",
+        "걸"
+      ],
+      [
+        "그제야 부자는 무리한 부탁이었다는 걸 깨달았어요.",
+        "Only then did the rich man realize his demand was unreasonable.",
+        "걸"
       ]
     ],
     "걸리다": [
@@ -1944,6 +2184,54 @@
         "걸리셨대요"
       ]
     ],
+    "걸음": [
+      [
+        "아주 오랜 걸음이었어요.",
+        "It was a very long journey.",
+        "걸음"
+      ],
+      [
+        "오랜 걸음 끝에 그도 다시 햇빛을 볼 수 있었다.",
+        "After a long walk, he could see sunlight again, too.",
+        "걸음"
+      ]
+    ],
+    "검다": [
+      [
+        "검은색 옷을 입으세요.",
+        "Wear black clothes.",
+        "검은"
+      ],
+      [
+        "그러던 어느 날 마을 밖에서 검은 연기가 피어올랐다.",
+        "Then one day black smoke rose beyond the village.",
+        "검은"
+      ]
+    ],
+    "겁": [
+      [
+        "겁을 먹지 마세요.",
+        "Don't be afraid.",
+        "겁"
+      ],
+      [
+        "새로 온 사또는 겁을 내지 않고 혼들을 맞았다.",
+        "The new magistrate faced the spirits without fear.",
+        "겁을"
+      ]
+    ],
+    "겁먹다": [
+      [
+        "불이 꺼져서 조금 겁먹었어요.",
+        "The lights went out so I got a little scared.",
+        "겁먹었어요"
+      ],
+      [
+        "호랑이가 나타났지만 반쪽이는 겁먹지 않았어요.",
+        "A tiger appeared, but Banjjogi kept his nerve.",
+        "겁먹지"
+      ]
+    ],
     "것": [
       [
         "먹을 것이 있어요.",
@@ -1954,6 +2242,30 @@
         "하고 싶은 것을 말해요.",
         "Say what you want to do.",
         "것을"
+      ]
+    ],
+    "겨루다": [
+      [
+        "힘을 겨루어요.",
+        "We compete in strength.",
+        "겨루어요"
+      ],
+      [
+        "대별왕과 소별왕은 세상을 어떻게 나누어 다스릴지 겨루었다.",
+        "Daebyeolwang and Sobyeolwang competed over how to divide the world between them.",
+        "겨루었다"
+      ]
+    ],
+    "견우": [
+      [
+        "하늘에서 견우는 소를 돌봐요.",
+        "In heaven, Gyeonu tends cattle.",
+        "견우는"
+      ],
+      [
+        "견우와 직녀가 다리에서 만나요.",
+        "Gyeonu and Jiknyeo meet on the bridge.",
+        "견우와"
       ]
     ],
     "결혼시키다": [
@@ -1980,6 +2292,42 @@
         "결혼했어요"
       ]
     ],
+    "경계": [
+      [
+        "지도에 두 나라의 경계가 나와요.",
+        "The boundary between two countries is on the map.",
+        "경계가"
+      ],
+      [
+        "산과 죽은 자의 경계를 건넜어요.",
+        "I crossed the boundary between the living and the dead.",
+        "경계"
+      ]
+    ],
+    "경문왕": [
+      [
+        "경문왕 이야기를 읽었어요.",
+        "I read the story about King Gyeongmun.",
+        "경문왕"
+      ],
+      [
+        "경문왕의 귀는 아주 길어요.",
+        "King Gyeongmun has very long ears.",
+        "경문왕의"
+      ]
+    ],
+    "계림": [
+      [
+        "사람들은 흰 닭이 울던 그 숲을 계림이라 불렀어요.",
+        "People called the grove where the white rooster crowed Gyerim.",
+        "계림이라"
+      ],
+      [
+        "계림에 가 본 적 있어요.",
+        "I have been to Gyerim.",
+        "계림"
+      ]
+    ],
     "계속": [
       [
         "공주가 계속 울었어요",
@@ -1992,6 +2340,30 @@
         "계속"
       ]
     ],
+    "계절": [
+      [
+        "사계절 중 가장 좋아하는 계절은 봄이에요.",
+        "Among the four seasons, my favorite is spring.",
+        "계절"
+      ],
+      [
+        "그곳에서는 한 해의 네 계절을 모두 볼 수 있었어요.",
+        "There she could see all four seasons of the year.",
+        "계절을"
+      ]
+    ],
+    "계획": [
+      [
+        "새로운 계획이 있어요.",
+        "I have a new plan.",
+        "계획"
+      ],
+      [
+        "한때 그녀를 얕보던 사람들도 박씨의 계획을 따랐다.",
+        "Even those who had once looked down on her followed her plan.",
+        "계획을"
+      ]
+    ],
     "고구려": [
       [
         "고구려의 이야기를 읽어요.",
@@ -2002,6 +2374,30 @@
         "고구려에 평강 공주가 살았어요.",
         "Princess Pyeonggang lived in Goguryeo.",
         "고구려에"
+      ]
+    ],
+    "고맙다": [
+      [
+        "도와줘서 고맙습니다.",
+        "Thank you for helping me.",
+        "고맙습니다"
+      ],
+      [
+        "잉어는 고마워서 신기한 구슬을 줬어요.",
+        "The grateful carp gave him a magic bead.",
+        "고마워서"
+      ]
+    ],
+    "고씨": [
+      [
+        "제 친구는 고씨예요.",
+        "My friend's family name is Go.",
+        "고씨예요"
+      ],
+      [
+        "그곳에서 고씨와 양씨와 부씨가 나왔어요.",
+        "Three men, Go, Yang, and Bu, emerged from them.",
+        "고씨와"
       ]
     ],
     "고양이": [
@@ -2076,6 +2472,18 @@
         "공주가"
       ]
     ],
+    "공중": [
+      [
+        "새가 공중을 날아요.",
+        "The bird flies in the air.",
+        "공중"
+      ],
+      [
+        "그릇과 의자가 공중으로 날아가요.",
+        "Bowls and chairs fly through the air.",
+        "공중으로"
+      ]
+    ],
     "공항": [
       [
         "공항에 어떻게 가요?",
@@ -2136,6 +2544,30 @@
         "광한루를"
       ]
     ],
+    "괴롭히다": [
+      [
+        "아이를 괴롭히지 마세요.",
+        "Please do not mistreat the child.",
+        "괴롭히지"
+      ],
+      [
+        "그는 힘없는 사람들을 괴롭히는 관리가 있다는 말을 들었다.",
+        "He heard that an official was mistreating people with little power.",
+        "괴롭히는"
+      ]
+    ],
+    "괴물": [
+      [
+        "땅속에는 사람들을 붙잡아 둔 무서운 괴물이 있었다.",
+        "Below the ground lived a fearsome monster that held people captive.",
+        "괴물이"
+      ],
+      [
+        "그는 꾀를 써서 괴물을 물리치고 갇힌 사람들을 풀어 주었다.",
+        "He outwitted the monster and freed the prisoners.",
+        "괴물을"
+      ]
+    ],
     "교통카드": [
       [
         "교통카드로 버스를 타요.",
@@ -2148,6 +2580,66 @@
         "교통카드를"
       ]
     ],
+    "구경꾼": [
+      [
+        "구경꾼이 많이 왔어요.",
+        "Many spectators came.",
+        "구경꾼"
+      ],
+      [
+        "구경꾼들이 웃자 사또는 벌로 비단을 내라고 했어요.",
+        "When the crowd laughed, he ordered them to pay a fine in silk.",
+        "구경꾼들이"
+      ]
+    ],
+    "구덩이": [
+      [
+        "호랑이가 다시 구덩이에 들어갔어요.",
+        "The tiger went back into the pit.",
+        "구덩이에"
+      ],
+      [
+        "길을 가던 사람이 구덩이를 들여다봤어요.",
+        "A traveler looked down into a pit.",
+        "구덩이를"
+      ]
+    ],
+    "구르다": [
+      [
+        "아기가 바닥에서 구르다.",
+        "The baby rolls on the floor.",
+        "구르다"
+      ],
+      [
+        "할아버지가 다시 언덕을 굴러 내려가요.",
+        "The old man rolls down the hill again.",
+        "굴러"
+      ]
+    ],
+    "구슬": [
+      [
+        "그런데 어느 날 구슬이 사라졌어요.",
+        "But one day the bead disappeared.",
+        "구슬이"
+      ],
+      [
+        "잉어는 고마워서 신기한 구슬을 줬어요.",
+        "The grateful carp gave him a magic bead.",
+        "구슬을"
+      ]
+    ],
+    "구하다": [
+      [
+        "좋은 재료를 구했어요.",
+        "I found good ingredients.",
+        "구했"
+      ],
+      [
+        "일꾼은 어디서 딸기를 구할지 몰랐어요.",
+        "The worker didn't know where to find strawberries.",
+        "구할지"
+      ]
+    ],
     "궁": [
       [
         "궁에 사람이 참 많아요.",
@@ -2158,6 +2650,42 @@
         "평강은 왕의 말을 기억하고 궁을 떠나 온달을 찾아갔어요.",
         "Pyeonggang remembered his words and left the palace to find Ondal.",
         "궁을"
+      ]
+    ],
+    "귀": [
+      [
+        "임금님 귀는 당나귀 귀!",
+        "The king has donkey ears!",
+        "귀는"
+      ],
+      [
+        "경문왕의 귀는 아주 길어요.",
+        "King Gyeongmun has very long ears.",
+        "귀는"
+      ]
+    ],
+    "귀신": [
+      [
+        "그 귀신은 병을 옮기는 역신이었어요.",
+        "It was a spirit said to spread illness.",
+        "귀신은"
+      ],
+      [
+        "어느 밤 집에 돌아온 처용은 낯선 귀신을 보았어요.",
+        "One night Cheoyong came home and saw an unfamiliar spirit.",
+        "귀신을"
+      ]
+    ],
+    "귀하다": [
+      [
+        "공주는 귀한 분이에요.",
+        "The princess is a noble person.",
+        "귀한"
+      ],
+      [
+        "뱃사람들은 배에 귀한 돌도 실었어요.",
+        "The sailors also loaded treasured stones aboard.",
+        "귀한"
       ]
     ],
     "규칙": [
@@ -2179,11 +2707,119 @@
         "그 뒤"
       ]
     ],
+    "그곳": [
+      [
+        "그곳에서 고씨와 양씨와 부씨가 나왔어요.",
+        "Three men, Go, Yang, and Bu, emerged from them.",
+        "그곳에서"
+      ],
+      [
+        "그곳에서 여러 가지 곡식의 씨앗을 받았어요.",
+        "There she received seeds for several kinds of grain.",
+        "그곳에서"
+      ]
+    ],
+    "그냥": [
+      [
+        "그냥 지나갔어요.",
+        "I just passed by.",
+        "그냥"
+      ],
+      [
+        "토끼는 사람에게 그냥 길을 가라고 했어요.",
+        "The rabbit told the traveler to go on his way.",
+        "그냥"
+      ]
+    ],
+    "그늘": [
+      [
+        "총각은 동전을 내고 그늘을 샀어요.",
+        "The young man paid a few coins and bought the shade.",
+        "그늘을"
+      ],
+      [
+        "총각이 나무 그늘에서 잠깐 쉬었어요.",
+        "A young man took a short rest in the shade of a tree.",
+        "그늘에서"
+      ]
+    ],
     "그들": [
       [
         "그들과 같이 갔어요.",
         "I went with them.",
         "그들과"
+      ]
+    ],
+    "그래서": [
+      [
+        "그래서 저는 집에 갔어요.",
+        "So I went home.",
+        "그래서"
+      ],
+      [
+        "그래서 남자 옷을 입고 서당에 갔어요.",
+        "So she put on men's clothes and went to school.",
+        "그래서"
+      ]
+    ],
+    "그러나": [
+      [
+        "그러나 내일은 맑을 거예요.",
+        "But tomorrow will be sunny.",
+        "그러나"
+      ],
+      [
+        "그러나 세월이 흐르자 그 모든 즐거움도 영원할 수 없음을 깨달았다.",
+        "As time passed, though, he realized that none of those pleasures could last forever.",
+        "그러나"
+      ]
+    ],
+    "그러다": [
+      [
+        "그러자 정말 소가 돼요!",
+        "Then he really turns into an ox!",
+        "그러자"
+      ],
+      [
+        "그러던 어느 날 마을 밖에서 검은 연기가 피어올랐다.",
+        "Then one day black smoke rose beyond the village.",
+        "그러던"
+      ]
+    ],
+    "그러자": [
+      [
+        "그러자 날씨가 좋아졌어요.",
+        "Then the weather got better.",
+        "그러자"
+      ],
+      [
+        "그러자 신라에서 해와 달의 빛이 사라졌어요.",
+        "Then the light of the sun and moon vanished from Silla.",
+        "그러자"
+      ]
+    ],
+    "그런": [
+      [
+        "그런 말 하지 마세요.",
+        "Don't say things like that.",
+        "그런"
+      ],
+      [
+        "부자는 그런 일은 있을 수 없다고 했어요.",
+        "The rich man said such a thing just wasn't possible.",
+        "그런"
+      ]
+    ],
+    "그리": [
+      [
+        "왜 그리 예쁜지 몰라요.",
+        "I don't know why it's so pretty.",
+        "그리"
+      ],
+      [
+        "길에서 만난 연꽃은 왜 그리 적게 피는지 물었어요.",
+        "A lotus she met asked why it had so few flowers.",
+        "그리"
       ]
     ],
     "그리고": [
@@ -2198,6 +2834,42 @@
         "그리고"
       ]
     ],
+    "그리하여": [
+      [
+        "그리하여 그는 떠났습니다.",
+        "That's how he left.",
+        "그리하여"
+      ],
+      [
+        "그리하여 소별왕은 이승을, 대별왕은 저승을 다스리게 되었다.",
+        "And so Sobyeolwang came to rule the living and Daebyeolwang the dead.",
+        "그리하여"
+      ]
+    ],
+    "그림": [
+      [
+        "그림 속 꽃은 아주 예뻐요.",
+        "The flowers in the picture are very pretty.",
+        "그림"
+      ],
+      [
+        "꽃은 그림과 똑같이 생겼어요.",
+        "The flowers look just like the ones in the picture.",
+        "그림과"
+      ]
+    ],
+    "그만": [
+      [
+        "풀길에서 그만 넘어졌어요.",
+        "He takes a fall on the grassy path.",
+        "그만"
+      ],
+      [
+        "그만 아기가 되어 버려요.",
+        "He ends up turning into a baby.",
+        "그만"
+      ]
+    ],
     "그제야": [
       [
         "그제야 무슨 일이 있었는지 알았어요.",
@@ -2208,6 +2880,18 @@
         "불이 꺼지고 그제야 잠이 들었어요.",
         "Only after the lights went out did I fall asleep.",
         "그제야"
+      ]
+    ],
+    "글": [
+      [
+        "한 학생이 글을 배우러 산길을 다녔어요.",
+        "A student took a mountain path to school.",
+        "글을"
+      ],
+      [
+        "자청비는 문도령과 함께 글을 배우고 싶었어요.",
+        "Jacheongbi wanted to study alongside Mun Doryeong.",
+        "글을"
       ]
     ],
     "금도끼": [
@@ -2222,6 +2906,18 @@
         "금도끼를"
       ]
     ],
+    "금빛": [
+      [
+        "금빛 태양이 예뻐요.",
+        "The golden sun is beautiful.",
+        "금빛"
+      ],
+      [
+        "소리를 따라간 사람은 나무에 걸린 금빛 상자를 발견했어요.",
+        "Someone followed the sound and found a golden chest hanging in a tree.",
+        "금빛"
+      ]
+    ],
     "금색": [
       [
         "금색 반지를 샀어요.",
@@ -2232,6 +2928,18 @@
         "이 펜은 금색이에요.",
         "This pen is gold-colored.",
         "금색이에요"
+      ]
+    ],
+    "기꺼이": [
+      [
+        "기꺼이 도와줄게요.",
+        "I will gladly help you.",
+        "기꺼이"
+      ],
+      [
+        "길에서 만난 동물들에게 아내는 가진 것을 기꺼이 나누어 주었다.",
+        "She gladly shared what she had with the animals she met.",
+        "기꺼이"
       ]
     ],
     "기내 수하물": [
@@ -2282,6 +2990,42 @@
         "기억하세요"
       ]
     ],
+    "길다": [
+      [
+        "경문왕의 귀는 아주 길어요.",
+        "King Gyeongmun has very long ears.",
+        "길어요"
+      ],
+      [
+        "긴 항해 끝에 공주의 배가 가야에 닿았어요.",
+        "After a long voyage, the princess's ship reached Gaya.",
+        "긴"
+      ]
+    ],
+    "김알지": [
+      [
+        "아이는 자라서 김알지라는 이름으로 알려졌어요.",
+        "The child grew up and became known as Kim Alji.",
+        "김알지라는"
+      ],
+      [
+        "김알지는 신라 사람이에요.",
+        "Kim Alji was a person from Silla.",
+        "김알지"
+      ]
+    ],
+    "깊다": [
+      [
+        "이 바다는 깊어요.",
+        "This sea is deep.",
+        "깊"
+      ],
+      [
+        "한 젊은이가 사람들이 사라진 곳에서 깊은 구멍을 찾아냈다.",
+        "A young man discovered a deep hole where people had gone missing.",
+        "깊은"
+      ]
+    ],
     "까": [
       [
         "가까운 역이 어디예요?",
@@ -2292,6 +3036,30 @@
         "조금만 깎아 주세요.",
         "Could you lower the price a little?",
         "깎아"
+      ]
+    ],
+    "까닭": [
+      [
+        "하늘 대신 땅을 본 까닭에 땅의 지혜를 얻었다고 해요.",
+        "They say he gained knowledge of the earth because he looked at it instead of the sky.",
+        "까닭에"
+      ],
+      [
+        "그는 마침내 저승의 왕 앞에서 자신이 온 까닭을 밝혔다.",
+        "At last, before the king of the dead, he explained why he had come.",
+        "까닭을"
+      ]
+    ],
+    "까마귀": [
+      [
+        "까마귀가 나무에 앉았어요.",
+        "A crow sat on the tree.",
+        "까마귀가"
+      ],
+      [
+        "칠석에 까치와 까마귀가 모여요.",
+        "On Chilseok, magpies and crows gather.",
+        "까마귀가"
       ]
     ],
     "깎다": [
@@ -2306,6 +3074,54 @@
         "깎아요"
       ]
     ],
+    "깨다": [
+      [
+        "아침에 잠에서 깨었어요.",
+        "I woke up from sleep in the morning.",
+        "깨었어요"
+      ],
+      [
+        "잠이 들었다가 깨니 비단이 사라져 있었어요.",
+        "When he woke, his silk was gone.",
+        "깨니"
+      ]
+    ],
+    "깨닫다": [
+      [
+        "그제야 부자는 무리한 부탁이었다는 걸 깨달았어요.",
+        "Only then did the rich man realize his demand was unreasonable.",
+        "깨달았어요"
+      ],
+      [
+        "그러나 세월이 흐르자 그 모든 즐거움도 영원할 수 없음을 깨달았다.",
+        "As time passed, though, he realized that none of those pleasures could last forever.",
+        "깨달았다"
+      ]
+    ],
+    "깨물다": [
+      [
+        "개가 뼈를 깨물어요.",
+        "The dog bites the bone.",
+        "깨물어요"
+      ],
+      [
+        "그도 빈집에 가서 밤을 깨물었어요.",
+        "He went to the empty house and bit into a chestnut, too.",
+        "깨물었어요"
+      ]
+    ],
+    "깨어나다": [
+      [
+        "아침에 일찍 깨어났어요.",
+        "I woke up early this morning.",
+        "깨어났어요"
+      ],
+      [
+        "한평생 같았던 꿈에서 깨어난 성진은 자신이 바라던 삶을 다시 생각했다.",
+        "Waking from a dream that felt like an entire lifetime, he reconsidered the life he had wanted.",
+        "깨어난"
+      ]
+    ],
     "껍데기": [
       [
         "달걀 껍데기를 벗겨요.",
@@ -2316,6 +3132,90 @@
         "바닷가에서 조개껍데기를 주워요.",
         "I pick up shells by the sea.",
         "껍데기를"
+      ]
+    ],
+    "꾸미다": [
+      [
+        "그는 이야기를 꾸며 냈어요.",
+        "He made up the story.",
+        "꾸며"
+      ],
+      [
+        "새어머니는 장화가 잘못을 저지른 것처럼 꾸몄다.",
+        "Their stepmother made it look as though Janghwa had done something wrong.",
+        "꾸몄다"
+      ]
+    ],
+    "꾹": [
+      [
+        "눈을 꾹 감아요.",
+        "Close your eyes tightly.",
+        "꾹"
+      ],
+      [
+        "며느리가 방귀를 꾹 참아요.",
+        "The daughter-in-law holds in a fart.",
+        "꾹"
+      ]
+    ],
+    "꿈": [
+      [
+        "어제 재미있는 꿈을 꿨어요.",
+        "I had an interesting dream yesterday.",
+        "꿈을"
+      ],
+      [
+        "한평생 같았던 꿈에서 깨어난 성진은 자신이 바라던 삶을 다시 생각했다.",
+        "Waking from a dream that felt like an entire lifetime, he reconsidered the life he had wanted.",
+        "꿈에서"
+      ]
+    ],
+    "꿈속": [
+      [
+        "꿈속에서 만났어요.",
+        "We met in a dream.",
+        "꿈속"
+      ],
+      [
+        "그가 꿈속에서 다시 태어났을 때 이름은 양소유였다.",
+        "When he was reborn in a dream, his name was Yang Soyu.",
+        "꿈속에서"
+      ]
+    ],
+    "뀌다": [
+      [
+        "아기가 방귀를 뀌었어요.",
+        "The baby farted.",
+        "뀌었어요"
+      ],
+      [
+        "며느리가 큰 방귀를 뀌어요.",
+        "She lets out a mighty fart.",
+        "뀌어요"
+      ]
+    ],
+    "끈질기다": [
+      [
+        "끈질기게 물어봤어요.",
+        "He asked persistently.",
+        "끈질기게"
+      ],
+      [
+        "관리들은 어머니에게 아이가 어디에 있는지 끈질기게 물었다.",
+        "The officials pressed his mother to tell them where he was.",
+        "끈질기게"
+      ]
+    ],
+    "끌리다": [
+      [
+        "마음이 끌려요.",
+        "My heart is drawn to it.",
+        "끌려요"
+      ],
+      [
+        "어느 날 여덟 선녀를 만난 뒤 그는 세속의 삶에 마음이 끌렸다.",
+        "After meeting eight celestial women one day, he felt drawn to worldly life.",
+        "끌렸다"
       ]
     ],
     "나": [
@@ -2330,6 +3230,18 @@
         "나"
       ]
     ],
+    "나르다": [
+      [
+        "무거운 상자를 나르세요.",
+        "Carry the heavy box.",
+        "나르세요"
+      ],
+      [
+        "일곱 사람은 몰래 돌을 하나씩 날랐어요.",
+        "The seven secretly carried stones one by one.",
+        "날랐어요"
+      ]
+    ],
     "나무": [
       [
         "나무가 커요.",
@@ -2340,6 +3252,54 @@
         "나무 아래에서 쉬어요.",
         "I rest under a tree.",
         "나무"
+      ]
+    ],
+    "나뭇가지": [
+      [
+        "나뭇가지가 부러졌어요.",
+        "The tree branch broke.",
+        "나뭇가지"
+      ],
+      [
+        "사람이 나뭇가지를 내려 주었어요.",
+        "The traveler lowered a branch.",
+        "나뭇가지를"
+      ]
+    ],
+    "나비": [
+      [
+        "꽃 위에나비가있어요.",
+        "There is a butterfly on the flower.",
+        "나비"
+      ],
+      [
+        "하지만 나비가 한 마리도 없어요.",
+        "But there isn't a single butterfly.",
+        "나비가"
+      ]
+    ],
+    "나빠지다": [
+      [
+        "날씨가 나빠졌어요.",
+        "The weather got worse.",
+        "나빠졌어요"
+      ],
+      [
+        "그날부터 개와 고양이는 사이가 나빠졌대요.",
+        "They say dogs and cats have been at odds ever since.",
+        "나빠졌대요"
+      ]
+    ],
+    "나서다": [
+      [
+        "세 형제는 물건을 들고 각자 길을 나섰어요.",
+        "Each brother took his gift and set off.",
+        "나섰어요"
+      ],
+      [
+        "궁을 나선 선화 공주는 길에서 서동을 만났어요.",
+        "After leaving the palace, Seonhwa met Seodong on the road.",
+        "나선"
       ]
     ],
     "나의": [
@@ -2354,6 +3314,66 @@
         "나의"
       ]
     ],
+    "나이": [
+      [
+        "나이가 어떻게 되세요?",
+        "How old are you?",
+        "나이가"
+      ],
+      [
+        "우투리는 어린 나이에도 남다른 힘을 지닌 아이였다.",
+        "Uturi had extraordinary strength even as a young child.",
+        "나이에도"
+      ]
+    ],
+    "날아가다": [
+      [
+        "비행기가 하늘로 날아가요.",
+        "The airplane flies into the sky.",
+        "날아가요"
+      ],
+      [
+        "그릇과 의자가 공중으로 날아가요.",
+        "Bowls and chairs fly through the air.",
+        "날아가요"
+      ]
+    ],
+    "남": [
+      [
+        "남을 도와주는 사람이 많아요.",
+        "There are many people who help strangers.",
+        "남"
+      ],
+      [
+        "반쪽이는 태어날 때 몸이 남들과 달랐어요.",
+        "Banjjogi was born with a body different from other people's.",
+        "남들과"
+      ]
+    ],
+    "남기다": [
+      [
+        "사과를 하나 남겼어요.",
+        "I left one apple.",
+        "남겼어요"
+      ],
+      [
+        "아버지가 세 아들에게 물건을 하나씩 남겼어요.",
+        "A father left an object to each of his three sons.",
+        "남겼어요"
+      ]
+    ],
+    "남다르다": [
+      [
+        "남다른 재능을 보여요.",
+        "He shows extraordinary talent.",
+        "남다른"
+      ],
+      [
+        "우투리는 어린 나이에도 남다른 힘을 지닌 아이였다.",
+        "Uturi had extraordinary strength even as a young child.",
+        "남다른"
+      ]
+    ],
     "남들": [
       [
         "남들보다 더 열심히 해요.",
@@ -2364,6 +3384,126 @@
         "남들의 시선을 신경 쓰지 마세요.",
         "Don't mind what others think.",
         "남들"
+      ]
+    ],
+    "남자": [
+      [
+        "그 남자는 키가 커요.",
+        "That man is tall.",
+        "남자"
+      ],
+      [
+        "그래서 남자 옷을 입고 서당에 갔어요.",
+        "So she put on men's clothes and went to school.",
+        "남자"
+      ]
+    ],
+    "남편": [
+      [
+        "어느 날 남편은 아내를 두고 하늘로 떠났다.",
+        "One day the husband left his wife and went to heaven.",
+        "남편은"
+      ],
+      [
+        "아내는 마침내 시험을 통과하고 남편을 다시 만났다.",
+        "In the end she passed the tests and found her husband again.",
+        "남편을"
+      ]
+    ],
+    "낮": [
+      [
+        "낮에 공원을 산책했어요.",
+        "I took a walk in the park in the afternoon.",
+        "낮"
+      ],
+      [
+        "뱀은 낮에는 뱀의 모습으로 지내고 밤이면 사람이 되었다.",
+        "By day he lived as a snake, and at night he became human.",
+        "낮에는"
+      ]
+    ],
+    "낯설다": [
+      [
+        "어느 밤 집에 돌아온 처용은 낯선 귀신을 보았어요.",
+        "One night Cheoyong came home and saw an unfamiliar spirit.",
+        "낯선"
+      ],
+      [
+        "길에서 만난 낯선 소녀에게는 빛나는 구슬이 있었어요.",
+        "A strange girl he met on the path had a shining bead.",
+        "낯선"
+      ]
+    ],
+    "내려가다": [
+      [
+        "할아버지가 다시 언덕을 굴러 내려가요.",
+        "The old man rolls down the hill again.",
+        "내려가요"
+      ],
+      [
+        "동료들이 밧줄을 붙잡는 동안 그는 조심스레 땅속으로 내려갔다.",
+        "While his companions held the rope, he carefully descended underground.",
+        "내려갔다"
+      ]
+    ],
+    "내려다보다": [
+      [
+        "산꼭대기에서 마을을 내려다보았어요.",
+        "We looked down at the village from the mountaintop.",
+        "내려다보았어요"
+      ],
+      [
+        "그리고 눈앞에 펼쳐진 땅을 내려다보았어요.",
+        "Then he looked down at the land spread before him.",
+        "내려다보았어요"
+      ]
+    ],
+    "내밀다": [
+      [
+        "자기 것인 것처럼 내밀었어요.",
+        "He insisted it was his own.",
+        "내밀었어요"
+      ],
+      [
+        "날이 밝자 소별왕은 형의 꽃을 자기 것처럼 내밀었다.",
+        "At dawn, Sobyeolwang presented his brother's flower as his own.",
+        "내밀었다"
+      ]
+    ],
+    "내보내다": [
+      [
+        "공주를 궁 밖으로 내보냈어요.",
+        "The king sent the princess out of the palace.",
+        "내보냈어요"
+      ],
+      [
+        "소문을 들은 왕은 공주를 궁 밖으로 내보냈어요.",
+        "When the king heard the rumor, he sent the princess away.",
+        "내보냈어요"
+      ]
+    ],
+    "내용": [
+      [
+        "편지의 내용을 읽었어요.",
+        "I read the content of the letter.",
+        "내용"
+      ],
+      [
+        "그 노래는 공주가 몰래 서동을 만난다는 내용이었어요.",
+        "The song said the princess secretly met Seodong.",
+        "내용이었어요"
+      ]
+    ],
+    "너머": [
+      [
+        "담 너머로 보여요.",
+        "You can see beyond the fence.",
+        "너머"
+      ],
+      [
+        "모두가 놀라 올려다보는 사이 그는 지붕 너머로 사라졌다.",
+        "While everyone stared upward in surprise, he vanished beyond the roof.",
+        "너머로"
       ]
     ],
     "넋": [
@@ -2378,6 +3518,30 @@
         "넋을"
       ]
     ],
+    "넘기다": [
+      [
+        "가족이 함께 위기를 넘겼어요.",
+        "The family got through the crisis together.",
+        "넘겼어요"
+      ],
+      [
+        "박씨가 이끈 사람들은 무사히 위기를 넘겼다.",
+        "The people she led made it through the danger safely.",
+        "넘겼다"
+      ]
+    ],
+    "넘어지다": [
+      [
+        "풀길에서 그만 넘어졌어요.",
+        "He takes a fall on the grassy path.",
+        "넘어졌어요"
+      ],
+      [
+        "여기서 넘어지면 삼 년만 산대요.",
+        "They say that if you fall here, you only live three more years.",
+        "넘어지면"
+      ]
+    ],
     "네": [
       [
         "네, 맞아요.",
@@ -2388,6 +3552,30 @@
         "네, 알겠어요.",
         "Yes, I understand.",
         "네"
+      ]
+    ],
+    "년": [
+      [
+        "이 년 동안 한국어를 공부했어요.",
+        "I studied Korean for two years.",
+        "년"
+      ],
+      [
+        "삼 년, 육 년, 구 년이에요!",
+        "Three years, six years, nine years!",
+        "년"
+      ]
+    ],
+    "노래하다": [
+      [
+        "함께 노래해요.",
+        "Let's sing together.",
+        "노래해요"
+      ],
+      [
+        "처용은 화를 내는 대신 노래하며 춤을 추었어요.",
+        "Cheoyong sang and danced instead of getting angry.",
+        "노래하며"
       ]
     ],
     "노인": [
@@ -2438,6 +3626,18 @@
         "높아요"
       ]
     ],
+    "놓다": [
+      [
+        "새들이 은하수 위에 다리를 놓아요.",
+        "The birds make a bridge across the Milky Way.",
+        "놓아요"
+      ],
+      [
+        "그 돌로 시내에 작은 다리를 놓았어요.",
+        "They used the stones to build a little bridge.",
+        "놓았어요"
+      ]
+    ],
     "놓치다": [
       [
         "좋은 기회를 놓쳤어요.",
@@ -2462,6 +3662,42 @@
         "누구"
       ]
     ],
+    "누리다": [
+      [
+        "행복을 누려요.",
+        "I enjoy happiness.",
+        "누려요"
+      ],
+      [
+        "양소유는 사랑하는 사람들과 오랫동안 부귀를 누렸다.",
+        "For many years Yang Soyu enjoyed wealth with the people he loved.",
+        "누렸다"
+      ]
+    ],
+    "눈": [
+      [
+        "밖에는 눈이 쌓인 한겨울이었어요.",
+        "Outside, snow lay deep in the middle of winter.",
+        "눈이"
+      ],
+      [
+        "눈을 뜨니 그는 다시 절에 앉은 성진이었다.",
+        "When he opened his eyes, he was Seongjin, seated in the temple again.",
+        "눈을"
+      ]
+    ],
+    "눈앞": [
+      [
+        "눈앞에 길이 보여요.",
+        "I can see the road right in front of me.",
+        "눈앞"
+      ],
+      [
+        "그리고 눈앞에 펼쳐진 땅을 내려다보았어요.",
+        "Then he looked down at the land spread before him.",
+        "눈앞에"
+      ]
+    ],
     "눈을 뜨다": [
       [
         "아침에 눈을 떴어요.",
@@ -2472,6 +3708,54 @@
         "자, 눈을 떠 보세요.",
         "Now try opening your eyes.",
         "눈을 떠"
+      ]
+    ],
+    "다가가다": [
+      [
+        "사람들이 다가가서 말았어요.",
+        "People moved closer and spoke.",
+        "다가가서"
+      ],
+      [
+        "사람들이 다가가자 말이 하늘로 올라갔어요.",
+        "When they approached, the horse rose into the sky.",
+        "다가가자"
+      ]
+    ],
+    "다니다": [
+      [
+        "할머니 댁에 자주 다녔어요.",
+        "I visited grandma's house often.",
+        "다녔어요"
+      ],
+      [
+        "한 학생이 글을 배우러 산길을 다녔어요.",
+        "A student took a mountain path to school.",
+        "다녔어요"
+      ]
+    ],
+    "다른": [
+      [
+        "그 일을 마친 뒤 왕은 강림에게 다른 임무를 맡겼다.",
+        "After settling it, the king gave Gangnim another duty.",
+        "다른"
+      ],
+      [
+        "젊은이는 땅속에서 만난 이의 도움으로 다른 길을 찾았다.",
+        "With help from someone he met below, the young man found another way out.",
+        "다른"
+      ]
+    ],
+    "다스리다": [
+      [
+        "대별왕과 소별왕은 세상을 어떻게 나누어 다스릴지 겨루었다.",
+        "Daebyeolwang and Sobyeolwang competed over how to divide the world between them.",
+        "다스릴지"
+      ],
+      [
+        "그리하여 소별왕은 이승을, 대별왕은 저승을 다스리게 되었다.",
+        "And so Sobyeolwang came to rule the living and Daebyeolwang the dead.",
+        "다스리게"
       ]
     ],
     "다음 역": [
@@ -2486,6 +3770,42 @@
         "다음 역은"
       ]
     ],
+    "다투다": [
+      [
+        "형제들이 늘 다투어요.",
+        "Siblings always compete with each other.",
+        "다투어요"
+      ],
+      [
+        "집에 오자 둘은 누가 더 잘했는지 다퉜어요.",
+        "Back home they argued over who had done more.",
+        "다퉜어요"
+      ]
+    ],
+    "닦다": [
+      [
+        "방을 깨끗이 닦아요.",
+        "Please clean the room thoroughly.",
+        "닦아요"
+      ],
+      [
+        "성진은 산속 절에서 불도를 닦던 젊은 승려였다.",
+        "Seongjin was a young monk who studied Buddhism at a mountain temple.",
+        "닦던"
+      ]
+    ],
+    "달려오다": [
+      [
+        "강아지가 저한테 달려와요.",
+        "The puppy runs over to me.",
+        "달려와요"
+      ],
+      [
+        "사람들이 달려오자 전우치는 발밑에 구름이 이는 것처럼 보이게 했다.",
+        "As people rushed up, Jeon Uchi made it look as though clouds were rising beneath his feet.",
+        "달려오자"
+      ]
+    ],
     "담다": [
       [
         "물을 병에 담았어요.",
@@ -2496,6 +3816,54 @@
         "밥을 그릇에 담아 주세요.",
         "Please put rice in the bowl.",
         "담아"
+      ]
+    ],
+    "답": [
+      [
+        "부모는 길에서 받은 질문들의 답을 알려 주었어요.",
+        "Her parents told her the answers to the questions from her journey.",
+        "답을"
+      ],
+      [
+        "오늘이는 돌아오는 길에 연꽃과 뱀에게 답을 전했어요.",
+        "On the way back, she passed the answers on to the lotus and snake.",
+        "답을"
+      ]
+    ],
+    "당나귀": [
+      [
+        "당나귀 귀가 길어요.",
+        "The donkey's ears are long.",
+        "당나귀"
+      ],
+      [
+        "임금님 귀는 당나귀 귀!",
+        "The king has donkey ears!",
+        "당나귀"
+      ]
+    ],
+    "당장": [
+      [
+        "당장 가야 해요, 시간이 없어요.",
+        "I have to go right now, there's no time.",
+        "당장"
+      ],
+      [
+        "전우치가 나타나 막아서자 관리는 당장 그를 잡으라고 외쳤다.",
+        "When Jeon Uchi intervened, the official shouted for his immediate arrest.",
+        "당장"
+      ]
+    ],
+    "닿다": [
+      [
+        "긴 항해 끝에 공주의 배가 가야에 닿았어요.",
+        "After a long voyage, the princess's ship reached Gaya.",
+        "닿았어요"
+      ],
+      [
+        "자청비는 여러 어려움을 이겨 내고 하늘나라에 닿았어요.",
+        "Jacheongbi overcame many trials and reached the heavens.",
+        "닿았어요"
       ]
     ],
     "대나무": [
@@ -2522,6 +3890,18 @@
         "대답할까요"
       ]
     ],
+    "대별왕": [
+      [
+        "대별왕과 소별왕은 세상을 어떻게 나누어 다스릴지 겨루었다.",
+        "Daebyeolwang and Sobyeolwang competed over how to divide the world between them.",
+        "대별왕과"
+      ],
+      [
+        "대별왕의 꽃이 더 곱게 피었지만 소별왕은 포기하지 않았다.",
+        "Daebyeolwang grew the finer flower, but Sobyeolwang did not give up.",
+        "대별왕의"
+      ]
+    ],
     "대하다": [
       [
         "친구를 예쁘게 대해 주세요.",
@@ -2544,6 +3924,30 @@
         "대회에 나가세요.",
         "Go to the contest.",
         "대회에"
+      ]
+    ],
+    "더하다": [
+      [
+        "아프기가 더했어요.",
+        "The illness got worse.",
+        "더했어요"
+      ],
+      [
+        "또 넘어지면 삼 년이 더해진대요.",
+        "He says another fall adds three years.",
+        "더해진대요"
+      ]
+    ],
+    "덕만": [
+      [
+        "덕만은 나중에 선덕여왕이 되었어요.",
+        "Deokman later became Queen Seondeok.",
+        "덕만은"
+      ],
+      [
+        "덕만 공주가 모란 그림을 받아요.",
+        "Princess Deokman receives a picture of peonies.",
+        "덕만"
       ]
     ],
     "던지다": [
@@ -2570,6 +3974,18 @@
         "데려갔어요"
       ]
     ],
+    "데려오다": [
+      [
+        "친구를 집에 데려왔어요.",
+        "I brought a friend home.",
+        "데려왔어요"
+      ],
+      [
+        "그는 강림에게 저승의 왕을 이승으로 데려오라고 명했다.",
+        "He ordered Gangnim to bring the king of the dead to the world of the living.",
+        "데려오라고"
+      ]
+    ],
     "도끼": [
       [
         "도끼가 날카로워요.",
@@ -2580,6 +3996,18 @@
         "도끼로 나무를 자르세요.",
         "Cut the tree with an axe.",
         "도끼로"
+      ]
+    ],
+    "도술": [
+      [
+        "전우치는 도술을 잘 부렸어요.",
+        "Jeon Uchi was skilled in magic.",
+        "도술을"
+      ],
+      [
+        "도술을 부리는 사람이에요.",
+        "He is someone who performs magic arts.",
+        "도술"
       ]
     ],
     "도와드리다": [
@@ -2594,6 +4022,42 @@
         "도와드릴게요"
       ]
     ],
+    "돈": [
+      [
+        "도깨비는 이튿날 돈을 갚았어요.",
+        "The dokkaebi repaid him the next day.",
+        "돈을"
+      ],
+      [
+        "부자는 자기 그늘이라고 하며 돈을 달라고 했어요.",
+        "A rich man said the shade was his and demanded payment.",
+        "돈을"
+      ]
+    ],
+    "돌": [
+      [
+        "사또는 돌 장승을 재판에 세웠어요.",
+        "The magistrate put the stone guardian on trial.",
+        "돌"
+      ],
+      [
+        "뱃사람들은 배에 귀한 돌도 실었어요.",
+        "The sailors also loaded treasured stones aboard.",
+        "돌도"
+      ]
+    ],
+    "돕다": [
+      [
+        "친구를 도울 때가 많아요.",
+        "I often help my friend.",
+        "도울"
+      ],
+      [
+        "그녀는 어디를 막고 누구를 먼저 도울지 차분하게 정했다.",
+        "She calmly decided which entrances to block and whom to help first.",
+        "도울지"
+      ]
+    ],
     "동료": [
       [
         "동료와 점심을 먹어요.",
@@ -2604,6 +4068,18 @@
         "이분은 제 동료예요.",
         "This is my coworker.",
         "동료예요"
+      ]
+    ],
+    "동물": [
+      [
+        "동물들은 은혜를 잊지 않고 하늘로 가는 길을 알려 주었다.",
+        "The animals remembered her kindness and showed her the way to heaven.",
+        "동물들은"
+      ],
+      [
+        "길에서 만난 동물들에게 아내는 가진 것을 기꺼이 나누어 주었다.",
+        "She gladly shared what she had with the animals she met.",
+        "동물들에게"
       ]
     ],
     "동생": [
@@ -2630,6 +4106,30 @@
         "동아줄을"
       ]
     ],
+    "동전": [
+      [
+        "총각은 동전을 내고 그늘을 샀어요.",
+        "The young man paid a few coins and bought the shade.",
+        "동전을"
+      ],
+      [
+        "도깨비가 다음 날에도 동전을 가져왔어요.",
+        "The dokkaebi brought coins the following day, too.",
+        "동전을"
+      ]
+    ],
+    "두": [
+      [
+        "두 사람은 서로 사랑해요.",
+        "The two love each other.",
+        "두"
+      ],
+      [
+        "두 사람이 다시 젊어져요.",
+        "Both of them become young again.",
+        "두"
+      ]
+    ],
     "두부": [
       [
         "두부를 국에 넣어요.",
@@ -2640,6 +4140,54 @@
         "두부 한 모 주세요.",
         "A block of tofu, please.",
         "두부"
+      ]
+    ],
+    "둘째": [
+      [
+        "맏이는 맷돌을, 둘째는 표주박과 지팡이를 받았어요.",
+        "The eldest received a millstone, and the second a gourd dipper and staff.",
+        "둘째는"
+      ],
+      [
+        "둘째는 표주박을 머리처럼, 지팡이를 팔처럼 내밀어 도깨비를 속였어요.",
+        "The second held out the gourd as a head and the staff as an arm to fool a dokkaebi.",
+        "둘째는"
+      ]
+    ],
+    "뒤따르다": [
+      [
+        "개가 주인을 뒤따라 걸어요.",
+        "The dog follows the owner.",
+        "뒤따라"
+      ],
+      [
+        "세오도 뒤따라 바다를 건넜어요.",
+        "Seo followed him across the sea.",
+        "뒤따라"
+      ]
+    ],
+    "뒤집히다": [
+      [
+        "나라가 뒤집힐 거예요.",
+        "The country will be turned upside down.",
+        "뒤집힐"
+      ],
+      [
+        "그 아이가 자라면 나라가 뒤집힐 거라고 믿는 관리들이 있었다.",
+        "Some officials believed that he would overturn the kingdom once he grew up.",
+        "뒤집힐"
+      ]
+    ],
+    "들": [
+      [
+        "들에 꽃이 많아요.",
+        "There are many flowers in the field.",
+        "들"
+      ],
+      [
+        "그 순간부터 그는 산과 들의 이치를 알게 되었어요.",
+        "From that moment, he understood how mountains and fields worked.",
+        "들의"
       ]
     ],
     "들다": [
@@ -2678,6 +4226,18 @@
         "들여다봤어요"
       ]
     ],
+    "들판": [
+      [
+        "마을 어른들이 들판에서 흰 말을 보았어요.",
+        "Village elders saw a white horse in a field.",
+        "들판에서"
+      ],
+      [
+        "영등할망은 들판에도 바다에도 씨를 뿌려요.",
+        "Grandmother Yeongdeung scatters seeds on fields and at sea.",
+        "들판에도"
+      ]
+    ],
     "등": [
       [
         "등이 아파요.",
@@ -2700,6 +4260,66 @@
         "친구를 따라가요.",
         "I follow my friend.",
         "따라가요"
+      ]
+    ],
+    "따다": [
+      [
+        "나무에서 사과를 따요.",
+        "Pick an apple from the tree.",
+        "따요"
+      ],
+      [
+        "아무도 높은 곳의 배를 따지 못해요.",
+        "No one can pick the pears high up.",
+        "따지"
+      ]
+    ],
+    "따라가다": [
+      [
+        "선생님 말을 따라가 보세요.",
+        "Try to imitate the teacher's words.",
+        "따라가 보세요"
+      ],
+      [
+        "소리를 따라간 사람은 나무에 걸린 금빛 상자를 발견했어요.",
+        "Someone followed the sound and found a golden chest hanging in a tree.",
+        "따라간"
+      ]
+    ],
+    "따르다": [
+      [
+        "총각도 그늘을 따라 집 안까지 들어갔어요.",
+        "The young man followed the shade right into the house.",
+        "따라"
+      ],
+      [
+        "반쪽이는 형들이 정해 준 길을 따르지 않았어요.",
+        "Banjjogi did not follow the path his brothers chose for him.",
+        "따르지"
+      ]
+    ],
+    "딱": [
+      [
+        "과일을 딱 잘라 드세요.",
+        "Cut the fruit with a snap and eat it.",
+        "딱"
+      ],
+      [
+        "형의 입에서 밤이 딱 소리를 냈어요.",
+        "A chestnut cracked in the man's mouth.",
+        "딱"
+      ]
+    ],
+    "딸기": [
+      [
+        "일꾼은 어디서 딸기를 구할지 몰랐어요.",
+        "The worker didn't know where to find strawberries.",
+        "딸기를"
+      ],
+      [
+        "소년은 겨울 딸기도 마찬가지라고 대답했어요.",
+        "The boy answered that winter strawberries were just the same.",
+        "딸기도"
       ]
     ],
     "때문": [
@@ -2726,6 +4346,42 @@
         "떠나서"
       ]
     ],
+    "떨어뜨리다": [
+      [
+        "유리를 떨어뜨리지 마세요.",
+        "Please don't drop the glass.",
+        "떨어뜨리지"
+      ],
+      [
+        "며느리가 방귀로 배를 떨어뜨려요.",
+        "The daughter-in-law knocks the pears down with a fart.",
+        "떨어뜨려요"
+      ]
+    ],
+    "또": [
+      [
+        "또 내일 만나요.",
+        "Let's meet again tomorrow.",
+        "또"
+      ],
+      [
+        "또 넘어지면 삼 년이 더해진대요.",
+        "He says another fall adds three years.",
+        "또"
+      ]
+    ],
+    "똑같다": [
+      [
+        "두 신발이 똑같아요.",
+        "The two shoes are the same.",
+        "똑같아요"
+      ],
+      [
+        "방 안이 똑같은 아버지들로 가득해요!",
+        "The room is full of identical fathers!",
+        "똑같은"
+      ]
+    ],
     "똑같아지다": [
       [
         "두 사진이 똑같아졌어요.",
@@ -2736,6 +4392,18 @@
         "이렇게 칠하면 색이 똑같아져요.",
         "If you paint it like this, the colors will match.",
         "똑같아져요"
+      ]
+    ],
+    "똑같이": [
+      [
+        "두 자매는 똑같이 예뻐요.",
+        "The two sisters are equally pretty.",
+        "똑같이"
+      ],
+      [
+        "꽃은 그림과 똑같이 생겼어요.",
+        "The flowers look just like the ones in the picture.",
+        "똑같이"
       ]
     ],
     "뛰어나다": [
@@ -2786,6 +4454,18 @@
         "마음이"
       ]
     ],
+    "마당": [
+      [
+        "오후가 되자 그늘이 마당 안으로 들어왔어요.",
+        "In the afternoon, the shade moved into the courtyard.",
+        "마당"
+      ],
+      [
+        "마당에 남은 사람들은 그제야 웃음을 터뜨렸다.",
+        "Only then did the people left in the courtyard burst out laughing.",
+        "마당에"
+      ]
+    ],
     "마시다": [
       [
         "물을 한 잔 마셨어요",
@@ -2796,6 +4476,42 @@
         "매일 우유를 마셔요",
         "I drink milk every day.",
         "마셔요"
+      ]
+    ],
+    "마을": [
+      [
+        "혁거세는 자라서 여러 마을을 이끌었어요.",
+        "Hyeokgeose grew up and led several villages.",
+        "마을을"
+      ],
+      [
+        "마을 어른들이 들판에서 흰 말을 보았어요.",
+        "Village elders saw a white horse in a field.",
+        "마을"
+      ]
+    ],
+    "마찬가지": [
+      [
+        "저도 마찬가지예요.",
+        "I'm the same too.",
+        "마찬가지"
+      ],
+      [
+        "소년은 겨울 딸기도 마찬가지라고 대답했어요.",
+        "The boy answered that winter strawberries were just the same.",
+        "마찬가지라고"
+      ]
+    ],
+    "마치다": [
+      [
+        "영등할망은 일을 마치고 바람과 함께 떠나요.",
+        "When her work is done, she leaves with the wind.",
+        "마치고"
+      ],
+      [
+        "그 일을 마친 뒤 왕은 강림에게 다른 임무를 맡겼다.",
+        "After settling it, the king gave Gangnim another duty.",
+        "마친"
       ]
     ],
     "마침내": [
@@ -2822,6 +4538,30 @@
         "마패에는"
       ]
     ],
+    "막": [
+      [
+        "막 도착했어요.",
+        "I just arrived.",
+        "막"
+      ],
+      [
+        "막내가 받은 것은 소리가 큰 북이었어요.",
+        "The youngest received a loud drum.",
+        "막내가"
+      ]
+    ],
+    "막내": [
+      [
+        "막내는 예뻐요.",
+        "The youngest is pretty.",
+        "막내"
+      ],
+      [
+        "막내가 북을 치자 호랑이가 나타나 춤을 췄어요.",
+        "When the youngest beat his drum, a tiger appeared and danced.",
+        "막내가"
+      ]
+    ],
     "막내딸": [
       [
         "우리 집 막내딸은 학생이에요",
@@ -2832,6 +4572,18 @@
         "막내딸이 엄마를 닮았어요",
         "The youngest daughter looks like her mother.",
         "막내딸"
+      ]
+    ],
+    "막아서다": [
+      [
+        "문이 길목을 막아서서 지나갈 수 없어요.",
+        "The door is blocking the path so we can't pass.",
+        "막아서서"
+      ],
+      [
+        "전우치가 나타나 막아서자 관리는 당장 그를 잡으라고 외쳤다.",
+        "When Jeon Uchi intervened, the official shouted for his immediate arrest.",
+        "막아서자"
       ]
     ],
     "만나서 반가워요": [
@@ -2870,6 +4622,18 @@
         "많이"
       ]
     ],
+    "맏이": [
+      [
+        "맏이는 맷돌을, 둘째는 표주박과 지팡이를 받았어요.",
+        "The eldest received a millstone, and the second a gourd dipper and staff.",
+        "맏이는"
+      ],
+      [
+        "맏이는 맷돌 소리로 나무 아래의 도둑들을 쫓았어요.",
+        "The eldest used the sound of the millstone to scare away thieves below his tree.",
+        "맏이는"
+      ]
+    ],
     "말": [
       [
         "말을 타요.",
@@ -2882,6 +4646,42 @@
         "말이"
       ]
     ],
+    "말다": [
+      [
+        "지금 가지 마세요.",
+        "Please do not go now.",
+        "마세요"
+      ],
+      [
+        "식구들이 이제 참지 말라고 해요.",
+        "Her family tells her she can let it out.",
+        "말라고"
+      ]
+    ],
+    "맡기다": [
+      [
+        "왕이 임무를 맡겼어요.",
+        "The king assigned a duty.",
+        "맡겼어요"
+      ],
+      [
+        "그 일을 마친 뒤 왕은 강림에게 다른 임무를 맡겼다.",
+        "After settling it, the king gave Gangnim another duty.",
+        "맡겼다"
+      ]
+    ],
+    "매일": [
+      [
+        "매일 아침에 달려요.",
+        "I run every morning.",
+        "매일"
+      ],
+      [
+        "소년은 매일 밭을 갈아요.",
+        "The boy plows the field every day.",
+        "매일"
+      ]
+    ],
     "맷돌": [
       [
         "임금에게는 신기한 맷돌이 있었어요.",
@@ -2892,6 +4692,18 @@
         "원하는 것을 말하면 맷돌에서 나왔어요.",
         "You could ask it for something and it would come out of the mill.",
         "맷돌에서"
+      ]
+    ],
+    "머리": [
+      [
+        "머리가 조금 아파요.",
+        "I have a slight headache.",
+        "머리가"
+      ],
+      [
+        "둘째는 표주박을 머리처럼, 지팡이를 팔처럼 내밀어 도깨비를 속였어요.",
+        "The second held out the gourd as a head and the staff as an arm to fool a dokkaebi.",
+        "머리처럼"
       ]
     ],
     "먹다": [
@@ -2909,6 +4721,18 @@
         "빵을 먹었어요.",
         "I ate some bread.",
         "먹었어요"
+      ]
+    ],
+    "먼저": [
+      [
+        "먼저 말할게요.",
+        "I will speak first.",
+        "먼저"
+      ],
+      [
+        "그녀는 어디를 막고 누구를 먼저 도울지 차분하게 정했다.",
+        "She calmly decided which entrances to block and whom to help first.",
+        "먼저"
       ]
     ],
     "멀다": [
@@ -2935,6 +4759,30 @@
         "멀리"
       ]
     ],
+    "메밀묵": [
+      [
+        "메밀묵에 간장을 조금 넣어요.",
+        "Add a little soy sauce to the buckwheat jelly.",
+        "메밀묵에"
+      ],
+      [
+        "메밀묵을 사 드릴게요.",
+        "I will buy you buckwheat jelly.",
+        "메밀묵을"
+      ]
+    ],
+    "며느리": [
+      [
+        "며느리가 방귀를 꾹 참아요.",
+        "The daughter-in-law holds in a fart.",
+        "며느리가"
+      ],
+      [
+        "며느리가 큰 방귀를 뀌어요.",
+        "She lets out a mighty fart.",
+        "며느리가"
+      ]
+    ],
     "며칠": [
       [
         "며칠만 기다려 주세요",
@@ -2957,6 +4805,66 @@
         "친구 세 명이 와요.",
         "Three friends are coming.",
         "명이"
+      ]
+    ],
+    "명하다": [
+      [
+        "선생님이 새 반장을 명하셨어요.",
+        "The teacher named a new class president.",
+        "명하셨어요"
+      ],
+      [
+        "그는 강림에게 저승의 왕을 이승으로 데려오라고 명했다.",
+        "He ordered Gangnim to bring the king of the dead to the world of the living.",
+        "명했다"
+      ]
+    ],
+    "모금": [
+      [
+        "샘물을 한 모금 마셨어요.",
+        "I drank a sip of spring water.",
+        "모금"
+      ],
+      [
+        "샘물을 한 모금 마셔요.",
+        "He takes a sip of spring water.",
+        "모금"
+      ]
+    ],
+    "모두": [
+      [
+        "세 형제 모두 받은 물건을 지혜롭게 썼어요.",
+        "All three brothers used their gifts wisely.",
+        "모두"
+      ],
+      [
+        "그곳에서는 한 해의 네 계절을 모두 볼 수 있었어요.",
+        "There she could see all four seasons of the year.",
+        "모두"
+      ]
+    ],
+    "모든": [
+      [
+        "모든 사람이 함께 왔어요.",
+        "Everyone came together.",
+        "모든"
+      ],
+      [
+        "그러나 세월이 흐르자 그 모든 즐거움도 영원할 수 없음을 깨달았다.",
+        "As time passed, though, he realized that none of those pleasures could last forever.",
+        "모든"
+      ]
+    ],
+    "모란": [
+      [
+        "사람들이 모란 씨앗을 심어요.",
+        "People plant the peony seeds.",
+        "모란"
+      ],
+      [
+        "덕만 공주가 모란 그림을 받아요.",
+        "Princess Deokman receives a picture of peonies.",
+        "모란"
       ]
     ],
     "모르다": [
@@ -2995,6 +4903,18 @@
         "모자란"
       ]
     ],
+    "목숨": [
+      [
+        "목숨이 중요해요.",
+        "Life is important.",
+        "목숨"
+      ],
+      [
+        "그는 어른이 되기 전에 목숨을 잃었다고 전해진다.",
+        "The tale says that he lost his life before he could grow up.",
+        "목숨을"
+      ]
+    ],
     "목욕": [
       [
         "아이가 목욕을 해요.",
@@ -3031,6 +4951,54 @@
         "몸이"
       ]
     ],
+    "무리하다": [
+      [
+        "무리하지 마세요.",
+        "Don't overdo it.",
+        "무리하지"
+      ],
+      [
+        "그제야 부자는 무리한 부탁이었다는 걸 깨달았어요.",
+        "Only then did the rich man realize his demand was unreasonable.",
+        "무리한"
+      ]
+    ],
+    "무사히": [
+      [
+        "무사히 집에 도착했어요.",
+        "I arrived home safely.",
+        "무사히"
+      ],
+      [
+        "박씨가 이끈 사람들은 무사히 위기를 넘겼다.",
+        "The people she led made it through the danger safely.",
+        "무사히"
+      ]
+    ],
+    "무슨": [
+      [
+        "무슨 일이에요.",
+        "What happened.",
+        "무슨"
+      ],
+      [
+        "두 자매는 집에서 무슨 일이 있었는지 털어놓았다.",
+        "The sisters told him what had happened at home.",
+        "무슨"
+      ]
+    ],
+    "묵": [
+      [
+        "묵을 작게 썰어요.",
+        "Cut the savory jelly into little pieces.",
+        "묵을"
+      ],
+      [
+        "묵을 먹어 본 적 있어요.",
+        "I have eaten savory jelly before.",
+        "묵을"
+      ]
+    ],
     "문": [
       [
         "문을 닫아 주세요.",
@@ -3046,6 +5014,18 @@
         "문 앞에서 만나요.",
         "Let’s meet in front of the door.",
         "문"
+      ]
+    ],
+    "문도령": [
+      [
+        "자청비는 문도령과 함께 글을 배우고 싶었어요.",
+        "Jacheongbi wanted to study alongside Mun Doryeong.",
+        "문도령과"
+      ],
+      [
+        "문도령은 착한 사람이에요.",
+        "Mun Doryeong is a kind person.",
+        "문도령"
       ]
     ],
     "묻다": [
@@ -3089,6 +5069,18 @@
         "물건을"
       ]
     ],
+    "물리치다": [
+      [
+        "반쪽이는 힘과 꾀로 호랑이를 물리쳤어요.",
+        "Banjjogi drove the tiger away with strength and wit.",
+        "물리쳤어요"
+      ],
+      [
+        "그는 꾀를 써서 괴물을 물리치고 갇힌 사람들을 풀어 주었다.",
+        "He outwitted the monster and freed the prisoners.",
+        "물리치고"
+      ]
+    ],
     "민수": [
       [
         "민수 씨, 안녕하세요.",
@@ -3108,6 +5100,18 @@
         "바나나를"
       ]
     ],
+    "바꾸다": [
+      [
+        "꽃을 서로 바꾸었어요.",
+        "They swapped the flowers.",
+        "바꾸었어요"
+      ],
+      [
+        "소별왕은 형이 잠든 사이 두 사람의 꽃을 바꿔 놓았다.",
+        "While his brother slept, Sobyeolwang swapped the two flowers.",
+        "바꿔"
+      ]
+    ],
     "바다": [
       [
         "바다에 가고 싶어요.",
@@ -3120,6 +5124,42 @@
         "바다에서"
       ]
     ],
+    "바닷가": [
+      [
+        "연오와 세오는 신라 바닷가에 살았어요.",
+        "Yeono and Seo lived on the coast of Silla.",
+        "바닷가에"
+      ],
+      [
+        "수로는 바닷가에서 공주를 반갑게 맞았어요.",
+        "Suro welcomed her warmly on the shore.",
+        "바닷가에서"
+      ]
+    ],
+    "바닷바람": [
+      [
+        "바닷바람이 불어요.",
+        "The sea breeze is blowing.",
+        "바닷바람"
+      ],
+      [
+        "영등할망이 올 때 바닷바람이 세게 불어요.",
+        "In the tale, the sea wind blows hard when she comes.",
+        "바닷바람이"
+      ]
+    ],
+    "바라다": [
+      [
+        "섬 사람들은 바다에서 먹을 것이 많이 나기를 바라요.",
+        "The islanders hope the sea will provide plenty of food.",
+        "바라요"
+      ],
+      [
+        "한평생 같았던 꿈에서 깨어난 성진은 자신이 바라던 삶을 다시 생각했다.",
+        "Waking from a dream that felt like an entire lifetime, he reconsidered the life he had wanted.",
+        "바라던"
+      ]
+    ],
     "바리": [
       [
         "왕과 왕비는 막내딸 바리를 버렸어요.",
@@ -3130,6 +5170,18 @@
         "다른 사람들이 바리를 데려다가 길렀어요.",
         "Other people took Bari in and raised her.",
         "바리를"
+      ]
+    ],
+    "바위": [
+      [
+        "어느 날 바위가 연오를 싣고 바다를 건넜어요.",
+        "One day a rock carried Yeono across the sea.",
+        "바위가"
+      ],
+      [
+        "관리들이 그를 찾아 나서자 우투리는 바위 속에 몸을 숨겼다.",
+        "When the officials came looking, Uturi hid inside a rock.",
+        "바위"
       ]
     ],
     "박씨": [
@@ -3151,6 +5203,78 @@
         "밖에서"
       ]
     ],
+    "반갑다": [
+      [
+        "만나서 반갑습니다.",
+        "Nice to meet you.",
+        "반갑습니다"
+      ],
+      [
+        "수로는 바닷가에서 공주를 반갑게 맞았어요.",
+        "Suro welcomed her warmly on the shore.",
+        "반갑게"
+      ]
+    ],
+    "반쪽이": [
+      [
+        "형들은 반쪽이가 약하다고 생각했어요.",
+        "His brothers thought Banjjogi was weak.",
+        "반쪽이가"
+      ],
+      [
+        "욕심 많은 부자가 반쪽이를 얕봤어요.",
+        "A greedy rich man underestimated Banjjogi.",
+        "반쪽이를"
+      ]
+    ],
+    "발견하다": [
+      [
+        "새 길을 발견했어요.",
+        "I discovered a new path.",
+        "발견했어요"
+      ],
+      [
+        "소리를 따라간 사람은 나무에 걸린 금빛 상자를 발견했어요.",
+        "Someone followed the sound and found a golden chest hanging in a tree.",
+        "발견했어요"
+      ]
+    ],
+    "밝다": [
+      [
+        "그날 해와 달이 다시 밝아졌다고 해요.",
+        "They say the sun and moon shone again that day.",
+        "밝아졌다고"
+      ],
+      [
+        "날이 밝자 소별왕은 형의 꽃을 자기 것처럼 내밀었다.",
+        "At dawn, Sobyeolwang presented his brother's flower as his own.",
+        "밝자"
+      ]
+    ],
+    "밝혀내다": [
+      [
+        "진실을 밝혀내야 해요.",
+        "We must uncover the truth.",
+        "밝혀내야"
+      ],
+      [
+        "사또는 그들의 말을 듣고 새어머니의 속임수를 밝혀냈다.",
+        "The magistrate heard them out and uncovered their stepmother's deceit.",
+        "밝혀냈다"
+      ]
+    ],
+    "밝히다": [
+      [
+        "경찰이 사건의 원인을 밝혔어요.",
+        "The police uncovered the cause of the incident.",
+        "밝혔어요"
+      ],
+      [
+        "자기가 온 까닭을 밝혔어요.",
+        "He explained the reason he came.",
+        "밝혔어요"
+      ]
+    ],
     "밤": [
       [
         "밤에 집에 와요.",
@@ -3161,6 +5285,18 @@
         "밤이 깊었어요.",
         "It’s late at night.",
         "밤이"
+      ]
+    ],
+    "밤중": [
+      [
+        "밤중에도 잠을 자지 않았어요.",
+        "I didn't sleep even in the middle of the night.",
+        "밤중에도"
+      ],
+      [
+        "밤중에 도깨비들이 방망이를 들고 나타났어요.",
+        "In the middle of the night, dokkaebi appeared carrying clubs.",
+        "밤중에"
       ]
     ],
     "밥": [
@@ -3180,6 +5316,54 @@
         "밥"
       ]
     ],
+    "밧줄": [
+      [
+        "그는 사람들을 차례로 밧줄에 태워 위로 올려 보냈다.",
+        "He sent the people up one by one on the rope.",
+        "밧줄에"
+      ],
+      [
+        "하지만 동료들은 그를 기다리지 않고 밧줄을 거두어 갔다.",
+        "But his companions took away the rope without waiting for him.",
+        "밧줄을"
+      ]
+    ],
+    "방": [
+      [
+        "아기 방이 참 예뻐요.",
+        "The baby's room is really pretty.",
+        "방이"
+      ],
+      [
+        "방 안이 똑같은 아버지들로 가득해요!",
+        "The room is full of identical fathers!",
+        "방"
+      ]
+    ],
+    "방귀": [
+      [
+        "며느리가 방귀를 꾹 참아요.",
+        "The daughter-in-law holds in a fart.",
+        "방귀를"
+      ],
+      [
+        "며느리가 큰 방귀를 뀌어요.",
+        "She lets out a mighty fart.",
+        "방귀를"
+      ]
+    ],
+    "방망이": [
+      [
+        "도깨비가 방망이를 치자 음식이 나왔어요.",
+        "When one struck with its club, food appeared.",
+        "방망이를"
+      ],
+      [
+        "밤중에 도깨비들이 방망이를 들고 나타났어요.",
+        "In the middle of the night, dokkaebi appeared carrying clubs.",
+        "방망이를"
+      ]
+    ],
     "배": [
       [
         "배가 달아요.",
@@ -3190,6 +5374,18 @@
         "배 한 개 주세요.",
         "One pear, please.",
         "배"
+      ]
+    ],
+    "백제": [
+      [
+        "전설에서는 서동이 훗날 백제의 왕이 되었다고 해요.",
+        "In the legend, Seodong later became king of Baekje.",
+        "백제의"
+      ],
+      [
+        "백제에는 좋은 왕이 있었어요.",
+        "Baekje had a good king.",
+        "백제"
       ]
     ],
     "버스": [
@@ -3240,6 +5436,18 @@
         "번번이"
       ]
     ],
+    "벌": [
+      [
+        "벌로 비단을 내라고 했어요.",
+        "As a punishment, he demanded the silk.",
+        "벌로"
+      ],
+      [
+        "구경꾼들이 웃자 사또는 벌로 비단을 내라고 했어요.",
+        "When the crowd laughed, he ordered them to pay a fine in silk.",
+        "벌로"
+      ]
+    ],
     "법": [
       [
         "소금이 계속 나왔지만, 도둑은 멈추는 법을 몰랐어요.",
@@ -3276,6 +5484,30 @@
         "베이지색이에요"
       ]
     ],
+    "베틀": [
+      [
+        "할머니는 베틀에서 일해요.",
+        "Grandmother works at the loom.",
+        "베틀"
+      ],
+      [
+        "직녀는 베틀로 옷감을 짜요.",
+        "Jiknyeo weaves cloth on a loom.",
+        "베틀로"
+      ]
+    ],
+    "벼슬": [
+      [
+        "벼슬에 오르다.",
+        "To rise to a government office.",
+        "벼슬"
+      ],
+      [
+        "양소유는 높은 벼슬에 올라 많은 사람의 부러움을 샀다.",
+        "Yang Soyu rose to high office and became the envy of many.",
+        "벼슬에"
+      ]
+    ],
     "변하다": [
       [
         "날씨가 갑자기 변했어요.",
@@ -3288,6 +5520,18 @@
         "변해요"
       ]
     ],
+    "별": [
+      [
+        "하늘에 별이 많아요.",
+        "There are many stars in the sky.",
+        "별"
+      ],
+      [
+        "이야기 속에서 일곱 아들은 하늘의 별이 되었어요.",
+        "In the tale, the seven sons became stars in the sky.",
+        "별이"
+      ]
+    ],
     "병": [
       [
         "물 한 병 주세요.",
@@ -3298,6 +5542,18 @@
         "우유 두 병을 샀어요.",
         "I bought two bottles of milk.",
         "병을"
+      ]
+    ],
+    "병법": [
+      [
+        "병법을 배우는 것이 중요해요.",
+        "Learning military strategy is important.",
+        "병법을"
+      ],
+      [
+        "박씨는 아랑곳하지 않고 책을 읽으며 병법을 익혔다.",
+        "Lady Park paid them little mind and kept studying strategy.",
+        "병법을"
       ]
     ],
     "보다": [
@@ -3329,6 +5585,30 @@
         "보안 검색은"
       ]
     ],
+    "부귀": [
+      [
+        "부귀를 누려요.",
+        "They enjoy wealth and nobility.",
+        "부귀"
+      ],
+      [
+        "양소유는 사랑하는 사람들과 오랫동안 부귀를 누렸다.",
+        "For many years Yang Soyu enjoyed wealth with the people he loved.",
+        "부귀를"
+      ]
+    ],
+    "부러움": [
+      [
+        "부러움이 많아요.",
+        "There is a lot of envy.",
+        "부러움"
+      ],
+      [
+        "양소유는 높은 벼슬에 올라 많은 사람의 부러움을 샀다.",
+        "Yang Soyu rose to high office and became the envy of many.",
+        "부러움을"
+      ]
+    ],
     "부모": [
       [
         "부모님을 존중해요.",
@@ -3339,6 +5619,54 @@
         "바리가 가져온 물을 마시고 부모는 다시 건강해졌어요.",
         "Her parents drank the water she brought and grew well again.",
         "부모는"
+      ]
+    ],
+    "부씨": [
+      [
+        "제 선생님은 부씨예요.",
+        "My teacher's family name is Bu.",
+        "부씨예요"
+      ],
+      [
+        "그곳에서 고씨와 양씨와 부씨가 나왔어요.",
+        "Three men, Go, Yang, and Bu, emerged from them.",
+        "부씨가"
+      ]
+    ],
+    "부자": [
+      [
+        "그 사람은 아주 큰 부자예요.",
+        "That person is very rich.",
+        "부자예요"
+      ],
+      [
+        "욕심 많은 부자가 반쪽이를 얕봤어요.",
+        "A greedy rich man underestimated Banjjogi.",
+        "부자가"
+      ]
+    ],
+    "부탁": [
+      [
+        "부탁 하나 있어요.",
+        "I have one request.",
+        "부탁"
+      ],
+      [
+        "그제야 부자는 무리한 부탁이었다는 걸 깨달았어요.",
+        "Only then did the rich man realize his demand was unreasonable.",
+        "부탁이었다는"
+      ]
+    ],
+    "북": [
+      [
+        "막내가 받은 것은 소리가 큰 북이었어요.",
+        "The youngest received a loud drum.",
+        "북이었어요"
+      ],
+      [
+        "막내가 북을 치자 호랑이가 나타나 춤을 췄어요.",
+        "When the youngest beat his drum, a tiger appeared and danced.",
+        "북을"
       ]
     ],
     "분": [
@@ -3365,6 +5693,42 @@
         "불어"
       ]
     ],
+    "불도": [
+      [
+        "불도를 닦다니 경건해요.",
+        "He practices Buddhist teachings devoutly.",
+        "불도"
+      ],
+      [
+        "성진은 산속 절에서 불도를 닦던 젊은 승려였다.",
+        "Seongjin was a young monk who studied Buddhism at a mountain temple.",
+        "불도를"
+      ]
+    ],
+    "붉다": [
+      [
+        "하늘이 붉게 물들었어요.",
+        "The sky turned red.",
+        "붉게"
+      ],
+      [
+        "정원에 붉은 꽃이 피어요.",
+        "Red flowers bloom in the garden.",
+        "붉은"
+      ]
+    ],
+    "붙잡다": [
+      [
+        "땅속에는 사람들을 붙잡아 둔 무서운 괴물이 있었다.",
+        "Below the ground lived a fearsome monster that held people captive.",
+        "붙잡아"
+      ],
+      [
+        "동료들이 밧줄을 붙잡는 동안 그는 조심스레 땅속으로 내려갔다.",
+        "While his companions held the rope, he carefully descended underground.",
+        "붙잡는"
+      ]
+    ],
     "브라질": [
       [
         "브라질에 가 보고 싶어요.",
@@ -3389,6 +5753,66 @@
         "노인이 산길을 걷다가 빈 집에 들어갔어요.",
         "An old man went into an empty house off a mountain trail.",
         "빈"
+      ]
+    ],
+    "비단": [
+      [
+        "그 가운데 자기 비단이 있었어요.",
+        "His own silk was among it.",
+        "비단이"
+      ],
+      [
+        "장수는 사람들이 가져온 비단을 살펴봤어요.",
+        "The merchant examined the silk people brought.",
+        "비단을"
+      ]
+    ],
+    "비밀": [
+      [
+        "장수는 숲에서 비밀을 말했어요.",
+        "The hat maker told his secret in the grove.",
+        "비밀을"
+      ],
+      [
+        "모자 장수만 왕의 비밀을 알아요.",
+        "Only the hat maker knows the king's secret.",
+        "비밀을"
+      ]
+    ],
+    "빌리다": [
+      [
+        "도서관에서 책을 빌렸어요.",
+        "I borrowed a book from the library.",
+        "빌렸어요"
+      ],
+      [
+        "돈을 빌려 주세요.",
+        "Please lend me money.",
+        "빌려"
+      ]
+    ],
+    "빛": [
+      [
+        "달빛이 예뻐요.",
+        "The moonlight is beautiful.",
+        "빛"
+      ],
+      [
+        "그러자 신라에서 해와 달의 빛이 사라졌어요.",
+        "Then the light of the sun and moon vanished from Silla.",
+        "빛이"
+      ]
+    ],
+    "빛나다": [
+      [
+        "밤하늘에 별이 빛나요.",
+        "Stars shine in the night sky.",
+        "빛나요"
+      ],
+      [
+        "길에서 만난 낯선 소녀에게는 빛나는 구슬이 있었어요.",
+        "A strange girl he met on the path had a shining bead.",
+        "빛나는"
       ]
     ],
     "빠": [
@@ -3427,6 +5851,30 @@
         "빨간색이에요"
       ]
     ],
+    "빼앗다": [
+      [
+        "도둑이 지갑을 빼앗았어요.",
+        "The thief took away the wallet.",
+        "빼앗았어요"
+      ],
+      [
+        "욕심 많은 사또가 항아리를 빼앗아요.",
+        "A greedy magistrate takes away the jar.",
+        "빼앗아요"
+      ]
+    ],
+    "뿌리다": [
+      [
+        "영등할망은 들판에도 바다에도 씨를 뿌려요.",
+        "Grandmother Yeongdeung scatters seeds on fields and at sea.",
+        "뿌려요"
+      ],
+      [
+        "사람들은 씨를 뿌리고 가축을 기르기 시작했어요.",
+        "The people began to sow seeds and raise livestock.",
+        "뿌리고"
+      ]
+    ],
     "사": [
       [
         "사 층에 있어요.",
@@ -3437,6 +5885,18 @@
         "사 번 출구로 나가세요.",
         "Leave through Exit 4.",
         "사 번"
+      ]
+    ],
+    "사건": [
+      [
+        "저승의 왕은 강림과 함께 이승에 와서 사건을 풀어 주었다.",
+        "The king accompanied Gangnim back and resolved the case.",
+        "사건을"
+      ],
+      [
+        "어느 고을에서 연달아 사람이 죽자 사또는 사건을 풀 길을 찾았다.",
+        "When deaths followed one another in a district, its magistrate looked for a way to solve the case.",
+        "사건을"
       ]
     ],
     "사과": [
@@ -3461,6 +5921,18 @@
         "사냥 대회에서 온달은 남들보다 뛰어난 솜씨를 보였어요.",
         "At the royal hunt, Ondal showed greater skill than the others.",
         "사냥"
+      ]
+    ],
+    "사냥하다": [
+      [
+        "산에서 사냥했어요.",
+        "I hunted in the mountains.",
+        "사냥했어요"
+      ],
+      [
+        "세 사람은 섬에서 사냥하며 살았어요.",
+        "The three lived by hunting on the island.",
+        "사냥하며"
       ]
     ],
     "사라지다": [
@@ -3490,6 +5962,30 @@
         "두 사람이 기다려요.",
         "Two people are waiting.",
         "사람이"
+      ]
+    ],
+    "사랑하다": [
+      [
+        "두 사람은 서로 사랑해요.",
+        "The two love each other.",
+        "사랑해요"
+      ],
+      [
+        "양소유는 사랑하는 사람들과 오랫동안 부귀를 누렸다.",
+        "For many years Yang Soyu enjoyed wealth with the people he loved.",
+        "사랑하는"
+      ]
+    ],
+    "사신": [
+      [
+        "신라 임금이 두 사람에게 사신을 보냈어요.",
+        "The king of Silla sent an envoy to the pair.",
+        "사신을"
+      ],
+      [
+        "세오는 자신이 짠 비단을 사신에게 주었어요.",
+        "Seo gave the envoy silk she had woven.",
+        "사신에게"
       ]
     ],
     "사케": [
@@ -3559,11 +6055,59 @@
         "살이에요"
       ]
     ],
+    "살펴보다": [
+      [
+        "비단을 자세히 살펴봤어요.",
+        "He looked over the silk closely.",
+        "살펴봤어요"
+      ],
+      [
+        "장수는 사람들이 가져온 비단을 살펴봤어요.",
+        "The merchant examined the silk people brought.",
+        "살펴봤어요"
+      ]
+    ],
     "삼백": [
       [
         "사과가 삼백 원이에요.",
         "An apple costs three hundred won.",
         "삼백 원"
+      ]
+    ],
+    "삼키다": [
+      [
+        "약은 물과 함께 삼켜요.",
+        "Swallow the medicine with water.",
+        "삼켜요"
+      ],
+      [
+        "다음에 여우를 만났을 때 학생은 구슬을 삼켰어요.",
+        "The next time he met the fox, the student swallowed the bead.",
+        "삼켰어요"
+      ]
+    ],
+    "상인": [
+      [
+        "상인이 시장을 열어요.",
+        "The merchant opens the market.",
+        "상인"
+      ],
+      [
+        "상인들이 높은 나무를 올려다봐요.",
+        "Some merchants look up at a tall tree.",
+        "상인들이"
+      ]
+    ],
+    "상자": [
+      [
+        "상자 안에는 어린 아기가 들어 있었어요.",
+        "Inside the chest was a baby.",
+        "상자"
+      ],
+      [
+        "사람들이 조심스럽게 상자를 열어 보았어요.",
+        "The people opened the chest carefully.",
+        "상자를"
       ]
     ],
     "새": [
@@ -3590,6 +6134,30 @@
         "샘을"
       ]
     ],
+    "샘물": [
+      [
+        "샘물이 참 시원해요.",
+        "The spring water is really cool.",
+        "샘물이"
+      ],
+      [
+        "샘물을 한 모금 마셔요.",
+        "He takes a sip of spring water.",
+        "샘물을"
+      ]
+    ],
+    "생각": [
+      [
+        "좋은 생각을 했어요.",
+        "I had a good thought.",
+        "생각을"
+      ],
+      [
+        "아이가 웃으며 좋은 생각을 말해요.",
+        "A child smiles and shares an idea.",
+        "생각을"
+      ]
+    ],
     "생기다": [
       [
         "길이 생겼어요.",
@@ -3600,6 +6168,42 @@
         "흙이 떨어진 곳마다 작은 언덕이 생겼어요.",
         "A low hill formed wherever earth fell.",
         "생겼어요"
+      ]
+    ],
+    "서당": [
+      [
+        "옛날에는 서당에서 글을 배웠어요.",
+        "In the old days, children learned to read at village schools.",
+        "서당에서"
+      ],
+      [
+        "그래서 남자 옷을 입고 서당에 갔어요.",
+        "So she put on men's clothes and went to school.",
+        "서당에"
+      ]
+    ],
+    "서동": [
+      [
+        "서동은 마를 캐서 장터에 내다 팔았어요.",
+        "Seodong dug up yams and sold them at the market.",
+        "서동은"
+      ],
+      [
+        "궁을 나선 선화 공주는 길에서 서동을 만났어요.",
+        "After leaving the palace, Seonhwa met Seodong on the road.",
+        "서동을"
+      ]
+    ],
+    "선화": [
+      [
+        "그는 신라의 선화 공주 이야기를 들었어요.",
+        "He heard of Princess Seonhwa of Silla.",
+        "선화"
+      ],
+      [
+        "궁을 나선 선화 공주는 길에서 서동을 만났어요.",
+        "After leaving the palace, Seonhwa met Seodong on the road.",
+        "선화"
       ]
     ],
     "설문대할망": [
@@ -3626,6 +6230,42 @@
         "섬이"
       ]
     ],
+    "성진": [
+      [
+        "눈을 뜨니 그는 다시 절에 앉은 성진이었다.",
+        "When he opened his eyes, he was Seongjin, seated in the temple again.",
+        "성진이었다"
+      ],
+      [
+        "성진은 산속 절에서 불도를 닦던 젊은 승려였다.",
+        "Seongjin was a young monk who studied Buddhism at a mountain temple.",
+        "성진은"
+      ]
+    ],
+    "세": [
+      [
+        "세 사람은 섬에서 사냥하며 살았어요.",
+        "The three lived by hunting on the island.",
+        "세"
+      ],
+      [
+        "세 형제는 물건을 들고 각자 길을 나섰어요.",
+        "Each brother took his gift and set off.",
+        "세"
+      ]
+    ],
+    "세계": [
+      [
+        "두 세계 사이를 오갔어요.",
+        "He went back and forth between two worlds.",
+        "세계"
+      ],
+      [
+        "그때부터 강림은 두 세계 사이를 오가게 되었다.",
+        "From then on he traveled between the two worlds.",
+        "세계"
+      ]
+    ],
     "세다": [
       [
         "할머니는 힘이 셌어요.",
@@ -3636,6 +6276,30 @@
         "할망은 키가 아주 컸고 힘도 셌어요.",
         "She was very tall and very strong.",
         "셌어요"
+      ]
+    ],
+    "세속": [
+      [
+        "승려는 세속을 떠났어요.",
+        "The monk left the worldly life behind.",
+        "세속을"
+      ],
+      [
+        "세속을 멀리 살아요.",
+        "He lives far from worldly life.",
+        "세속"
+      ]
+    ],
+    "세오": [
+      [
+        "세오도 뒤따라 바다를 건넜어요.",
+        "Seo followed him across the sea.",
+        "세오도"
+      ],
+      [
+        "연오와 세오는 신라 바닷가에 살았어요.",
+        "Yeono and Seo lived on the coast of Silla.",
+        "세오는"
       ]
     ],
     "세월": [
@@ -3662,6 +6326,18 @@
         "소금이"
       ]
     ],
+    "소녀": [
+      [
+        "제주에 자청비라는 총명한 소녀가 살았어요.",
+        "A clever girl named Jacheongbi lived on Jeju.",
+        "소녀가"
+      ],
+      [
+        "길에서 만난 낯선 소녀에게는 빛나는 구슬이 있었어요.",
+        "A strange girl he met on the path had a shining bead.",
+        "소녀에게는"
+      ]
+    ],
     "소년": [
       [
         "소년이 학교에 갔어요",
@@ -3672,6 +6348,90 @@
         "조선 시대에 홍길동이라는 소년이 살았어요.",
         "A boy named Hong Gildong lived during the Joseon dynasty.",
         "소년이"
+      ]
+    ],
+    "소문": [
+      [
+        "이상한 소문이 났어요.",
+        "A strange rumor spread.",
+        "소문"
+      ],
+      [
+        "소문을 들은 왕은 공주를 궁 밖으로 내보냈어요.",
+        "When the king heard the rumor, he sent the princess away.",
+        "소문을"
+      ]
+    ],
+    "소별왕": [
+      [
+        "날이 밝자 소별왕은 형의 꽃을 자기 것처럼 내밀었다.",
+        "At dawn, Sobyeolwang presented his brother's flower as his own.",
+        "소별왕은"
+      ],
+      [
+        "소별왕은 형이 잠든 사이 두 사람의 꽃을 바꿔 놓았다.",
+        "While his brother slept, Sobyeolwang swapped the two flowers.",
+        "소별왕은"
+      ]
+    ],
+    "소식": [
+      [
+        "동생은 그 소식을 듣고 욕심이 났어요.",
+        "The younger brother heard about it and grew greedy.",
+        "소식을"
+      ],
+      [
+        "그 소식은 곧 신라 임금에게 전해졌어요.",
+        "The news soon reached the king of Silla.",
+        "소식은"
+      ]
+    ],
+    "속다": [
+      [
+        "이번에는 도깨비들이 속지 않았어요.",
+        "This time the dokkaebi weren't fooled.",
+        "속지"
+      ],
+      [
+        "관리는 한참 뒤에야 자신이 속았다는 것을 알아차렸다.",
+        "It took the official a while to realize he had been fooled.",
+        "속았다는"
+      ]
+    ],
+    "속이다": [
+      [
+        "사람을 속이지 마세요.",
+        "Please do not deceive people.",
+        "속이지"
+      ],
+      [
+        "전우치는 사람의 눈을 속이는 도술을 부릴 줄 알았다.",
+        "Jeon Uchi knew magic that could fool the eye.",
+        "속이는"
+      ]
+    ],
+    "속임수": [
+      [
+        "사또는 그들의 말을 듣고 새어머니의 속임수를 밝혀냈다.",
+        "The magistrate heard them out and uncovered their stepmother's deceit.",
+        "속임수를"
+      ],
+      [
+        "이 이야기에서는 이승에 속임수가 남은 까닭을 그 일에서 찾는다.",
+        "The story traces the presence of deceit in the living world to that act.",
+        "속임수가"
+      ]
+    ],
+    "손": [
+      [
+        "손을 잡아 주세요.",
+        "Please hold my hand.",
+        "손을"
+      ],
+      [
+        "소년과 여동생이 웃으며 손을 저었어요.",
+        "The boy and his younger sister smiled and waved the offer away.",
+        "손을"
       ]
     ],
     "손톱": [
@@ -3734,6 +6494,30 @@
         "수"
       ]
     ],
+    "수군거리다": [
+      [
+        "아주 수군거리고 있어요.",
+        "They are talking in whispers.",
+        "수군거리고"
+      ],
+      [
+        "박씨가 책을 읽는 동안 마당에서는 수군거리는 소리가 났다.",
+        "While Lady Park read, people whispered in the courtyard.",
+        "수군거리는"
+      ]
+    ],
+    "수로": [
+      [
+        "공주는 수로를 만나러 배에 올랐어요.",
+        "The princess boarded a ship to meet Suro.",
+        "수로를"
+      ],
+      [
+        "가야에 수로라는 임금이 있었다고 해요.",
+        "There is a tale of a king named Suro in Gaya.",
+        "수로라는"
+      ]
+    ],
     "수진": [
       [
         "수진 씨는 지금 집에 있어요.",
@@ -3746,6 +6530,42 @@
         "수하물 찾는 곳으로 가세요.",
         "Go to baggage claim.",
         "수하물 찾는 곳으로"
+      ]
+    ],
+    "순간": [
+      [
+        "그 순간을 아직도 기억해요.",
+        "I still remember that moment.",
+        "순간을"
+      ],
+      [
+        "그 순간부터 그는 산과 들의 이치를 알게 되었어요.",
+        "From that moment, he understood how mountains and fields worked.",
+        "순간부터"
+      ]
+    ],
+    "숨다": [
+      [
+        "아기가 이불 밑에 숨았어요.",
+        "The baby hid under the blanket.",
+        "숨았"
+      ],
+      [
+        "어머니는 압박을 견디다 못해 우투리가 숨은 곳을 말했다.",
+        "Unable to bear the pressure, she told them where Uturi was hiding.",
+        "숨은"
+      ]
+    ],
+    "숲": [
+      [
+        "장수가 대나무 숲으로 갔어요.",
+        "The hat maker went to a bamboo grove.",
+        "숲으로"
+      ],
+      [
+        "장수는 숲에서 비밀을 말했어요.",
+        "The hat maker told his secret in the grove.",
+        "숲에서"
       ]
     ],
     "쉬다": [
@@ -3772,6 +6592,30 @@
         "스물셋까지"
       ]
     ],
+    "스승": [
+      [
+        "우리 스승은 친절해요.",
+        "Our teacher is kind.",
+        "스승"
+      ],
+      [
+        "스승은 그 구슬을 얻으면 특별한 지혜가 생긴다고 일러 주었어요.",
+        "His teacher told him that the bead could bring special knowledge.",
+        "스승은"
+      ]
+    ],
+    "승려": [
+      [
+        "그 승려분은 자비로우세요.",
+        "That monk is very compassionate.",
+        "승려"
+      ],
+      [
+        "성진은 산속 절에서 불도를 닦던 젊은 승려였다.",
+        "Seongjin was a young monk who studied Buddhism at a mountain temple.",
+        "승려였다"
+      ]
+    ],
     "시기하다": [
       [
         "친구를 시기하지 마세요",
@@ -3784,6 +6628,18 @@
         "시기한"
       ]
     ],
+    "시내": [
+      [
+        "숲속에 작은 시내가 흘러요.",
+        "A small stream flows through the woods.",
+        "시내가"
+      ],
+      [
+        "어머니는 밤에 차가운 시내를 건넜어요.",
+        "At night their mother crossed a cold stream.",
+        "시내를"
+      ]
+    ],
     "시대": [
       [
         "조선 시대에 한글이 만들어졌어요.",
@@ -3794,6 +6650,54 @@
         "조선 시대에 홍길동이라는 소년이 살았어요.",
         "A boy named Hong Gildong lived during the Joseon dynasty.",
         "시대에"
+      ]
+    ],
+    "시댁": [
+      [
+        "시댁에 처음 갔어요.",
+        "I went to my husband's home for the first time.",
+        "시댁"
+      ],
+      [
+        "시댁 식구들은 박씨의 재주를 알아보지 못했다.",
+        "Her husband's family failed to recognize her talents.",
+        "시댁"
+      ]
+    ],
+    "시작하다": [
+      [
+        "농사를 시작했어요.",
+        "They started farming.",
+        "시작했어요"
+      ],
+      [
+        "사람들은 씨를 뿌리고 가축을 기르기 시작했어요.",
+        "The people began to sow seeds and raise livestock.",
+        "시작했어요"
+      ]
+    ],
+    "시험": [
+      [
+        "거기서도 몇 가지 시험을 더 치러야 했다.",
+        "She still had several trials to face there.",
+        "시험을"
+      ],
+      [
+        "아내는 마침내 시험을 통과하고 남편을 다시 만났다.",
+        "In the end she passed the tests and found her husband again.",
+        "시험을"
+      ]
+    ],
+    "식구": [
+      [
+        "식구들이 이제 참지 말라고 해요.",
+        "Her family tells her she can let it out.",
+        "식구들이"
+      ],
+      [
+        "식구들도 웃으며 며느리를 칭찬해요.",
+        "Her family laughs and praises her, too.",
+        "식구들도"
       ]
     ],
     "신기하다": [
@@ -3832,6 +6736,18 @@
         "신용카드"
       ]
     ],
+    "싣다": [
+      [
+        "뱃사람들은 배에 귀한 돌도 실었어요.",
+        "The sailors also loaded treasured stones aboard.",
+        "실었어요"
+      ],
+      [
+        "어느 날 바위가 연오를 싣고 바다를 건넜어요.",
+        "One day a rock carried Yeono across the sea.",
+        "싣고"
+      ]
+    ],
     "실례합니다": [
       [
         "실례합니다, 화장실이 어디예요?",
@@ -3842,6 +6758,18 @@
         "실례합니다, 이 자리 비었어요?",
         "Excuse me, is this seat free?",
         "실례합니다"
+      ]
+    ],
+    "심다": [
+      [
+        "사람들이 모란 씨앗을 심어요.",
+        "People plant the peony seeds.",
+        "심어요"
+      ],
+      [
+        "사람들은 그 씨앗을 심어 곡식을 거두었어요.",
+        "People planted the seeds and harvested grain.",
+        "심어"
       ]
     ],
     "십구": [
@@ -3976,6 +6904,18 @@
         "쌓은"
       ]
     ],
+    "쌓이다": [
+      [
+        "책상이 쌓였어요.",
+        "The books have piled up.",
+        "쌓였"
+      ],
+      [
+        "밖에는 눈이 쌓인 한겨울이었어요.",
+        "Outside, snow lay deep in the middle of winter.",
+        "쌓인"
+      ]
+    ],
     "쏟아지다": [
       [
         "물이 쏟아져요",
@@ -4000,6 +6940,18 @@
         "쓰고"
       ]
     ],
+    "씨앗": [
+      [
+        "사람들이 모란 씨앗을 심어요.",
+        "People plant the peony seeds.",
+        "씨앗을"
+      ],
+      [
+        "그곳에서 여러 가지 곡식의 씨앗을 받았어요.",
+        "There she received seeds for several kinds of grain.",
+        "씨앗을"
+      ]
+    ],
     "아": [
       [
         "아기가 자요.",
@@ -4010,6 +6962,90 @@
         "아침을 먹어요.",
         "I eat breakfast.",
         "아침을"
+      ]
+    ],
+    "아기": [
+      [
+        "그만 아기가 되어 버려요.",
+        "He ends up turning into a baby.",
+        "아기가"
+      ],
+      [
+        "두 사람은 아기를 데려가 돌봐요.",
+        "The couple takes the baby home and cares for him.",
+        "아기를"
+      ]
+    ],
+    "아끼다": [
+      [
+        "자매를 서로 아끼요.",
+        "The sisters care about each other.",
+        "아끼요"
+      ],
+      [
+        "장화와 홍련은 서로 아끼는 자매였다.",
+        "Janghwa and Hongryeon were devoted sisters.",
+        "아끼는"
+      ]
+    ],
+    "아내": [
+      [
+        "어느 날 남편은 아내를 두고 하늘로 떠났다.",
+        "One day the husband left his wife and went to heaven.",
+        "아내를"
+      ],
+      [
+        "아내는 그가 어디로 갔는지 알아내려고 길을 나섰다.",
+        "She set out to find where he had gone.",
+        "아내는"
+      ]
+    ],
+    "아들": [
+      [
+        "일곱 아들은 어머니와 함께 살았어요.",
+        "Seven sons lived with their mother.",
+        "아들은"
+      ],
+      [
+        "아들들은 어머니가 추울까 봐 걱정했어요.",
+        "The sons worried that she would get cold.",
+        "아들들은"
+      ]
+    ],
+    "아랑곳하다": [
+      [
+        "아랑곳하지 말고 집중하세요.",
+        "Focus without paying attention to other things.",
+        "아랑곳하지"
+      ],
+      [
+        "박씨는 아랑곳하지 않고 책을 읽으며 병법을 익혔다.",
+        "Lady Park paid them little mind and kept studying strategy.",
+        "아랑곳하지"
+      ]
+    ],
+    "아무": [
+      [
+        "장수는 아무에게도 말하지 못해요.",
+        "He cannot tell anyone.",
+        "아무에게도"
+      ],
+      [
+        "아무도 높은 곳의 배를 따지 못해요.",
+        "No one can pick the pears high up.",
+        "아무도"
+      ]
+    ],
+    "아유타": [
+      [
+        "먼 나라 아유타에는 허황옥 공주가 살았어요.",
+        "Princess Heo Hwang-ok lived in a distant land called Ayuta.",
+        "아유타에는"
+      ],
+      [
+        "아유타에서 공주가 왔어요.",
+        "The princess came from Ayuta.",
+        "아유타"
       ]
     ],
     "아이": [
@@ -4041,6 +7077,18 @@
         "아주"
       ]
     ],
+    "아직": [
+      [
+        "아직 시간이 있어요.",
+        "There is still time.",
+        "아직"
+      ],
+      [
+        "관리들이 바위를 찾아갔을 때 우투리는 아직 나올 준비가 되지 않았다.",
+        "When they reached the rock, Uturi was still unready to come out.",
+        "아직"
+      ]
+    ],
     "아프다": [
       [
         "오늘 몸이 아파요",
@@ -4063,6 +7111,18 @@
         "안내 데스크에서 만나요.",
         "Let’s meet at the information desk.",
         "안내 데스크에서"
+      ]
+    ],
+    "안내하다": [
+      [
+        "손님을 안내해 주세요.",
+        "Please guide the guest.",
+        "안내해"
+      ],
+      [
+        "강림은 죽은 이들을 저승으로 안내하는 차사가 되었다.",
+        "Gangnim became a messenger who guided the dead to the underworld.",
+        "안내하는"
       ]
     ],
     "안녕하세요": [
@@ -4101,6 +7161,18 @@
         "안녕히 계세요"
       ]
     ],
+    "안전하다": [
+      [
+        "이곳은 안전한 곳이에요.",
+        "This place is safe.",
+        "안전한"
+      ],
+      [
+        "적이 다가오자 박씨는 이웃들을 안전한 곳으로 이끌었다.",
+        "As invaders approached, Lady Park led the neighbors to safety.",
+        "안전한"
+      ]
+    ],
     "않다": [
       [
         "감투를 쓰면 몸이 보이지 않았어요.",
@@ -4125,6 +7197,54 @@
         "알에서"
       ]
     ],
+    "알아내다": [
+      [
+        "비밀을 알아냈어요.",
+        "I found out the secret.",
+        "알아냈어요"
+      ],
+      [
+        "아내는 그가 어디로 갔는지 알아내려고 길을 나섰다.",
+        "She set out to find where he had gone.",
+        "알아내려고"
+      ]
+    ],
+    "알아보다": [
+      [
+        "이 사람을 알아볼 수 없어요.",
+        "I can't recognize this person.",
+        "알아볼"
+      ],
+      [
+        "시댁 식구들은 박씨의 재주를 알아보지 못했다.",
+        "Her husband's family failed to recognize her talents.",
+        "알아보지"
+      ]
+    ],
+    "알아차리다": [
+      [
+        "문제를 알아차렸어요.",
+        "I realized the problem.",
+        "알아차렸어요"
+      ],
+      [
+        "관리는 한참 뒤에야 자신이 속았다는 것을 알아차렸다.",
+        "It took the official a while to realize he had been fooled.",
+        "알아차렸다"
+      ]
+    ],
+    "압박": [
+      [
+        "압박이 너무 컸어요.",
+        "The pressure was too great.",
+        "압박"
+      ],
+      [
+        "어머니는 압박을 견디다 못해 우투리가 숨은 곳을 말했다.",
+        "Unable to bear the pressure, she told them where Uturi was hiding.",
+        "압박을"
+      ]
+    ],
     "약속": [
       [
         "오늘 저녁에 약속이 있어요.",
@@ -4135,6 +7255,18 @@
         "약속을 지켜요.",
         "I keep my promise.",
         "약속을"
+      ]
+    ],
+    "약속하다": [
+      [
+        "내일 만나기로약속했어요.",
+        "We promised to meet tomorrow.",
+        "약속했어요"
+      ],
+      [
+        "역신은 처용의 얼굴이 있는 집에는 들어가지 않겠다고 약속했어요.",
+        "It promised to stay out of houses that showed Cheoyong's face.",
+        "약속했어요"
       ]
     ],
     "약수": [
@@ -4149,6 +7281,18 @@
         "약수가"
       ]
     ],
+    "약하다": [
+      [
+        "아기가 몸이 약해요.",
+        "The baby is physically weak.",
+        "약해요"
+      ],
+      [
+        "형들은 반쪽이가 약하다고 생각했어요.",
+        "His brothers thought Banjjogi was weak.",
+        "약하다고"
+      ]
+    ],
     "양배추": [
       [
         "양배추를 썰어요.",
@@ -4159,6 +7303,42 @@
         "양배추 한 통에 얼마예요?",
         "How much is a head of cabbage?",
         "양배추"
+      ]
+    ],
+    "양소유": [
+      [
+        "그가 꿈속에서 다시 태어났을 때 이름은 양소유였다.",
+        "When he was reborn in a dream, his name was Yang Soyu.",
+        "양소유였다"
+      ],
+      [
+        "양소유는 사랑하는 사람들과 오랫동안 부귀를 누렸다.",
+        "For many years Yang Soyu enjoyed wealth with the people he loved.",
+        "양소유는"
+      ]
+    ],
+    "양씨": [
+      [
+        "제 이웃은 양씨예요.",
+        "My neighbor's family name is Yang.",
+        "양씨예요"
+      ],
+      [
+        "그곳에서 고씨와 양씨와 부씨가 나왔어요.",
+        "Three men, Go, Yang, and Bu, emerged from them.",
+        "양씨와"
+      ]
+    ],
+    "얕보다": [
+      [
+        "욕심 많은 부자가 반쪽이를 얕봤어요.",
+        "A greedy rich man underestimated Banjjogi.",
+        "얕봤어요"
+      ],
+      [
+        "한때 그녀를 얕보던 사람들도 박씨의 계획을 따랐다.",
+        "Even those who had once looked down on her followed her plan.",
+        "얕보던"
       ]
     ],
     "어느": [
@@ -4185,6 +7365,54 @@
         "어떻게"
       ]
     ],
+    "어떻다": [
+      [
+        "어떻게 지내요.",
+        "How are you doing?",
+        "어떻게"
+      ],
+      [
+        "대별왕과 소별왕은 세상을 어떻게 나누어 다스릴지 겨루었다.",
+        "Daebyeolwang and Sobyeolwang competed over how to divide the world between them.",
+        "어떻게"
+      ]
+    ],
+    "어려움": [
+      [
+        "어려움을 이겨 냈어요.",
+        "I overcame the difficulties.",
+        "어려움을"
+      ],
+      [
+        "자청비는 여러 어려움을 이겨 내고 하늘나라에 닿았어요.",
+        "Jacheongbi overcame many trials and reached the heavens.",
+        "어려움을"
+      ]
+    ],
+    "어렵다": [
+      [
+        "이 문제는 어려워요.",
+        "This problem is difficult.",
+        "어려워요"
+      ],
+      [
+        "하지만 자청비 앞에는 더 어려운 일이 기다리고 있었어요.",
+        "More difficult trials still lay ahead of her.",
+        "어려운"
+      ]
+    ],
+    "어른": [
+      [
+        "마을 어른들이 들판에서 흰 말을 보았어요.",
+        "Village elders saw a white horse in a field.",
+        "어른들이"
+      ],
+      [
+        "그는 어른이 되기 전에 목숨을 잃었다고 전해진다.",
+        "The tale says that he lost his life before he could grow up.",
+        "어른이"
+      ]
+    ],
     "어리다": [
       [
         "형제들에게 어린 누이가 있었어요.",
@@ -4197,6 +7425,30 @@
         "어릴"
       ]
     ],
+    "어머니": [
+      [
+        "일곱 아들은 어머니와 함께 살았어요.",
+        "Seven sons lived with their mother.",
+        "어머니와"
+      ],
+      [
+        "어머니는 밤에 차가운 시내를 건넜어요.",
+        "At night their mother crossed a cold stream.",
+        "어머니는"
+      ]
+    ],
+    "억울하다": [
+      [
+        "무고로 억울했어요.",
+        "I was wronged by a false accusation.",
+        "억울했어요"
+      ],
+      [
+        "억울하게 세상을 떠난 두 자매의 혼이 밤마다 나타났다.",
+        "The spirits of the two wronged sisters appeared night after night.",
+        "억울하게"
+      ]
+    ],
     "언덕": [
       [
         "사람들은 그 언덕을 오름이라고 불렀어요.",
@@ -4207,6 +7459,18 @@
         "흙이 떨어진 곳마다 작은 언덕이 생겼어요.",
         "A low hill formed wherever earth fell.",
         "언덕이"
+      ]
+    ],
+    "얼굴": [
+      [
+        "그 사람의 얼굴을알아요.",
+        "I know that person's face.",
+        "얼굴"
+      ],
+      [
+        "역신은 처용의 얼굴이 있는 집에는 들어가지 않겠다고 약속했어요.",
+        "It promised to stay out of houses that showed Cheoyong's face.",
+        "얼굴이"
       ]
     ],
     "없다": [
@@ -4238,6 +7502,42 @@
         "여권을"
       ]
     ],
+    "여동생": [
+      [
+        "여동생과 같이 살아요.",
+        "I live with my younger sister.",
+        "여동생과"
+      ],
+      [
+        "소년과 여동생이 웃으며 손을 저었어요.",
+        "The boy and his younger sister smiled and waved the offer away.",
+        "여동생이"
+      ]
+    ],
+    "여러": [
+      [
+        "감자 하나도 감자 여러 개가 돼요.",
+        "One potato turns into several potatoes, too.",
+        "여러"
+      ],
+      [
+        "혁거세는 자라서 여러 마을을 이끌었어요.",
+        "Hyeokgeose grew up and led several villages.",
+        "여러"
+      ]
+    ],
+    "여인": [
+      [
+        "그 여인은 누구예요?",
+        "Who is that woman?",
+        "여인"
+      ],
+      [
+        "세 여인이 배에서 내려 곡식과 가축을 가져왔어요.",
+        "Three women stepped off the ship, bringing grain and livestock.",
+        "여인이"
+      ]
+    ],
     "여행": [
       [
         "여름에 여행을 갔어요",
@@ -4248,6 +7548,54 @@
         "오랜 여행 끝에 샘을 찾아 약수를 얻었어요.",
         "At the end of a long journey, she found the spring and got the water.",
         "여행"
+      ]
+    ],
+    "역신": [
+      [
+        "그 귀신은 병을 옮기는 역신이었어요.",
+        "It was a spirit said to spread illness.",
+        "역신이었어요"
+      ],
+      [
+        "역신은 그 모습을 보고 조용히 물러났어요.",
+        "The spirit saw him and quietly withdrew.",
+        "역신은"
+      ]
+    ],
+    "연기": [
+      [
+        "연기가 자욱한 방이에요.",
+        "The room is full of smoke.",
+        "연기가"
+      ],
+      [
+        "그러던 어느 날 마을 밖에서 검은 연기가 피어올랐다.",
+        "Then one day black smoke rose beyond the village.",
+        "연기가"
+      ]
+    ],
+    "연달다": [
+      [
+        "비가 연달아 사흘 동안 내렸어요.",
+        "It rained three days in a row.",
+        "연달아"
+      ],
+      [
+        "어느 고을에서 연달아 사람이 죽자 사또는 사건을 풀 길을 찾았다.",
+        "When deaths followed one another in a district, its magistrate looked for a way to solve the case.",
+        "연달아"
+      ]
+    ],
+    "연오": [
+      [
+        "연오와 세오는 신라 바닷가에 살았어요.",
+        "Yeono and Seo lived on the coast of Silla.",
+        "연오와"
+      ],
+      [
+        "어느 날 바위가 연오를 싣고 바다를 건넜어요.",
+        "One day a rock carried Yeono across the sea.",
+        "연오를"
       ]
     ],
     "열넷": [
@@ -4358,6 +7706,18 @@
         "열하나까지"
       ]
     ],
+    "영등할망": [
+      [
+        "영등할망이 올 때 바닷바람이 세게 불어요.",
+        "In the tale, the sea wind blows hard when she comes.",
+        "영등할망이"
+      ],
+      [
+        "영등할망은 들판에도 바다에도 씨를 뿌려요.",
+        "Grandmother Yeongdeung scatters seeds on fields and at sea.",
+        "영등할망은"
+      ]
+    ],
     "영업 중": [
       [
         "지금 영업 중이에요?",
@@ -4370,6 +7730,30 @@
         "영업 중이에요"
       ]
     ],
+    "영원하다": [
+      [
+        "이 사랑은 영원할 거예요.",
+        "This love will last forever.",
+        "영원할"
+      ],
+      [
+        "그러나 세월이 흐르자 그 모든 즐거움도 영원할 수 없음을 깨달았다.",
+        "As time passed, though, he realized that none of those pleasures could last forever.",
+        "영원할"
+      ]
+    ],
+    "예쁘다": [
+      [
+        "이 꽃이아주예뻐요.",
+        "This flower is very pretty.",
+        "예뻐요"
+      ],
+      [
+        "그림 속 꽃은 아주 예뻐요.",
+        "The flowers in the picture are very pretty.",
+        "예뻐요"
+      ]
+    ],
     "오": [
       [
         "오 층에 있어요.",
@@ -4380,6 +7764,30 @@
         "오 번 버스가 와요.",
         "Bus number five is coming.",
         "오 번"
+      ]
+    ],
+    "오가다": [
+      [
+        "그는 매일 회사를 오갑니다.",
+        "He commutes to the office every day.",
+        "오갑니다"
+      ],
+      [
+        "그때부터 강림은 두 세계 사이를 오가게 되었다.",
+        "From then on he traveled between the two worlds.",
+        "오가게"
+      ]
+    ],
+    "오늘이": [
+      [
+        "오늘이는 마침내 원천강에서 부모를 만났어요.",
+        "At last Oneuri met her parents in Woncheongang.",
+        "오늘이는"
+      ],
+      [
+        "오늘이는 부모를 찾으러 제주에서 길을 떠났어요.",
+        "Oneuri set out from Jeju to look for her parents.",
+        "오늘이는"
       ]
     ],
     "오다": [
@@ -4411,6 +7819,18 @@
         "오랜"
       ]
     ],
+    "오랜": [
+      [
+        "오랜 시간이 흘렀어요.",
+        "A long time has passed.",
+        "오랜"
+      ],
+      [
+        "오랜 걸음 끝에 그도 다시 햇빛을 볼 수 있었다.",
+        "After a long walk, he could see sunlight again, too.",
+        "오랜"
+      ]
+    ],
     "오름": [
       [
         "제주도에 오름이 많아요",
@@ -4437,6 +7857,18 @@
         "오천 원"
       ]
     ],
+    "오후": [
+      [
+        "오후에 산책해요.",
+        "Let's take a walk in the afternoon.",
+        "오후"
+      ],
+      [
+        "오후가 되자 그늘이 마당 안으로 들어왔어요.",
+        "In the afternoon, the shade moved into the courtyard.",
+        "오후가"
+      ]
+    ],
     "옥": [
       [
         "그는 옥에 갇혔어요.",
@@ -4447,6 +7879,18 @@
         "춘향이 옥에서 풀려났어요.",
         "Chunhyang was released from jail.",
         "옥에서"
+      ]
+    ],
+    "온": [
+      [
+        "공주와 함께 온 사람들도 배에서 내렸어요.",
+        "The people who came with her disembarked, too.",
+        "온"
+      ],
+      [
+        "새로 온 사또는 겁을 내지 않고 혼들을 맞았다.",
+        "The new magistrate faced the spirits without fear.",
+        "온"
       ]
     ],
     "온달": [
@@ -4461,6 +7905,42 @@
         "온달에게"
       ]
     ],
+    "올라오다": [
+      [
+        "산에 올라와요.",
+        "Let's come up the mountain.",
+        "올라와요"
+      ],
+      [
+        "올라온 호랑이는 그 사람을 잡아먹으려 했어요.",
+        "Once out, the tiger tried to eat the traveler.",
+        "올라온"
+      ]
+    ],
+    "올려다보다": [
+      [
+        "상인들이 높은 나무를 올려다봐요.",
+        "Some merchants look up at a tall tree.",
+        "올려다봐요"
+      ],
+      [
+        "모두가 놀라 올려다보는 사이 그는 지붕 너머로 사라졌다.",
+        "While everyone stared upward in surprise, he vanished beyond the roof.",
+        "올려다보는"
+      ]
+    ],
+    "옮기다": [
+      [
+        "자리를 옮겨 주세요.",
+        "Please move your seat.",
+        "옮겨"
+      ],
+      [
+        "그 귀신은 병을 옮기는 역신이었어요.",
+        "It was a spirit said to spread illness.",
+        "옮기는"
+      ]
+    ],
     "옷 가게": [
       [
         "옷 가게에 가요.",
@@ -4471,6 +7951,18 @@
         "역 근처에 옷 가게가 있어요.",
         "There is a clothing store near the station.",
         "옷 가게가"
+      ]
+    ],
+    "옷감": [
+      [
+        "이 옷감은 아주 예뻐요.",
+        "This cloth is very pretty.",
+        "옷감"
+      ],
+      [
+        "직녀는 베틀로 옷감을 짜요.",
+        "Jiknyeo weaves cloth on a loom.",
+        "옷감을"
       ]
     ],
     "왕검": [
@@ -4490,6 +7982,18 @@
         "외곬으로 한 길만 걸었어요.",
         "They single-mindedly followed one path.",
         "외곬으로"
+      ]
+    ],
+    "외치다": [
+      [
+        "그가 이름을 외치면서 달려왔어요.",
+        "He came running while shouting the name.",
+        "외치면서"
+      ],
+      [
+        "전우치가 나타나 막아서자 관리는 당장 그를 잡으라고 외쳤다.",
+        "When Jeon Uchi intervened, the official shouted for his immediate arrest.",
+        "외쳤다"
       ]
     ],
     "용": [
@@ -4516,6 +8020,18 @@
         "우렁이가"
       ]
     ],
+    "우투리": [
+      [
+        "우투리는 어린 나이에도 남다른 힘을 지닌 아이였다.",
+        "Uturi had extraordinary strength even as a young child.",
+        "우투리는"
+      ],
+      [
+        "어머니는 압박을 견디다 못해 우투리가 숨은 곳을 말했다.",
+        "Unable to bear the pressure, she told them where Uturi was hiding.",
+        "우투리가"
+      ]
+    ],
     "움직이다": [
       [
         "그림이 움직여요",
@@ -4526,6 +8042,42 @@
         "사람들은 움직이는 빨간 천을 보고 도둑을 잡았어요.",
         "The people saw the moving red cloth and caught the thief.",
         "움직이는"
+      ]
+    ],
+    "웃다": [
+      [
+        "아이가 웃으며 좋은 생각을 말해요.",
+        "A child smiles and shares an idea.",
+        "웃으며"
+      ],
+      [
+        "식구들도 웃으며 며느리를 칭찬해요.",
+        "Her family laughs and praises her, too.",
+        "웃으며"
+      ]
+    ],
+    "웃음": [
+      [
+        "그 웃음은 참 예뻐요.",
+        "That laughter is really pretty.",
+        "웃음"
+      ],
+      [
+        "마당에 남은 사람들은 그제야 웃음을 터뜨렸다.",
+        "Only then did the people left in the courtyard burst out laughing.",
+        "웃음을"
+      ]
+    ],
+    "원천강": [
+      [
+        "오늘이는 마침내 원천강에서 부모를 만났어요.",
+        "At last Oneuri met her parents in Woncheongang.",
+        "원천강에서"
+      ],
+      [
+        "부모가 원천강이라는 곳에 있다는 말을 들었어요.",
+        "She had heard they were in a place called Woncheongang.",
+        "원천강이라는"
       ]
     ],
     "원하다": [
@@ -4550,6 +8102,18 @@
         "웨이터에게 물어봐요.",
         "Ask the waiter.",
         "웨이터에게"
+      ]
+    ],
+    "위기": [
+      [
+        "위기가 찾아왔어요.",
+        "A crisis has come.",
+        "위기"
+      ],
+      [
+        "박씨가 이끈 사람들은 무사히 위기를 넘겼다.",
+        "The people she led made it through the danger safely.",
+        "위기를"
       ]
     ],
     "위탁 수하물": [
@@ -4600,6 +8164,42 @@
         "은도끼도"
       ]
     ],
+    "은하수": [
+      [
+        "새들이 은하수 위에 다리를 놓아요.",
+        "The birds make a bridge across the Milky Way.",
+        "은하수"
+      ],
+      [
+        "하지만 은하수가 두 사람을 갈라놓아요.",
+        "But the Milky Way separates them.",
+        "은하수가"
+      ]
+    ],
+    "은혜": [
+      [
+        "은혜를 잊지 마세요.",
+        "Do not forget the divine love.",
+        "은혜"
+      ],
+      [
+        "동물들은 은혜를 잊지 않고 하늘로 가는 길을 알려 주었다.",
+        "The animals remembered her kindness and showed her the way to heaven.",
+        "은혜를"
+      ]
+    ],
+    "음력": [
+      [
+        "음력은 달이에요.",
+        "The lunar calendar is based on the moon.",
+        "음력"
+      ],
+      [
+        "음력 이월이 되면 영등할망이 섬을 찾아와요.",
+        "She visits the island in the second lunar month.",
+        "음력"
+      ]
+    ],
     "의원": [
       [
         "마을 의원이 환자를 살펴봤어요.",
@@ -4624,6 +8224,18 @@
         "이"
       ]
     ],
+    "이기다": [
+      [
+        "하지만 반쪽이는 좋은 꾀를 내어 부자를 이겼어요.",
+        "But Banjjogi outwitted the rich man with a clever plan.",
+        "이겼어요"
+      ],
+      [
+        "자청비는 여러 어려움을 이겨 내고 하늘나라에 닿았어요.",
+        "Jacheongbi overcame many trials and reached the heavens.",
+        "이겨"
+      ]
+    ],
     "이끌다": [
       [
         "새 주장이 팀을 이끌어요.",
@@ -4634,6 +8246,42 @@
         "길동은 뜻이 맞는 사람들을 모아 활빈당을 이끌었어요.",
         "He gathered people who shared his aims and led a band called Hwalbindang.",
         "이끌었어요"
+      ]
+    ],
+    "이다": [
+      [
+        "그분은 제 선생님이에요.",
+        "That person is my teacher.",
+        "이에요"
+      ],
+      [
+        "사람들이 달려오자 전우치는 발밑에 구름이 이는 것처럼 보이게 했다.",
+        "As people rushed up, Jeon Uchi made it look as though clouds were rising beneath his feet.",
+        "이는"
+      ]
+    ],
+    "이렇게": [
+      [
+        "이렇게 살아요.",
+        "We live like this.",
+        "이렇게"
+      ],
+      [
+        "이렇게 탐라에 자리를 잡았다는 이야기가 전해져요.",
+        "This is one story of how people settled in Tamna.",
+        "이렇게"
+      ]
+    ],
+    "이미": [
+      [
+        "이미 갚았다는 걸 자꾸 잊었어요.",
+        "It kept forgetting that it had already paid.",
+        "이미"
+      ],
+      [
+        "부자는 화가 났지만 이미 그늘을 팔았어요.",
+        "The rich man was angry, but he had already sold the shade.",
+        "이미"
       ]
     ],
     "이번": [
@@ -4660,6 +8308,18 @@
         "이번 역에서"
       ]
     ],
+    "이승": [
+      [
+        "그는 강림에게 저승의 왕을 이승으로 데려오라고 명했다.",
+        "He ordered Gangnim to bring the king of the dead to the world of the living.",
+        "이승으로"
+      ],
+      [
+        "저승의 왕은 강림과 함께 이승에 와서 사건을 풀어 주었다.",
+        "The king accompanied Gangnim back and resolved the case.",
+        "이승에"
+      ]
+    ],
     "이십삼": [
       [
         "오늘은 이십삼 일이에요.",
@@ -4679,11 +8339,71 @@
         "이십일 일"
       ]
     ],
+    "이월": [
+      [
+        "이월에 와요.",
+        "Come in February.",
+        "이월"
+      ],
+      [
+        "음력 이월이 되면 영등할망이 섬을 찾아와요.",
+        "She visits the island in the second lunar month.",
+        "이월이"
+      ]
+    ],
+    "이제": [
+      [
+        "식구들이 이제 참지 말라고 해요.",
+        "Her family tells her she can let it out.",
+        "이제"
+      ],
+      [
+        "어머니는 이제 발을 적시지 않고 건널 수 있었어요.",
+        "Now their mother could cross without getting her feet wet.",
+        "이제"
+      ]
+    ],
     "이천": [
       [
         "커피가 이천 원이에요.",
         "The coffee costs two thousand won.",
         "이천 원"
+      ]
+    ],
+    "이치": [
+      [
+        "이치를 알게 되었어요.",
+        "I came to understand how things work.",
+        "이치"
+      ],
+      [
+        "그 순간부터 그는 산과 들의 이치를 알게 되었어요.",
+        "From that moment, he understood how mountains and fields worked.",
+        "이치를"
+      ]
+    ],
+    "이튿날": [
+      [
+        "이튿날 다시 왔어요.",
+        "I came back the next day.",
+        "이튿날"
+      ],
+      [
+        "도깨비는 이튿날 돈을 갚았어요.",
+        "The dokkaebi repaid him the next day.",
+        "이튿날"
+      ]
+    ],
+    "익히다": [
+      [
+        "병법을 익히는 데 시간이 걸려요.",
+        "It takes time to learn military strategy.",
+        "익히는"
+      ],
+      [
+        "박씨는 아랑곳하지 않고 책을 읽으며 병법을 익혔다.",
+        "Lady Park paid them little mind and kept studying strategy.",
+        "익혔다"
       ]
     ],
     "인당수": [
@@ -4703,6 +8423,18 @@
         "일을 끝냈어요.",
         "I finished the work.",
         "일을"
+      ]
+    ],
+    "일꾼": [
+      [
+        "일꾼은 어디서 딸기를 구할지 몰랐어요.",
+        "The worker didn't know where to find strawberries.",
+        "일꾼은"
+      ],
+      [
+        "한 부자가 일꾼에게 딸기를 가져오라고 했어요.",
+        "A rich man ordered his worker to bring strawberries.",
+        "일꾼에게"
       ]
     ],
     "일다": [
@@ -4753,6 +8485,54 @@
         "일회용 교통카드는"
       ]
     ],
+    "읽다": [
+      [
+        "박씨는 아랑곳하지 않고 책을 읽으며 병법을 익혔다.",
+        "Lady Park paid them little mind and kept studying strategy.",
+        "읽으며"
+      ],
+      [
+        "박씨가 책을 읽는 동안 마당에서는 수군거리는 소리가 났다.",
+        "While Lady Park read, people whispered in the courtyard.",
+        "읽는"
+      ]
+    ],
+    "잃다": [
+      [
+        "열쇠를 잃어버렸어요.",
+        "I lost my keys.",
+        "잃"
+      ],
+      [
+        "그는 어른이 되기 전에 목숨을 잃었다고 전해진다.",
+        "The tale says that he lost his life before he could grow up.",
+        "잃었다고"
+      ]
+    ],
+    "임무": [
+      [
+        "새로운 임무를 받았어요.",
+        "I received a new duty.",
+        "임무"
+      ],
+      [
+        "그 일을 마친 뒤 왕은 강림에게 다른 임무를 맡겼다.",
+        "After settling it, the king gave Gangnim another duty.",
+        "임무를"
+      ]
+    ],
+    "입": [
+      [
+        "밭에서 무를 한 입 먹어요.",
+        "He takes a bite of a radish in the field.",
+        "입"
+      ],
+      [
+        "형의 입에서 밤이 딱 소리를 냈어요.",
+        "A chestnut cracked in the man's mouth.",
+        "입에서"
+      ]
+    ],
     "입구": [
       [
         "입구가 어디예요?",
@@ -4794,6 +8574,18 @@
         "있어요"
       ]
     ],
+    "잉어": [
+      [
+        "노인이 강가에서 큰 잉어를 살렸어요.",
+        "An old man saved a big carp by the river.",
+        "잉어를"
+      ],
+      [
+        "잉어는 고마워서 신기한 구슬을 줬어요.",
+        "The grateful carp gave him a magic bead.",
+        "잉어는"
+      ]
+    ],
     "자": [
       [
         "아이가 자요.",
@@ -4806,6 +8598,18 @@
         "자전거를"
       ]
     ],
+    "자꾸": [
+      [
+        "안에서 호미가 자꾸 나와요.",
+        "More hoes keep coming out of it.",
+        "자꾸"
+      ],
+      [
+        "이미 갚았다는 걸 자꾸 잊었어요.",
+        "It kept forgetting that it had already paid.",
+        "자꾸"
+      ]
+    ],
     "자라다": [
       [
         "섬에는 대나무가 자라고 있었어요.",
@@ -4816,6 +8620,30 @@
         "공주가 자라자 왕은 다른 사람과 결혼하라고 했어요.",
         "When she grew up, the king told her to marry someone else.",
         "자라자"
+      ]
+    ],
+    "자매": [
+      [
+        "장화와 홍련은 서로 아끼는 자매였다.",
+        "Janghwa and Hongryeon were devoted sisters.",
+        "자매였다"
+      ],
+      [
+        "두 자매는 집에서 무슨 일이 있었는지 털어놓았다.",
+        "The sisters told him what had happened at home.",
+        "자매는"
+      ]
+    ],
+    "자청비": [
+      [
+        "제주에 자청비라는 총명한 소녀가 살았어요.",
+        "A clever girl named Jacheongbi lived on Jeju.",
+        "자청비라는"
+      ],
+      [
+        "자청비는 문도령과 함께 글을 배우고 싶었어요.",
+        "Jacheongbi wanted to study alongside Mun Doryeong.",
+        "자청비는"
       ]
     ],
     "작다": [
@@ -4849,6 +8677,126 @@
         "잘"
       ]
     ],
+    "잘못": [
+      [
+        "새어머니는 장화가 잘못을 저지른 것처럼 꾸몄다.",
+        "Their stepmother made it look as though Janghwa had done something wrong.",
+        "잘못을"
+      ],
+      [
+        "마침내 사람들은 두 자매에게 잘못이 없었다는 사실을 알게 되었다.",
+        "At last the people learned that the sisters had done nothing wrong.",
+        "잘못이"
+      ]
+    ],
+    "잘하다": [
+      [
+        "한국어를 잘해요.",
+        "I do well in Korean.",
+        "잘해요"
+      ],
+      [
+        "집에 오자 둘은 누가 더 잘했는지 다퉜어요.",
+        "Back home they argued over who had done more.",
+        "잘했는지"
+      ]
+    ],
+    "잠": [
+      [
+        "잠이 아주 깊어요.",
+        "The sleep is very deep.",
+        "잠"
+      ],
+      [
+        "잠이 들었다가 깨니 비단이 사라져 있었어요.",
+        "When he woke, his silk was gone.",
+        "잠이"
+      ]
+    ],
+    "잠깐": [
+      [
+        "잠깐 기다려 주세요.",
+        "Please wait for a moment.",
+        "잠깐"
+      ],
+      [
+        "총각이 나무 그늘에서 잠깐 쉬었어요.",
+        "A young man took a short rest in the shade of a tree.",
+        "잠깐"
+      ]
+    ],
+    "잠들다": [
+      [
+        "아기가 일찍 잠들었어요.",
+        "The baby fell asleep early.",
+        "잠들었어요"
+      ],
+      [
+        "소별왕은 형이 잠든 사이 두 사람의 꽃을 바꿔 놓았다.",
+        "While his brother slept, Sobyeolwang swapped the two flowers.",
+        "잠든"
+      ]
+    ],
+    "잡아먹다": [
+      [
+        "고양이가 생선을 잡아먹었어요.",
+        "The cat caught and ate the fish.",
+        "잡아먹었어요"
+      ],
+      [
+        "올라온 호랑이는 그 사람을 잡아먹으려 했어요.",
+        "Once out, the tiger tried to eat the traveler.",
+        "잡아먹으려"
+      ]
+    ],
+    "장수": [
+      [
+        "장수가 대나무 숲으로 갔어요.",
+        "The hat maker went to a bamboo grove.",
+        "장수가"
+      ],
+      [
+        "장수는 숲에서 비밀을 말했어요.",
+        "The hat maker told his secret in the grove.",
+        "장수는"
+      ]
+    ],
+    "장승": [
+      [
+        "사또는 돌 장승을 재판에 세웠어요.",
+        "The magistrate put the stone guardian on trial.",
+        "장승을"
+      ],
+      [
+        "비단 장수가 돌로 만든 장승 옆에서 쉬었어요.",
+        "A silk merchant rested beside a stone guardian.",
+        "장승"
+      ]
+    ],
+    "장터": [
+      [
+        "장터에 과일이 많아요.",
+        "There are many fruits at the marketplace.",
+        "장터"
+      ],
+      [
+        "서동은 마를 캐서 장터에 내다 팔았어요.",
+        "Seodong dug up yams and sold them at the market.",
+        "장터에"
+      ]
+    ],
+    "장화": [
+      [
+        "장화와 홍련은 서로 아끼는 자매였다.",
+        "Janghwa and Hongryeon were devoted sisters.",
+        "장화와"
+      ],
+      [
+        "새어머니는 장화가 잘못을 저지른 것처럼 꾸몄다.",
+        "Their stepmother made it look as though Janghwa had done something wrong.",
+        "장화가"
+      ]
+    ],
     "재주": [
       [
         "아이들이 재주가 많아요.",
@@ -4859,6 +8807,222 @@
         "그분은 노래 재주가 있어요.",
         "That person has a talent for singing.",
         "재주"
+      ]
+    ],
+    "재판": [
+      [
+        "재판은 강가에서 열렸어요.",
+        "The trial was held by the river.",
+        "재판"
+      ],
+      [
+        "사또는 돌 장승을 재판에 세웠어요.",
+        "The magistrate put the stone guardian on trial.",
+        "재판에"
+      ]
+    ],
+    "저승": [
+      [
+        "강림은 죽은 이들을 저승으로 안내하는 차사가 되었다.",
+        "Gangnim became a messenger who guided the dead to the underworld.",
+        "저승으로"
+      ],
+      [
+        "그는 강림에게 저승의 왕을 이승으로 데려오라고 명했다.",
+        "He ordered Gangnim to bring the king of the dead to the world of the living.",
+        "저승의"
+      ]
+    ],
+    "저지르다": [
+      [
+        "나쁜 일을 저지르지 마세요.",
+        "Don't commit a bad act.",
+        "저지르지"
+      ],
+      [
+        "새어머니는 장화가 잘못을 저지른 것처럼 꾸몄다.",
+        "Their stepmother made it look as though Janghwa had done something wrong.",
+        "저지른"
+      ]
+    ],
+    "적": [
+      [
+        "적이 멀리서 다가오고 있어요.",
+        "The enemy is approaching from far away.",
+        "적이"
+      ],
+      [
+        "적이 다가오자 박씨는 이웃들을 안전한 곳으로 이끌었다.",
+        "As invaders approached, Lady Park led the neighbors to safety.",
+        "적이"
+      ]
+    ],
+    "적다": [
+      [
+        "사람이 적어요.",
+        "There are few people.",
+        "적"
+      ],
+      [
+        "길에서 만난 연꽃은 왜 그리 적게 피는지 물었어요.",
+        "A lotus she met asked why it had so few flowers.",
+        "적게"
+      ]
+    ],
+    "적시다": [
+      [
+        "비에 발이 적셨어요.",
+        "My feet got wet in the rain.",
+        "적셨어요"
+      ],
+      [
+        "어머니는 이제 발을 적시지 않고 건널 수 있었어요.",
+        "Now their mother could cross without getting her feet wet.",
+        "적시지"
+      ]
+    ],
+    "전설": [
+      [
+        "이 전설에서 그는 신라의 첫 임금이 되었어요.",
+        "In this legend, he became the first king of Silla.",
+        "전설에서"
+      ],
+      [
+        "전설에서는 서동이 훗날 백제의 왕이 되었다고 해요.",
+        "In the legend, Seodong later became king of Baekje.",
+        "전설에서는"
+      ]
+    ],
+    "전에": [
+      [
+        "자기 전에 손을 씻어요.",
+        "Wash your hands before bed.",
+        "전에"
+      ],
+      [
+        "그는 어른이 되기 전에 목숨을 잃었다고 전해진다.",
+        "The tale says that he lost his life before he could grow up.",
+        "전에"
+      ]
+    ],
+    "전우치": [
+      [
+        "전우치는 사람의 눈을 속이는 도술을 부릴 줄 알았다.",
+        "Jeon Uchi knew magic that could fool the eye.",
+        "전우치는"
+      ],
+      [
+        "전우치가 나타나 막아서자 관리는 당장 그를 잡으라고 외쳤다.",
+        "When Jeon Uchi intervened, the official shouted for his immediate arrest.",
+        "전우치가"
+      ]
+    ],
+    "전하다": [
+      [
+        "그 소식은 곧 신라 임금에게 전해졌어요.",
+        "The news soon reached the king of Silla.",
+        "전해졌어요"
+      ],
+      [
+        "이렇게 탐라에 자리를 잡았다는 이야기가 전해져요.",
+        "This is one story of how people settled in Tamna.",
+        "전해져요"
+      ]
+    ],
+    "젊다": [
+      [
+        "두 사람이 다시 젊어져요.",
+        "Both of them become young again.",
+        "젊어져요"
+      ],
+      [
+        "성진은 산속 절에서 불도를 닦던 젊은 승려였다.",
+        "Seongjin was a young monk who studied Buddhism at a mountain temple.",
+        "젊은"
+      ]
+    ],
+    "젊은이": [
+      [
+        "젊은이는 땅속에서 만난 이의 도움으로 다른 길을 찾았다.",
+        "With help from someone he met below, the young man found another way out.",
+        "젊은이는"
+      ],
+      [
+        "한 젊은이가 사람들이 사라진 곳에서 깊은 구멍을 찾아냈다.",
+        "A young man discovered a deep hole where people had gone missing.",
+        "젊은이가"
+      ]
+    ],
+    "젓다": [
+      [
+        "국에 소금을 젓습니다.",
+        "Add salt to the soup.",
+        "젓습니다"
+      ],
+      [
+        "소년과 여동생이 웃으며 손을 저었어요.",
+        "The boy and his younger sister smiled and waved the offer away.",
+        "저었어요"
+      ]
+    ],
+    "정말": [
+      [
+        "정말 대단해요!",
+        "That's really amazing!",
+        "정말"
+      ],
+      [
+        "그러자 정말 소가 돼요!",
+        "Then he really turns into an ox!",
+        "정말"
+      ]
+    ],
+    "정원": [
+      [
+        "정원에 나무를 심어요.",
+        "We are planting a tree in the garden.",
+        "정원에"
+      ],
+      [
+        "정원에 붉은 꽃이 피어요.",
+        "Red flowers bloom in the garden.",
+        "정원에"
+      ]
+    ],
+    "정하다": [
+      [
+        "반쪽이는 형들이 정해 준 길을 따르지 않았어요.",
+        "Banjjogi did not follow the path his brothers chose for him.",
+        "정해"
+      ],
+      [
+        "그녀는 어디를 막고 누구를 먼저 도울지 차분하게 정했다.",
+        "She calmly decided which entrances to block and whom to help first.",
+        "정했다"
+      ]
+    ],
+    "제대로": [
+      [
+        "제대로 먹었어요.",
+        "I ate properly.",
+        "제대로"
+      ],
+      [
+        "아버지는 두 딸의 말을 제대로 들어 주지 않았다.",
+        "Their father failed to hear his daughters out.",
+        "제대로"
+      ]
+    ],
+    "제사": [
+      [
+        "할머니께서 제사를 지내세요.",
+        "Grandmother performs the ancestral rite.",
+        "제사"
+      ],
+      [
+        "신라 사람들은 그 비단으로 제사를 지냈어요.",
+        "The people of Silla used the silk in a ritual.",
+        "제사를"
       ]
     ],
     "제주": [
@@ -4892,6 +9056,30 @@
         "조선의"
       ]
     ],
+    "조심스럽다": [
+      [
+        "길이 미끄러워서 조심스러워요.",
+        "The road is slippery, so be careful.",
+        "조심스러워요"
+      ],
+      [
+        "사람들이 조심스럽게 상자를 열어 보았어요.",
+        "The people opened the chest carefully.",
+        "조심스럽게"
+      ]
+    ],
+    "조심스레": [
+      [
+        "조심스레 문을 열었어요.",
+        "Opened the door carefully.",
+        "조심스레"
+      ],
+      [
+        "동료들이 밧줄을 붙잡는 동안 그는 조심스레 땅속으로 내려갔다.",
+        "While his companions held the rope, he carefully descended underground.",
+        "조심스레"
+      ]
+    ],
     "조용해지다": [
       [
         "밤이 되니 거리가 조용해졌어요.",
@@ -4902,6 +9090,18 @@
         "피리 소리가 들리자 바다가 조용해졌어요.",
         "At the sound of the flute, the sea grew quiet.",
         "조용해졌어요"
+      ]
+    ],
+    "조용히": [
+      [
+        "아이들이 조용히자요.",
+        "The children are being quiet.",
+        "조용히"
+      ],
+      [
+        "역신은 그 모습을 보고 조용히 물러났어요.",
+        "The spirit saw him and quietly withdrew.",
+        "조용히"
       ]
     ],
     "죄송합니다": [
@@ -4940,6 +9140,30 @@
         "주차 금지"
       ]
     ],
+    "죽다": [
+      [
+        "강림은 죽은 이들을 저승으로 안내하는 차사가 되었다.",
+        "Gangnim became a messenger who guided the dead to the underworld.",
+        "죽은"
+      ],
+      [
+        "강림은 도움을 받아 산 자와 죽은 자의 경계를 건넜다.",
+        "With help, Gangnim crossed the boundary between the living and the dead.",
+        "죽은"
+      ]
+    ],
+    "준비": [
+      [
+        "준비를 철저히 하세요.",
+        "Prepare thoroughly.",
+        "준비"
+      ],
+      [
+        "관리들이 바위를 찾아갔을 때 우투리는 아직 나올 준비가 되지 않았다.",
+        "When they reached the rock, Uturi was still unready to come out.",
+        "준비가"
+      ]
+    ],
     "쥐": [
       [
         "쥐가 손톱을 먹어요.",
@@ -4952,6 +9176,42 @@
         "쥐는"
       ]
     ],
+    "즐거움": [
+      [
+        "아이들의 즐거움이 가득해요.",
+        "Full of children's joy.",
+        "즐거움"
+      ],
+      [
+        "그러나 세월이 흐르자 그 모든 즐거움도 영원할 수 없음을 깨달았다.",
+        "As time passed, though, he realized that none of those pleasures could last forever.",
+        "즐거움도"
+      ]
+    ],
+    "지니다": [
+      [
+        "용기를 지닌 아이예요.",
+        "The child has courage.",
+        "지닌"
+      ],
+      [
+        "우투리는 어린 나이에도 남다른 힘을 지닌 아이였다.",
+        "Uturi had extraordinary strength even as a young child.",
+        "지닌"
+      ]
+    ],
+    "지붕": [
+      [
+        "고양이가 지붕 위에 있어요.",
+        "A cat is on the roof.",
+        "지붕"
+      ],
+      [
+        "모두가 놀라 올려다보는 사이 그는 지붕 너머로 사라졌다.",
+        "While everyone stared upward in surprise, he vanished beyond the roof.",
+        "지붕"
+      ]
+    ],
     "지켜보다": [
       [
         "아기가 잘 때 곁에서 지켜봤어요.",
@@ -4962,6 +9222,66 @@
         "새가 둥지로 돌아가는 걸 지켜보았어요.",
         "I watched the bird fly back to its nest.",
         "지켜보았어요"
+      ]
+    ],
+    "지팡이": [
+      [
+        "맏이는 맷돌을, 둘째는 표주박과 지팡이를 받았어요.",
+        "The eldest received a millstone, and the second a gourd dipper and staff.",
+        "지팡이를"
+      ],
+      [
+        "둘째는 표주박을 머리처럼, 지팡이를 팔처럼 내밀어 도깨비를 속였어요.",
+        "The second held out the gourd as a head and the staff as an arm to fool a dokkaebi.",
+        "지팡이를"
+      ]
+    ],
+    "지혜": [
+      [
+        "하늘 대신 땅을 본 까닭에 땅의 지혜를 얻었다고 해요.",
+        "They say he gained knowledge of the earth because he looked at it instead of the sky.",
+        "지혜를"
+      ],
+      [
+        "스승은 그 구슬을 얻으면 특별한 지혜가 생긴다고 일러 주었어요.",
+        "His teacher told him that the bead could bring special knowledge.",
+        "지혜가"
+      ]
+    ],
+    "지혜롭다": [
+      [
+        "지혜로운 사람이에요.",
+        "That is a wise person.",
+        "지혜로운"
+      ],
+      [
+        "세 형제 모두 받은 물건을 지혜롭게 썼어요.",
+        "All three brothers used their gifts wisely.",
+        "지혜롭게"
+      ]
+    ],
+    "직녀": [
+      [
+        "직녀는 베틀로 옷감을 짜요.",
+        "Jiknyeo weaves cloth on a loom.",
+        "직녀는"
+      ],
+      [
+        "견우와 직녀가 다리에서 만나요.",
+        "Gyeonu and Jiknyeo meet on the bridge.",
+        "직녀가"
+      ]
+    ],
+    "질문": [
+      [
+        "용이 되고 싶은 뱀도 오늘이에게 질문을 건넸어요.",
+        "A snake that wanted to become a dragon gave Oneuri a question, too.",
+        "질문을"
+      ],
+      [
+        "부모는 길에서 받은 질문들의 답을 알려 주었어요.",
+        "Her parents told her the answers to the questions from her journey.",
+        "질문들의"
       ]
     ],
     "짐승": [
@@ -5029,6 +9349,18 @@
         "짜장면"
       ]
     ],
+    "짜다": [
+      [
+        "직녀는 베틀로 옷감을 짜요.",
+        "Jiknyeo weaves cloth on a loom.",
+        "짜요"
+      ],
+      [
+        "세오는 자신이 짠 비단을 사신에게 주었어요.",
+        "Seo gave the envoy silk she had woven.",
+        "짠"
+      ]
+    ],
     "쫓다": [
       [
         "고양이가 쥐를 쫓아요.",
@@ -5070,6 +9402,18 @@
         "차를"
       ]
     ],
+    "차갑다": [
+      [
+        "물이 너무 차가워서 들어갈 수 없어요.",
+        "The water is so cold that I can't go in.",
+        "차가워서"
+      ],
+      [
+        "어머니는 밤에 차가운 시내를 건넜어요.",
+        "At night their mother crossed a cold stream.",
+        "차가운"
+      ]
+    ],
     "차려지다": [
       [
         "맛있는 밥이 차려졌어요.",
@@ -5082,6 +9426,54 @@
         "차려져"
       ]
     ],
+    "차례": [
+      [
+        "차례를 지켜 주세요.",
+        "Please follow the order.",
+        "차례"
+      ],
+      [
+        "그는 사람들을 차례로 밧줄에 태워 위로 올려 보냈다.",
+        "He sent the people up one by one on the rope.",
+        "차례로"
+      ]
+    ],
+    "차분하다": [
+      [
+        "선생님은 항상 차분하세요.",
+        "The teacher is always calm.",
+        "차분하"
+      ],
+      [
+        "그녀는 어디를 막고 누구를 먼저 도울지 차분하게 정했다.",
+        "She calmly decided which entrances to block and whom to help first.",
+        "차분하게"
+      ]
+    ],
+    "차사": [
+      [
+        "강림은 저승의 차사가 됐어요.",
+        "Gangnim became a messenger of the underworld.",
+        "차사가"
+      ],
+      [
+        "이야기에는 여러 차사가 나와요.",
+        "Several messengers appear in the tale.",
+        "차사가"
+      ]
+    ],
+    "착하다": [
+      [
+        "우리 선생님은 착하세요.",
+        "Our teacher is kind.",
+        "착하세요"
+      ],
+      [
+        "착한 형이 빈집에서 밤을 보냈어요.",
+        "A kind older brother spent the night in an empty house.",
+        "착한"
+      ]
+    ],
     "찾아가다": [
       [
         "친구를 찾아갔어요.",
@@ -5092,6 +9484,18 @@
         "평강은 왕의 말을 기억하고 궁을 떠나 온달을 찾아갔어요.",
         "Pyeonggang remembered his words and left the palace to find Ondal.",
         "찾아갔어요"
+      ]
+    ],
+    "찾아내다": [
+      [
+        "새로운 길을 찾아냈어요.",
+        "Found a new path.",
+        "찾아냈"
+      ],
+      [
+        "한 젊은이가 사람들이 사라진 곳에서 깊은 구멍을 찾아냈다.",
+        "A young man discovered a deep hole where people had gone missing.",
+        "찾아냈다"
       ]
     ],
     "책": [
@@ -5111,6 +9515,18 @@
         "책을"
       ]
     ],
+    "처용": [
+      [
+        "신라에 처용이라는 사람이 살았다고 해요.",
+        "They say a man named Cheoyong lived in Silla.",
+        "처용이라는"
+      ],
+      [
+        "처용의 아버지는 바다에 사는 용이었어요.",
+        "Cheoyong's father was a dragon who lived in the sea.",
+        "처용의"
+      ]
+    ],
     "천": [
       [
         "이건 천 원이에요.",
@@ -5121,6 +9537,18 @@
         "천 원만 주세요.",
         "Just one thousand won, please.",
         "천 원만"
+      ]
+    ],
+    "첫": [
+      [
+        "첫 임금이 되셨어요.",
+        "He became the first king.",
+        "첫"
+      ],
+      [
+        "이 전설에서 그는 신라의 첫 임금이 되었어요.",
+        "In this legend, he became the first king of Silla.",
+        "첫"
       ]
     ],
     "청개구리": [
@@ -5149,11 +9577,95 @@
         "체크카드로"
       ]
     ],
+    "총각": [
+      [
+        "총각은 동전을 내고 그늘을 샀어요.",
+        "The young man paid a few coins and bought the shade.",
+        "총각은"
+      ],
+      [
+        "총각이 나무 그늘에서 잠깐 쉬었어요.",
+        "A young man took a short rest in the shade of a tree.",
+        "총각이"
+      ]
+    ],
+    "총명하다": [
+      [
+        "아이들이 총명하게 컸어요.",
+        "The children grew up to be clever.",
+        "총명하게"
+      ],
+      [
+        "제주에 자청비라는 총명한 소녀가 살았어요.",
+        "A clever girl named Jacheongbi lived on Jeju.",
+        "총명한"
+      ]
+    ],
+    "추다": [
+      [
+        "주말에 같이 춤을춰요.",
+        "Let's dance together on the weekend.",
+        "춰요"
+      ],
+      [
+        "처용은 화를 내는 대신 노래하며 춤을 추었어요.",
+        "Cheoyong sang and danced instead of getting angry.",
+        "추었어요"
+      ]
+    ],
     "출입 금지": [
       [
         "공사 중이라 출입 금지예요.",
         "Entry is prohibited because of construction.",
         "출입 금지예요"
+      ]
+    ],
+    "춤": [
+      [
+        "친구랑 같이 춤을춰요.",
+        "I dance with a friend.",
+        "춤"
+      ],
+      [
+        "처용은 화를 내는 대신 노래하며 춤을 추었어요.",
+        "Cheoyong sang and danced instead of getting angry.",
+        "춤을"
+      ]
+    ],
+    "춥다": [
+      [
+        "오늘 날씨가 정말 추워요.",
+        "The weather is really cold today.",
+        "추워요"
+      ],
+      [
+        "아들들은 어머니가 추울까 봐 걱정했어요.",
+        "The sons worried that she would get cold.",
+        "추울까"
+      ]
+    ],
+    "치다": [
+      [
+        "도깨비가 방망이를 치자 음식이 나왔어요.",
+        "When one struck with its club, food appeared.",
+        "치자"
+      ],
+      [
+        "막내가 북을 치자 호랑이가 나타나 춤을 췄어요.",
+        "When the youngest beat his drum, a tiger appeared and danced.",
+        "치자"
+      ]
+    ],
+    "치르다": [
+      [
+        "시험을 치러야 해요.",
+        "I have to take a test.",
+        "치러야"
+      ],
+      [
+        "거기서도 몇 가지 시험을 더 치러야 했다.",
+        "She still had several trials to face there.",
+        "치러야"
       ]
     ],
     "치마": [
@@ -5166,6 +9678,30 @@
         "치마에 난 구멍으로 흙이 조금씩 떨어졌어요.",
         "Earth trickled through a hole in her skirt.",
         "치마에"
+      ]
+    ],
+    "칠석": [
+      [
+        "칠석에 까치와 까마귀가 모여요.",
+        "On Chilseok, magpies and crows gather.",
+        "칠석에"
+      ],
+      [
+        "칠석에 하늘을 봐요.",
+        "Look at the sky on Chilseok.",
+        "칠석에"
+      ]
+    ],
+    "칭찬하다": [
+      [
+        "선생님이 학생을 칭찬해요.",
+        "The teacher praises the student.",
+        "칭찬해요"
+      ],
+      [
+        "식구들도 웃으며 며느리를 칭찬해요.",
+        "Her family laughs and praises her, too.",
+        "칭찬해요"
       ]
     ],
     "카": [
@@ -5192,6 +9728,18 @@
         "카드를"
       ]
     ],
+    "캐다": [
+      [
+        "땅을 캐서 심었어요.",
+        "I dug the ground and planted it.",
+        "캐서"
+      ],
+      [
+        "서동은 마를 캐서 장터에 내다 팔았어요.",
+        "Seodong dug up yams and sold them at the market.",
+        "캐서"
+      ]
+    ],
     "키": [
       [
         "키가 크면 좋겠어요.",
@@ -5216,11 +9764,83 @@
         "타고"
       ]
     ],
+    "탐라": [
+      [
+        "이렇게 탐라에 자리를 잡았다는 이야기가 전해져요.",
+        "This is one story of how people settled in Tamna.",
+        "탐라에"
+      ],
+      [
+        "탐라는 섬이에요.",
+        "Tamna is an island.",
+        "탐라"
+      ]
+    ],
     "태백산": [
       [
         "주말에 태백산에 가요.",
         "I’m going to Mount Taebaek this weekend.",
         "태백산에"
+      ]
+    ],
+    "태우다": [
+      [
+        "해가 쬐면 살이 태워져요.",
+        "The sun makes your skin tan.",
+        "태워져요"
+      ],
+      [
+        "그는 사람들을 차례로 밧줄에 태워 위로 올려 보냈다.",
+        "He sent the people up one by one on the rope.",
+        "태워"
+      ]
+    ],
+    "터뜨리다": [
+      [
+        "박수를 터뜨렸어요.",
+        "They burst into applause.",
+        "터뜨렸어요"
+      ],
+      [
+        "마당에 남은 사람들은 그제야 웃음을 터뜨렸다.",
+        "Only then did the people left in the courtyard burst out laughing.",
+        "터뜨렸다"
+      ]
+    ],
+    "털어놓다": [
+      [
+        "비밀을 털어놓았어요.",
+        "I told the secret openly.",
+        "털어놓았어요"
+      ],
+      [
+        "두 자매는 집에서 무슨 일이 있었는지 털어놓았다.",
+        "The sisters told him what had happened at home.",
+        "털어놓았다"
+      ]
+    ],
+    "통과하다": [
+      [
+        "시험을 통과했어요.",
+        "I passed the test.",
+        "통과했어요"
+      ],
+      [
+        "아내는 마침내 시험을 통과하고 남편을 다시 만났다.",
+        "In the end she passed the tests and found her husband again.",
+        "통과하고"
+      ]
+    ],
+    "특별하다": [
+      [
+        "이 선물은 정말 특별해요.",
+        "This gift is really special.",
+        "특별해요"
+      ],
+      [
+        "스승은 그 구슬을 얻으면 특별한 지혜가 생긴다고 일러 주었어요.",
+        "His teacher told him that the bead could bring special knowledge.",
+        "특별한"
       ]
     ],
     "파": [
@@ -5247,11 +9867,47 @@
         "파도가"
       ]
     ],
+    "팔다": [
+      [
+        "서동은 마를 캐서 장터에 내다 팔았어요.",
+        "Seodong dug up yams and sold them at the market.",
+        "팔았어요"
+      ],
+      [
+        "부자는 화가 났지만 이미 그늘을 팔았어요.",
+        "The rich man was angry, but he had already sold the shade.",
+        "팔았어요"
+      ]
+    ],
     "팥쥐": [
       [
         "콩쥐와 팥쥐 이야기를 알아요?",
         "Do you know the story of Kongjwi and Patjwi?",
         "팥쥐"
+      ]
+    ],
+    "퍼지다": [
+      [
+        "소문이 퍼졌어요.",
+        "The rumor spread out.",
+        "퍼졌어요"
+      ],
+      [
+        "노래는 아이들의 입에서 궁궐까지 퍼졌어요.",
+        "The song spread from the children's lips to the palace.",
+        "퍼졌어요"
+      ]
+    ],
+    "펼쳐지다": [
+      [
+        "광장이 한눈에 펼쳐집니다.",
+        "The plaza is revealed at a glance.",
+        "펼쳐집니다"
+      ],
+      [
+        "그리고 눈앞에 펼쳐진 땅을 내려다보았어요.",
+        "Then he looked down at the land spread before him.",
+        "펼쳐진"
       ]
     ],
     "평강": [
@@ -5266,6 +9922,66 @@
         "평강은"
       ]
     ],
+    "포기하다": [
+      [
+        "포기하지 마요.",
+        "Don't give up.",
+        "포기하지"
+      ],
+      [
+        "대별왕의 꽃이 더 곱게 피었지만 소별왕은 포기하지 않았다.",
+        "Daebyeolwang grew the finer flower, but Sobyeolwang did not give up.",
+        "포기하지"
+      ]
+    ],
+    "표주박": [
+      [
+        "표주박으로 물을 떠요.",
+        "Scoop up water with a gourd dipper.",
+        "표주박으로"
+      ],
+      [
+        "맏이는 맷돌을, 둘째는 표주박과 지팡이를 받았어요.",
+        "The eldest received a millstone, and the second a gourd dipper and staff.",
+        "표주박과"
+      ]
+    ],
+    "풀": [
+      [
+        "비가 와서 풀이 많이 자랐어요.",
+        "The grass grew a lot after the rain.",
+        "풀이"
+      ],
+      [
+        "풀길에서 그만 넘어졌어요.",
+        "He takes a fall on the grassy path.",
+        "풀길에서"
+      ]
+    ],
+    "풀다": [
+      [
+        "저승의 왕은 강림과 함께 이승에 와서 사건을 풀어 주었다.",
+        "The king accompanied Gangnim back and resolved the case.",
+        "풀어"
+      ],
+      [
+        "그는 꾀를 써서 괴물을 물리치고 갇힌 사람들을 풀어 주었다.",
+        "He outwitted the monster and freed the prisoners.",
+        "풀어"
+      ]
+    ],
+    "피다": [
+      [
+        "정원에 붉은 꽃이 피어요.",
+        "Red flowers bloom in the garden.",
+        "피어요"
+      ],
+      [
+        "길에서 만난 연꽃은 왜 그리 적게 피는지 물었어요.",
+        "A lotus she met asked why it had so few flowers.",
+        "피는지"
+      ]
+    ],
     "피리": [
       [
         "왕은 대나무를 가져와 피리를 만들었어요.",
@@ -5276,6 +9992,30 @@
         "피리 소리가 들리자 바다가 조용해졌어요.",
         "At the sound of the flute, the sea grew quiet.",
         "피리"
+      ]
+    ],
+    "피어오르다": [
+      [
+        "냄비에서 김이 피어올라요.",
+        "Steam rises from the pot.",
+        "피어올라요"
+      ],
+      [
+        "연기가 피어오르기 시작했어요.",
+        "Smoke started to rise.",
+        "피어오르기"
+      ]
+    ],
+    "피우다": [
+      [
+        "꽃을 피웠어요.",
+        "The flower bloomed.",
+        "피웠어요"
+      ],
+      [
+        "두 형제는 더 좋은 꽃을 피운 사람이 이승을 맡기로 했다.",
+        "The brothers agreed that whoever grew the better flower would rule the living world.",
+        "피운"
       ]
     ],
     "필요하다": [
@@ -5309,11 +10049,71 @@
         "하나둘"
       ]
     ],
+    "하나씩": [
+      [
+        "일곱 사람은 몰래 돌을 하나씩 날랐어요.",
+        "The seven secretly carried stones one by one.",
+        "하나씩"
+      ],
+      [
+        "아버지가 세 아들에게 물건을 하나씩 남겼어요.",
+        "A father left an object to each of his three sons.",
+        "하나씩"
+      ]
+    ],
+    "하늘나라": [
+      [
+        "하늘나라에 가고 싶어요.",
+        "I want to go to heaven.",
+        "하늘나라"
+      ],
+      [
+        "자청비는 여러 어려움을 이겨 내고 하늘나라에 닿았어요.",
+        "Jacheongbi overcame many trials and reached the heavens.",
+        "하늘나라에"
+      ]
+    ],
     "하늘님": [
       [
         "사람들은 하늘님께 비를 내려 달라고 빌었어요.",
         "The people prayed to Heaven for rain.",
         "하늘님께"
+      ]
+    ],
+    "하지만": [
+      [
+        "하지만 나비가 한 마리도 없어요.",
+        "But there isn't a single butterfly.",
+        "하지만"
+      ],
+      [
+        "하지만 은하수가 두 사람을 갈라놓아요.",
+        "But the Milky Way separates them.",
+        "하지만"
+      ]
+    ],
+    "학생": [
+      [
+        "한 학생이 글을 배우러 산길을 다녔어요.",
+        "A student took a mountain path to school.",
+        "학생이"
+      ],
+      [
+        "다음에 여우를 만났을 때 학생은 구슬을 삼켰어요.",
+        "The next time he met the fox, the student swallowed the bead.",
+        "학생은"
+      ]
+    ],
+    "한": [
+      [
+        "샘물을 한 모금 마셔요.",
+        "He takes a sip of spring water.",
+        "한"
+      ],
+      [
+        "한 소년은 일하기 싫어해요.",
+        "A boy hates working.",
+        "한"
       ]
     ],
     "한가운데": [
@@ -5326,6 +10126,18 @@
         "치마에 흙을 담아 바다 한가운데에 쌓았어요.",
         "She gathered earth in her skirt and piled it up in the middle of the sea.",
         "한가운데에"
+      ]
+    ],
+    "한때": [
+      [
+        "한때 저는 학생이었어요.",
+        "I was once a student.",
+        "한때"
+      ],
+      [
+        "한때 그녀를 얕보던 사람들도 박씨의 계획을 따랐다.",
+        "Even those who had once looked down on her followed her plan.",
+        "한때"
       ]
     ],
     "한라산": [
@@ -5352,6 +10164,18 @@
         "한창일"
       ]
     ],
+    "한평생": [
+      [
+        "한평생 감사하게 살겠습니다.",
+        "I will live with gratitude my whole life.",
+        "한평생"
+      ],
+      [
+        "한평생 같았던 꿈에서 깨어난 성진은 자신이 바라던 삶을 다시 생각했다.",
+        "Waking from a dream that felt like an entire lifetime, he reconsidered the life he had wanted.",
+        "한평생"
+      ]
+    ],
     "할망": [
       [
         "할망은 키가 아주 컸고 힘도 셌어요.",
@@ -5364,6 +10188,18 @@
         "할망이"
       ]
     ],
+    "항해": [
+      [
+        "긴 항해가 끝났어요.",
+        "The long sea voyage is over.",
+        "항해"
+      ],
+      [
+        "긴 항해 끝에 공주의 배가 가야에 닿았어요.",
+        "After a long voyage, the princess's ship reached Gaya.",
+        "항해"
+      ]
+    ],
     "해치다": [
       [
         "나를 해치지 마세요.",
@@ -5374,6 +10210,42 @@
         "그의 솜씨를 시기한 사람들이 그를 해치려 했어요.",
         "People who envied his skill wanted to harm him.",
         "해치려"
+      ]
+    ],
+    "향기": [
+      [
+        "공주의 말대로 향기는 없어요.",
+        "Just as the princess said, they have no scent.",
+        "향기는"
+      ],
+      [
+        "공주는 꽃에 향기가 없을 거라고 말해요.",
+        "The princess says the flowers probably have no scent.",
+        "향기가"
+      ]
+    ],
+    "허황옥": [
+      [
+        "먼 나라 아유타에는 허황옥 공주가 살았어요.",
+        "Princess Heo Hwang-ok lived in a distant land called Ayuta.",
+        "허황옥"
+      ],
+      [
+        "허황옥은 공주였어요.",
+        "Heo Hwang-ok was a princess.",
+        "허황옥"
+      ]
+    ],
+    "혁거세": [
+      [
+        "사람들은 아이를 혁거세라고 불렀어요.",
+        "They called the child Hyeokgeose.",
+        "혁거세라고"
+      ],
+      [
+        "혁거세는 자라서 여러 마을을 이끌었어요.",
+        "Hyeokgeose grew up and led several villages.",
+        "혁거세는"
       ]
     ],
     "형님": [
@@ -5417,6 +10289,42 @@
         "호랑이가"
       ]
     ],
+    "호미": [
+      [
+        "안에서 호미가 자꾸 나와요.",
+        "More hoes keep coming out of it.",
+        "호미가"
+      ],
+      [
+        "호미 하나가 항아리 안에 떨어져요.",
+        "A hoe falls into the jar.",
+        "호미"
+      ]
+    ],
+    "혼": [
+      [
+        "새로 온 사또는 겁을 내지 않고 혼들을 맞았다.",
+        "The new magistrate faced the spirits without fear.",
+        "혼들을"
+      ],
+      [
+        "억울하게 세상을 떠난 두 자매의 혼이 밤마다 나타났다.",
+        "The spirits of the two wronged sisters appeared night after night.",
+        "혼이"
+      ]
+    ],
+    "혼인하다": [
+      [
+        "어느 집 딸이 큰 뱀과 혼인했다고 한다.",
+        "A tale tells of a daughter who married a large snake.",
+        "혼인했다고"
+      ],
+      [
+        "두 사람은 혼인하고 가야에서 함께 살았어요.",
+        "The two married and lived together in Gaya.",
+        "혼인하고"
+      ]
+    ],
     "홍길동": [
       [
         "조선 시대에 홍길동이라는 소년이 살았어요.",
@@ -5427,6 +10335,30 @@
         "관군이 길동을 잡으려 했지만, 번번이 놓쳤어요.",
         "The government troops tried to catch him, but he escaped them every time.",
         "길동을"
+      ]
+    ],
+    "홍련": [
+      [
+        "장화와 홍련은 서로 아끼는 자매였다.",
+        "Janghwa and Hongryeon were devoted sisters.",
+        "홍련은"
+      ],
+      [
+        "홍련이는 착한 자매예요.",
+        "Hongryeon is a kind sister.",
+        "홍련이는"
+      ]
+    ],
+    "화": [
+      [
+        "부자는 화가 났지만 이미 그늘을 팔았어요.",
+        "The rich man was angry, but he had already sold the shade.",
+        "화가"
+      ],
+      [
+        "처용은 화를 내는 대신 노래하며 춤을 추었어요.",
+        "Cheoyong sang and danced instead of getting angry.",
+        "화를"
       ]
     ],
     "활빈당": [
@@ -5475,6 +10407,30 @@
         "치마에 흙을 담아 바다 한가운데에 쌓았어요.",
         "She gathered earth in her skirt and piled it up in the middle of the sea.",
         "흙을"
+      ]
+    ],
+    "희다": [
+      [
+        "마을 어른들이 들판에서 흰 말을 보았어요.",
+        "Village elders saw a white horse in a field.",
+        "흰"
+      ],
+      [
+        "신라의 숲에서 흰 닭 한 마리가 크게 울었어요.",
+        "A white rooster crowed loudly in a forest in Silla.",
+        "흰"
+      ]
+    ],
+    "힘없다": [
+      [
+        "힘없는 사람이 많아요.",
+        "There are many powerless people.",
+        "힘없는"
+      ],
+      [
+        "그는 힘없는 사람들을 괴롭히는 관리가 있다는 말을 들었다.",
+        "He heard that an official was mistreating people with little power.",
+        "힘없는"
       ]
     ]
   }

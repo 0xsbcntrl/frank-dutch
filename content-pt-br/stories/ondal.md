@@ -4,7 +4,7 @@ korean: "온달과 평강 공주"
 description: "Uma princesa mantém sua palavra e escolhe um homem gentil de quem os outros zombam."
 age: "De 10 a 11 anos"
 level: "Longer tales"
-weight: 21
+weight: 44
 image: art/ondal-1.webp
 ---
 

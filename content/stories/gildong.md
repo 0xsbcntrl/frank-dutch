@@ -4,7 +4,7 @@ korean: "홍길동전"
 description: "A gifted young man challenges the rules of Joseon society."
 age: "Ages 12+"
 level: "Longer tales"
-weight: 27
+weight: 56
 image: art/gildong-1.webp
 ---
 

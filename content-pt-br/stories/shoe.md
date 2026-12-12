@@ -4,7 +4,7 @@ korean: "콩쥐팥쥐"
 description: "Com a ajuda de amigos inesperados, Kongjwi termina suas tarefas e vai a uma festa."
 age: "De 8 a 9 anos"
 level: "Growing readers"
-weight: 13
+weight: 23
 image: art/shoe-1.webp
 ---
 

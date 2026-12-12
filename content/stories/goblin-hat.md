@@ -4,7 +4,7 @@ korean: "도깨비 감투"
 description: "An invisible hat works until its owner patches a hole."
 age: "Ages 8–9"
 level: "Growing readers"
-weight: 14
+weight: 24
 image: art/goblin-hat-1.webp
 ---
 

@@ -4,7 +4,7 @@ korean: "우렁각시"
 description: "A farmer comes home to a hot dinner and wonders who made it."
 age: "Ages 8–9"
 level: "Growing readers"
-weight: 16
+weight: 26
 image: art/snail-bride-1.webp
 ---
 

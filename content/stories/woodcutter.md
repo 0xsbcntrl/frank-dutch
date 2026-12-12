@@ -4,7 +4,7 @@ korean: "선녀와 나무꾼"
 description: "A woodcutter hides a robe with the power to carry its owner home."
 age: "Ages 8–9"
 level: "Growing readers"
-weight: 15
+weight: 25
 image: art/woodcutter-1.webp
 ---
 

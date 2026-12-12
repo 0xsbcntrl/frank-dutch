@@ -4,7 +4,7 @@ korean: "바리공주"
 description: "A princess makes a long journey to bring back healing water."
 age: "Ages 12+"
 level: "Longer tales"
-weight: 26
+weight: 55
 image: art/princess-bari-1.webp
 content_note: "This story includes the abandonment of a child."
 ---

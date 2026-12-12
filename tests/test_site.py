@@ -176,23 +176,20 @@ class PublishedSite(unittest.TestCase):
                 self.assertEqual(story_groups, {group["id"] for group in story_index.select(
                     "section", attr="class", value="story-group")})
 
-    def test_story_reference_dialogs_offer_real_embeds(self):
-        publishers = {
-            "world.kbs.co.kr": "KBS World",
-            "sejongculturalsociety.org": "Sejong Cultural Society",
-            "kookykidsworld.com": "Kooky Kids World",
-            "yomul.zzxxccvv.com": "YOMUL Korean folklore archive",
-        }
+    def test_story_reference_dialogs_offer_credited_embeds_or_explain_unavailability(self):
         for path in (PUBLIC / "stories").glob("*/index.html"):
-            page = Page(path)
-            [link] = [attrs for attrs in page.select("a") if attrs.get("data-reference")]
-            embed = urlsplit(link["data-reference-embed"])
-            self.assertEqual(embed.scheme, "https")
-            self.assertIn(embed.netloc, publishers)
-            self.assertEqual(link["data-embed-publisher"], publishers[embed.netloc])
-            [frame] = page.select("iframe", attr="id", value="reference-frame")
-            self.assertNotIn("src", frame)
-            self.assertIn("sandbox", frame)
+            with self.subTest(story=path.parent.name):
+                page = Page(path)
+                [link] = [attrs for attrs in page.select("a") if attrs.get("data-reference")]
+                embed = urlsplit(link.get("data-reference-embed", ""))
+                if embed.netloc:
+                    self.assertEqual(embed.scheme, "https")
+                    self.assertTrue(link["data-embed-publisher"])
+                else:
+                    self.assertTrue(link["data-embed-note"])
+                [frame] = page.select("iframe", attr="id", value="reference-frame")
+                self.assertNotIn("src", frame)
+                self.assertIn("sandbox", frame)
 
     def test_each_story_ends_with_a_localized_context_card_and_source(self):
         for locale, title in (("", "Behind the story"), ("pt-br", "Por trás da história")):
@@ -212,7 +209,8 @@ class PublishedSite(unittest.TestCase):
                     card_content = page.tags[card_start:next_nav]
                     self.assertGreaterEqual(sum(tag == "p" for tag, _ in card_content), 3)
                     [source] = [attrs for tag, attrs in card_content if tag == "a" and "data-reference" in attrs]
-                    self.assertTrue(source["data-reference-embed"])
+                    self.assertEqual(urlsplit(source["href"]).scheme, "https")
+                    self.assertTrue(source.get("data-reference-embed") or source.get("data-embed-note"))
 
     def test_each_story_audio_player_covers_the_complete_passage(self):
         for path in (PUBLIC / "stories").glob("*/index.html"):
@@ -266,20 +264,28 @@ class PublishedSite(unittest.TestCase):
                     self.assertTrue(image["alt"])
 
     def test_story_collection_has_nine_or_more_stories_at_each_level(self):
+        catalogs = []
         for locale in ("", "pt-br"):
             page = Page(PUBLIC / locale / "stories/index.html")
             counts = {}
+            catalog = []
             for tag, attrs in page.tags:
                 if tag == "section" and attrs.get("class") == "story-group":
                     group = attrs["id"]
                     counts[group] = 0
                 if tag == "a" and attrs.get("class") == "story-card":
                     counts[group] += 1
-            self.assertEqual(set(counts), {
-                "first-stories", "growing-readers", "longer-tales",
-            })
+                    catalog.append((group, attrs["href"].rstrip("/").rsplit("/", 1)[-1]))
+            self.assertEqual(list(counts), [
+                "first-stories", "growing-readers", "longer-tales", "reading-classics",
+            ])
+            self.assertGreaterEqual(sum(counts.values()), 65)
+            self.assertEqual(len(catalog), len({slug for _, slug in catalog}))
+            self.assertIn(("reading-classics", "nine-cloud-dream"), catalog)
             for group, count in counts.items():
                 self.assertGreaterEqual(count, 9, group)
+            catalogs.append(catalog)
+        self.assertEqual(*catalogs)
 
     def test_each_published_word_and_headword_has_a_pronunciation(self):
         source = (PUBLIC / "spoken-hangul.mjs").read_text(encoding="utf-8")

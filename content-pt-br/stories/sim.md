@@ -4,7 +4,7 @@ korean: "심청전"
 description: "Uma promessa em um templo envia Simcheong ao mar. Uma festa a traz de volta para casa."
 age: "De 10 a 11 anos"
 level: "Longer tales"
-weight: 20
+weight: 43
 image: art/sim-1.webp
 content_note: "Esta versão inclui uma oferenda no mar e um personagem em perigo."
 ---

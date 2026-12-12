@@ -4,7 +4,7 @@ korean: "바닷물이 짠 이유"
 description: "Um ladrão sabe como acionar um moinho de pedra mágico, mas ainda falta aprender uma coisa importante."
 age: "De 7 a 8 anos"
 level: "Growing readers"
-weight: 12
+weight: 20
 image: art/salt-mill-1.webp
 ---
 

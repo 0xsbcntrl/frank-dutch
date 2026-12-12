@@ -4,7 +4,7 @@ korean: "팥죽 할머니와 호랑이"
 description: "Um tigre faminto volta para a cozinha onde ajudantes inesperados estão esperando."
 age: "De 9 a 10 anos"
 level: "Growing readers"
-weight: 17
+weight: 34
 image: art/porridge-1.webp
 ---
 

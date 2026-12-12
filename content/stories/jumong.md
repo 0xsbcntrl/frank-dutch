@@ -4,7 +4,7 @@ korean: "주몽 신화"
 description: "An archer escapes pursuit and establishes Goguryeo."
 age: "Ages 11–12"
 level: "Longer tales"
-weight: 23
+weight: 49
 image: art/jumong-1.webp
 ---
 

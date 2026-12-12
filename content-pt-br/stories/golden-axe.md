@@ -4,7 +4,7 @@ korean: "금도끼 은도끼"
 description: "Um lenhador perde o machado e recebe a oferta de outros dois."
 age: "De 6 a 7 anos"
 level: "First stories"
-weight: 6
+weight: 9
 image: art/golden-axe-1.webp
 ---
 

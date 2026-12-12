@@ -4,7 +4,7 @@ korean: "바닷물이 짠 이유"
 description: "A thief knows how to start a magic millstone, with one important thing left to learn."
 age: "Ages 7–8"
 level: "Growing readers"
-weight: 12
+weight: 20
 image: art/salt-mill-1.webp
 ---
 

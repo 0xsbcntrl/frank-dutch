@@ -4,7 +4,7 @@ korean: "단군 신화"
 description: "Um urso e um tigre buscam virar humanos num mito sobre o primeiro reino da Coreia."
 age: "De 11 a 12 anos"
 level: "Longer tales"
-weight: 22
+weight: 48
 image: art/dangun-1.webp
 ---
 

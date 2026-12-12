@@ -4,7 +4,7 @@ korean: "금도끼 은도끼"
 description: "A woodcutter loses his axe and is offered two others."
 age: "Ages 6–7"
 level: "First stories"
-weight: 6
+weight: 9
 image: art/golden-axe-1.webp
 ---
 

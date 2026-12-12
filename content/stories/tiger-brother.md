@@ -4,7 +4,7 @@ korean: "호랑이 형님"
 description: "A quick-thinking woodcutter calls a tiger his brother."
 age: "Ages 6–7"
 level: "First stories"
-weight: 8
+weight: 11
 image: art/tiger-brother-1.webp
 ---
 

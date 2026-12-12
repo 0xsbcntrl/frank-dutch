@@ -4,7 +4,7 @@ korean: "설문대할망"
 description: "Earth slips from a giant woman’s skirt and changes the shape of Jeju."
 age: "Ages 10–11"
 level: "Longer tales"
-weight: 19
+weight: 42
 image: art/seolmundae-1.webp
 ---
 

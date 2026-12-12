@@ -4,7 +4,7 @@ korean: "흥부와 놀부"
 description: "A andorinha deixa dois irmãos presentes muito diferentes."
 age: "De 6 a 7 anos"
 level: "First stories"
-weight: 5
+weight: 8
 image: art/brothers-1.webp
 ---
 

@@ -4,7 +4,7 @@ korean: "손톱을 먹은 쥐"
 description: "A mouse eats a boy’s fingernail clippings and takes his shape."
 age: "Ages 6–7"
 level: "First stories"
-weight: 9
+weight: 12
 image: art/fingernails-1.webp
 ---
 

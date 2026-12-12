@@ -4,7 +4,7 @@ korean: "손톱을 먹은 쥐"
 description: "Um rato come as unhas cortadas de um menino e assume a forma dele."
 age: "De 6 a 7 anos"
 level: "First stories"
-weight: 9
+weight: 12
 image: art/fingernails-1.webp
 ---
 

@@ -8,6 +8,7 @@ I made this for the point where I could sound out Hangul slowly and still had to
 
 - [First words](https://korean.akitaonrails.com/lessons/everyday/first-words/) gives you words you’ll see again in the stories. Tap **집** to see “home or house,” read the sound hint **chip**, and hear it aloud.
 - [The tiger and the dried persimmon](https://korean.akitaonrails.com/stories/persimmon/) is the first illustrated story. Play the Korean audio at a study pace, turn on **Show pronunciation** for line-by-line hints, or open the translation when you get stuck.
+- The [story library](https://korean.akitaonrails.com/stories/) has 65 illustrated retellings, from age 5–6 picture-book reads to classics and legends for ages 13 and up. Each ends with a short note about the tradition.
 - [Hangul](https://korean.akitaonrails.com/lessons/hangul/) covers syllable blocks, tricky sounds, and what changes when consonants meet. Use **Browse** at the top of the site to jump to any lesson or story.
 
 Example phrases in lessons and word popups have a translation, a pronunciation hint, and a **Listen to phrase** button. Save a word from its popup and you’ll see it highlighted when it comes up again, including forms like **집에**. [My words](https://korean.akitaonrails.com/vocabulary/) lets you look it up or try recalling the meaning before revealing it. English and Brazilian Portuguese share the same list in this browser. Use the language link at the top to switch on any lesson or story. Clearing the site’s browser data clears the list.

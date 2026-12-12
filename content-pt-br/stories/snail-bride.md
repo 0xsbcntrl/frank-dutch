@@ -4,7 +4,7 @@ korean: "우렁각시"
 description: "Um agricultor chega em casa, encontra o jantar pronto e quer saber quem o preparou."
 age: "De 8 a 9 anos"
 level: "Growing readers"
-weight: 16
+weight: 26
 image: art/snail-bride-1.webp
 ---
 

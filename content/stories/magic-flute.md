@@ -4,7 +4,7 @@ korean: "만파식적"
 description: "A bamboo stalk and a sea dragon bring a gift to Silla."
 age: "Ages 9–10"
 level: "Growing readers"
-weight: 18
+weight: 35
 image: art/magic-flute-1.webp
 ---
 

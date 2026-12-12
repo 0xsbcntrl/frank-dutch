@@ -4,7 +4,7 @@ korean: "여우 누이"
 description: "A brother discovers why the animals are vanishing at night."
 age: "Ages 11–12"
 level: "Longer tales"
-weight: 24
+weight: 50
 image: art/fox-sister-1.webp
 content_note: "This story includes a frightening chase and animals in danger."
 ---

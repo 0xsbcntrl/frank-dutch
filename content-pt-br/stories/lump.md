@@ -4,7 +4,7 @@ korean: "혹부리 영감"
 description: "Uma noite de canto dá resultados muito diferentes para dois vizinhos."
 age: "De 7 a 8 anos"
 level: "Growing readers"
-weight: 11
+weight: 19
 image: art/lump-1.webp
 ---
 

@@ -4,7 +4,7 @@ korean: "온달과 평강 공주"
 description: "A princess keeps her word and chooses the kind man others mock."
 age: "Ages 10–11"
 level: "Longer tales"
-weight: 21
+weight: 44
 image: art/ondal-1.webp
 ---
 

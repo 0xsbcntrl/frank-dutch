@@ -4,7 +4,7 @@ korean: "만파식적"
 description: "Um dragão do mar traz a Silla um presente feito de bambu."
 age: "De 9 a 10 anos"
 level: "Growing readers"
-weight: 18
+weight: 35
 image: art/magic-flute-1.webp
 ---
 
