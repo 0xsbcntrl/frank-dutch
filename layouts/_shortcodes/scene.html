@@ -1,0 +1,9 @@
+<section class="spread">
+  <figure class="spread-art"><img src="{{ .Get 0 | relURL }}" alt="{{ .Get 1 }}" loading="lazy"></figure>
+  <div class="spread-text">
+    {{ range split (.Get 2) ";;" }}<p class="korean-line" lang="ko">{{ partial "korean-line.html" . }}</p>{{ end }}
+    <details><summary>English</summary>
+      {{ range split (.Get 3) ";;" }}<p>{{ strings.TrimSpace . }}</p>{{ end }}
+    </details>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{{- $surface := .surface -}}
+{{- $lemma := .lemma | default $surface -}}
+{{- if or (not $surface) (not .gloss) -}}{{ errorf "A word needs Korean text and an English gloss: %v" . }}{{- end -}}
+{{- $word := replaceRE "[.,!?…:;‘’“”·。？！]+$" "" $surface -}}
+{{- $word = replaceRE "^[‘“]+" "" $word -}}
+{{- $prefix := replaceRE "^([‘“]*).*" "$1" $surface -}}
+{{- $suffix := replaceRE "^.*?([.,!?…:;’”·。？！]*)$" "$1" $surface -}}
+{{- if eq $lemma $surface }}{{ $lemma = $word }}{{ end -}}
+{{- $prefix -}}<button type="button" class="word{{ if .focus }} is-focus{{ end }}" lang="ko" data-word="{{ $lemma }}" data-gloss="{{ .gloss }}" aria-haspopup="dialog">{{ $word }}</button>{{- $suffix -}}

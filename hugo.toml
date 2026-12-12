@@ -1,0 +1,21 @@
+baseURL = 'https://akitaonrails.github.io/frank-korean/'
+locale = 'en'
+title = 'Frank Korean'
+enableRobotsTXT = true
+
+[module]
+  [[module.imports]]
+    path = 'github.com/imfing/hextra'
+
+[outputs]
+  home = ['HTML']
+
+[params]
+  description = 'A quiet place to learn to read Korean.'
+  navbar.displayTitle = false
+  search.enable = false
+  footer.displayCopyright = false
+  footer.displayPoweredBy = false
+
+[markup.goldmark.renderer]
+  unsafe = false

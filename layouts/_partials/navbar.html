@@ -1,0 +1,11 @@
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="{{ "" | relURL }}"><span class="brand-mark" lang="ko">한</span><span>Frank <strong>Korean</strong></span></a>
+    <nav aria-label="Main navigation">
+      {{ range slice (dict "path" "lessons" "label" "Lessons") (dict "path" "stories" "label" "Stories") (dict "path" "vocabulary" "label" "My words") }}
+        {{ $current := eq $.Section .path }}
+        <a href="{{ printf "%s/" .path | relURL }}"{{ if $current }} aria-current="{{ if eq $.RelPermalink (printf "%s/" .path | relURL) }}page{{ else }}true{{ end }}"{{ end }}>{{ .label }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

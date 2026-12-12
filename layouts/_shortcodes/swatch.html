@@ -1,0 +1,7 @@
+<div class="swatches">
+{{- range split (.Get 0) "|" -}}
+  {{- $p := split . "~" -}}
+  {{- if or (ne (len $p) 3) (not (findRE "^#[A-Fa-f0-9]{6}$" (index $p 0))) }}{{ errorf "Invalid color swatch: %q" . }}{{ end -}}
+  <div class="swatch"><span class="swatch-color" style="{{ printf "background:%s" (index $p 0) | safeCSS }}" aria-hidden="true"></span>{{ partial "word.html" (dict "surface" (index $p 1) "gloss" (index $p 2)) }}<small>{{ index $p 2 }}</small></div>
+{{- end -}}
+</div>

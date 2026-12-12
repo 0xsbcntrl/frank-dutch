@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $story := eq .Section "stories" }}
+<main id="content" class="shell inner-page{{ if $story }} story-page{{ end }}">
+  <article>
+    <header class="page-heading">
+      {{ if .Parent }}<a class="back-link" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>{{ end }}
+      {{ if $story }}<p class="eyebrow">{{ .Params.level }} · {{ .Params.age }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.korean }}<p class="korean-title" lang="ko">{{ . }}</p>{{ end }}
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ if and $story .Params.content_note }}<p class="content-note">{{ .Params.content_note }}</p>{{ end }}
+    </header>
+    {{ if and (not $story) .Params.image }}
+    <figure class="lesson-banner"><img src="{{ .Params.image | relURL }}" alt="{{ .Params.image_alt }}"></figure>
+    {{ end }}
+    {{ if and (not $story) (ne .Section "vocabulary") (gt (len (findRE "<li>" .TableOfContents)) 2) }}
+    <details class="lesson-toc"><summary>In this lesson</summary>{{ .TableOfContents }}</details>
+    {{ end }}
+    <div class="reading">{{ .Content }}</div>
+    {{ if or (eq .Section "lessons") $story }}
+      {{ $series := .CurrentSection.RegularPages.ByWeight }}
+      {{ if eq .Section "lessons" }}{{ $series = (.Site.GetPage "/lessons").RegularPagesRecursive.ByParam "sequence" }}{{ end }}
+      {{ $pos := -1 }}{{ range $i, $p := $series }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $pos = $i }}{{ end }}{{ end }}
+      {{ if ge $pos 0 }}
+        <nav class="series-nav" aria-label="Reading order">
+          {{ if gt $pos 0 }}{{ with index $series (sub $pos 1) }}<a href="{{ .RelPermalink }}"><small>← Previous</small>{{ .Title }}</a>{{ end }}{{ end }}
+          {{ if lt (add $pos 1) (len $series) }}{{ with index $series (add $pos 1) }}<a class="next-page" href="{{ .RelPermalink }}"><small>Next →</small>{{ .Title }}</a>{{ end }}{{ end }}
+        </nav>
+      {{ end }}
+    {{ end }}
+  </article>
+</main>
+{{ end }}
