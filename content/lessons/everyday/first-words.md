@@ -61,3 +61,4 @@ Read the Korean column first. Cover the English with your hand, say the word, an
 
 {{< recall "Which word is a tiger, 호랑이 or 고양이?" "호랑이 is a tiger. 고양이 is a cat." >}}
 
+[Try the first illustrated story]({{< relref "/stories/persimmon" >}}).
