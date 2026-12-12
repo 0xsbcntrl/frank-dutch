@@ -23,6 +23,14 @@ image_alt: "Clearly separated apples and tangerines."
 | 9 | {{< w "아홉" "nine, native Korean" >}} | {{< w "구" "nine, Sino-Korean" >}} |
 | 10 | {{< w "열" "ten, native Korean" >}} | {{< w "십" "ten, Sino-Korean" >}} |
 | 11 | {{< w "열하나" "eleven, native Korean" >}} | {{< w "십일" "eleven, Sino-Korean" >}} |
+| 12 | {{< w "열둘" "12, native Korean" >}} | {{< w "십이" "12, Sino-Korean" >}} |
+| 13 | {{< w "열셋" "13, native Korean" >}} | {{< w "십삼" "13, Sino-Korean" >}} |
+| 14 | {{< w "열넷" "14, native Korean" >}} | {{< w "십사" "14, Sino-Korean" >}} |
+| 15 | {{< w "열다섯" "15, native Korean" >}} | {{< w "십오" "15, Sino-Korean" >}} |
+| 16 | {{< w "열여섯" "16, native Korean" >}} | {{< w "십육" "16, Sino-Korean" >}} |
+| 17 | {{< w "열일곱" "17, native Korean" >}} | {{< w "십칠" "17, Sino-Korean" >}} |
+| 18 | {{< w "열여덟" "18, native Korean" >}} | {{< w "십팔" "18, Sino-Korean" >}} |
+| 19 | {{< w "열아홉" "19, native Korean" >}} | {{< w "십구" "19, Sino-Korean" >}} |
 | 20 | {{< w "스물" "twenty, native Korean" >}} | {{< w "이십" "twenty, Sino-Korean" >}} |
 | 30 | {{< w "서른" "thirty, native Korean" >}} | {{< w "삼십" "thirty, Sino-Korean" >}} |
 | 40 | {{< w "마흔" "forty, native Korean" >}} | {{< w "사십" "forty, Sino-Korean" >}} |

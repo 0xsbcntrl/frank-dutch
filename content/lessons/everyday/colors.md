@@ -26,5 +26,10 @@ Use **연한** for light and **진한** for deep or strong. For an item, {{< w "
 {{< example "*이~this|*두~둘~two before a counter|*색을~색~color as object|섞어요.~섞다~mix" "Mix these two colors." >}}
 
 
+## Mixing paint
+
+{{< mix "#bc3c36~빨간색~red|#f1d257~노란색~yellow|#e78335~주황색~orange" >}}
+{{< mix "#262c29~검은색~black|#fbfaf6~흰색~white|#868c8b~회색~gray" >}}
+
 {{< recall "What does 연한 회색 mean?" "Light gray." >}}
 

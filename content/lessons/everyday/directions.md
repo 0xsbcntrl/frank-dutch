@@ -9,6 +9,8 @@ image_alt: "An overhead view of paths meeting in a Korean village."
 
 ## Compass and turns
 
+{{< compass >}}
+
 | Korean | Meaning |
 | --- | --- |
 | {{< w "북쪽" "north" >}} | north |

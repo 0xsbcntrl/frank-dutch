@@ -41,7 +41,9 @@ export function matches(entries, query) {
 
 export function vocabulary(storage) {
   let entries = new Map();
+  let memoryOnly = false;
   function refresh() {
+    if (memoryOnly) return entries;
     try {
       entries = decode(storage.getItem(storageKey));
     } catch {
@@ -54,8 +56,10 @@ export function vocabulary(storage) {
     update(entries);
     try {
       storage.setItem(storageKey, encode(entries));
+      memoryOnly = false;
       return true;
     } catch {
+      memoryOnly = true;
       return false;
     }
   }

@@ -61,3 +61,20 @@ test('keeps current page vocabulary if localStorage is blocked', () => {
   assert.equal(blocked.remove('집'), false);
   assert.equal(blocked.entries.has('집'), false);
 });
+
+test('retains unsaved session changes when writing fails but reading still works', () => {
+  const data = memoryStorage();
+  let full = true;
+  const book = vocabulary({
+    getItem: data.getItem,
+    setItem(key, value) {
+      if (full) throw Error('quota exceeded');
+      data.setItem(key, value);
+    },
+  });
+  assert.equal(book.save('물', 'water'), false);
+  assert.deepEqual(book.refresh(), new Map([['물', ['water']]]));
+  full = false;
+  assert.equal(book.save('집', 'home'), true);
+  assert.deepEqual(vocabulary(data).entries, new Map([['물', ['water']], ['집', ['home']]]));
+});

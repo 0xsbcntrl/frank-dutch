@@ -14,6 +14,8 @@ enableRobotsTXT = true
   description = 'A quiet place to learn to read Korean.'
   navbar.displayTitle = false
   search.enable = false
+  theme.default = "light"
+  theme.displayToggle = false
   footer.displayCopyright = false
   footer.displayPoweredBy = false
 

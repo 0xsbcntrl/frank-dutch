@@ -1,9 +1,14 @@
+{{- $parts := split (strings.TrimSpace .Inner) "\n---\n" -}}
+{{- if ne (len $parts) 2 -}}
+  {{- errorf "A story scene at %s needs Korean and English separated by a line containing ---" .Position -}}
+{{- else -}}
 <section class="spread">
   <figure class="spread-art"><img src="{{ .Get 0 | relURL }}" alt="{{ .Get 1 }}" loading="lazy"></figure>
   <div class="spread-text">
-    {{ range split (.Get 2) ";;" }}<p class="korean-line" lang="ko">{{ partial "korean-line.html" . }}</p>{{ end }}
+    {{ range split (strings.TrimSpace (index $parts 0)) "\n" }}{{ with strings.TrimSpace . }}<p class="korean-line" lang="ko">{{ partial "korean-line.html" . }}</p>{{ end }}{{ end }}
     <details><summary>English</summary>
-      {{ range split (.Get 3) ";;" }}<p>{{ strings.TrimSpace . }}</p>{{ end }}
+      {{ range split (strings.TrimSpace (index $parts 1)) "\n" }}{{ with strings.TrimSpace . }}<p>{{ . }}</p>{{ end }}{{ end }}
     </details>
   </div>
 </section>
+{{- end -}}
