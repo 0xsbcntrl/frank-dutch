@@ -88,7 +88,7 @@ Use o sino-coreano para preços, datas, minutos, dígitos de telefone e andares 
 | {{< w "층" "andar de um prédio" "" "floor of a building" >}} | andar de um prédio |
 | {{< w "킬로그램" "quilograma" "" "kilogram" >}} | quilograma |
 
-{{< example "*이거~~este~this one|*얼마예요?~얼마~quanto custa~how much is it" "Quanto custa isso?" >}}
+{{< example "*이거~~este~this one|*얼마예요?~얼마~quanto custa~how much is it" "Quanto custa?" >}}
 
 {{< example "*오천~~cinco mil~five thousand|*원이에요.~원~custa won~it costs won" "São ₩5.000." >}}
 
@@ -99,6 +99,6 @@ Use o sino-coreano para preços, datas, minutos, dígitos de telefone e andares 
 {{< example "*오~~cinco, sino-coreano~five, Sino-Korean|*층에~층~no andar~on the floor|있어요.~있다~está localizado~is located" "Está no quinto andar." >}}
 
 
-{{< recall "Diga dois cachorros." "개 두 마리." >}}
+{{< recall "Diga dois cachorros." "개 두 마리." "Use 마리 para contar animais." >}}
 
-{{< recall "Leia ₩23.000 em voz alta." "이만 삼천 원." >}}
+{{< recall "Leia ₩23.000 em voz alta." "이만 삼천 원." "이만 é 20.000. 삼천 é 3.000." >}}

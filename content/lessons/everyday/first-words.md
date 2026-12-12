@@ -55,10 +55,10 @@ Read the Korean column first. Cover the English with your hand, say the word, an
 {{< example "*호랑이가~호랑이~tiger as the subject|*곶감을~곶감~dried persimmon as the object|봐요.~보다~looks at" "The tiger looks at a dried persimmon." >}}
 
 
-{{< recall "What changes if you replace 있어요 with 없어요 in 물이 있어요?" "There is water becomes There is no water." >}}
+{{< recall "What changes if you replace 있어요 with 없어요 in 물이 있어요?" "물이 없어요." "There is no water." >}}
 
-{{< recall "Read 아이가 밥을 먹어요 and name the action." "먹어요 means eats. A child eats rice." >}}
+{{< recall "Read 아이가 밥을 먹어요 and name the action." "아이가 밥을 먹어요." "A child eats rice. The action is 먹어요, eats." >}}
 
-{{< recall "Which word is a tiger, 호랑이 or 고양이?" "호랑이 is a tiger. 고양이 is a cat." >}}
+{{< recall "Which word is a tiger, 호랑이 or 고양이?" "호랑이" "Tiger. 고양이 means cat." >}}
 
 [Try the first illustrated story]({{< relref "/stories/persimmon" >}}).

@@ -1,1 +1,10 @@
-<details class="recall"><summary>{{ .Get 0 }}</summary><p>{{ .Get 1 }}</p></details>
+{{- $answer := strings.TrimSpace (.Get 1 | default "") -}}
+{{- if not (findRE "[가-힣ㄱ-ㅣ]" $answer) -}}
+  {{- errorf "A recall card needs a Korean answer to read and play at %s" .Position -}}
+{{- end -}}
+<details class="recall">
+  <summary>{{ .Get 0 }}</summary>
+  <p class="recall-answer" lang="ko">{{ $answer }}</p>
+  {{ with .Get 2 }}<p class="gloss-line">{{ . }}</p>{{ end }}
+  {{ partial "phrase-reading.html" $answer }}
+</details>

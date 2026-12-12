@@ -3,6 +3,5 @@
 <div class="example">
   <p class="korean-line" lang="ko">{{ partial "korean-line.html" $tokens }}</p>
   <p class="gloss-line">{{ .Get 1 }}</p>
-  <p class="pronunciation-hint" data-phrase-pronunciation="{{ $phrase }}"></p>
-  {{ partial "sound-button.html" (dict "text" $phrase "label" (T "frank-listen-phrase") "library" "examples") }}
+  {{ partial "phrase-reading.html" $phrase }}
 </div>

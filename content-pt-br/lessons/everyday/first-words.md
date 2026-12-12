@@ -55,10 +55,10 @@ Leia primeiro a coluna em coreano. Cubra a tradução em português, diga a pala
 {{< example "*호랑이가~호랑이~tigre como sujeito~tiger as the subject|*곶감을~곶감~caqui seco como objeto~dried persimmon as the object|봐요.~보다~olha para~looks at" "O tigre olha para um caqui seco." >}}
 
 
-{{< recall "O que muda se você trocar 있어요 por 없어요 em 물이 있어요?" "Tem água vira Não tem água." >}}
+{{< recall "O que muda se você trocar 있어요 por 없어요 em 물이 있어요?" "물이 없어요." "Não tem água." >}}
 
-{{< recall "Leia 아이가 밥을 먹어요 e diga o nome da ação." "먹어요 significa come. Uma criança come arroz." >}}
+{{< recall "Leia 아이가 밥을 먹어요 e diga o nome da ação." "아이가 밥을 먹어요." "Uma criança come arroz. A ação é 먹어요, comer." >}}
 
-{{< recall "Qual palavra é tigre, 호랑이 ou 고양이?" "호랑이 é um tigre. 고양이 é um gato." >}}
+{{< recall "Qual palavra é tigre, 호랑이 ou 고양이?" "호랑이" "Tigre. 고양이 significa gato." >}}
 
 [Tente a primeira história ilustrada]({{< relref "/stories/persimmon" >}}).

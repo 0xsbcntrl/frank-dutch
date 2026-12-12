@@ -47,5 +47,4 @@ image_alt: "A public building with an information desk, stairs, and an elevator.
 {{< example "오늘은~오늘~today as topic|*휴무예요.~휴무~closed for the day" "We’re closed today." >}}
 
 
-{{< recall "You need the emergency exit. What word do you look for?" "비상구." >}}
-
+{{< recall "You need the emergency exit. What word do you look for?" "비상구" "Emergency exit." >}}

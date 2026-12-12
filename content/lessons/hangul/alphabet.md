@@ -68,6 +68,6 @@ These forms come after the basics here. Some, especially **ㅐ** and **ㅔ**, ar
 | {{< w "ㅝ" "vowel woh, written with ㅜ and ㅓ" >}} {{< w "ㅞ" "vowel weh, written with ㅜ and ㅔ" >}} {{< w "ㅟ" "vowel wee, written with ㅜ and ㅣ" >}} | 워 · 웨 · 위 | Keep the two strokes together in the same block. |
 | {{< w "ㅢ" "vowel uee, written with ㅡ and ㅣ; sound varies by position" >}} | 의 | Its sound depends on the word and position. |
 
-{{< recall "Build 고 from ㄱ plus which vowel?" "ㅗ. Put the vowel underneath ㄱ." >}}
-{{< recall "Build 밤 from ㅂ, ㅏ, and ㅁ. Where does ㅁ go?" "At the bottom. 밤 means night or chestnut, depending on context." >}}
-{{< recall "Find the silent ㅇ in 오리. Which block starts with it?" "오. The second block 리 starts with ㄹ. 오리 means duck." >}}
+{{< recall "Build 고 from ㄱ plus which vowel?" "고" "Put ㅗ underneath ㄱ." >}}
+{{< recall "Build 밤 from ㅂ, ㅏ, and ㅁ. Where does ㅁ go?" "밤" "The final ㅁ goes at the bottom. The word means night or chestnut." >}}
+{{< recall "Find the silent ㅇ in 오리. Which block starts with it?" "오" "The second block 리 starts with ㄹ. The word 오리 means duck." >}}

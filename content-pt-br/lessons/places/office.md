@@ -48,4 +48,4 @@ image_alt: "Recepção e uma sala de reuniões em um escritório moderno."
 {{< example "*회의~~reunião~meeting|*자료를~자료~materiais como objeto~materials as object|보냈어요.~보내다~enviou~sent" "Eu enviei os materiais da reunião." >}}
 
 
-{{< recall "Qual palavra é a reunião e qual é a sala, 회의 ou 회의실?" "회의 é a reunião. 회의실 é a sala de reuniões." >}}
+{{< recall "Qual palavra é a reunião e qual é a sala, 회의 ou 회의실?" "회의, 회의실" "회의 é a reunião. 회의실 é a sala de reuniões." >}}

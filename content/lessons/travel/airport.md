@@ -51,5 +51,4 @@ image_alt: "Travelers with luggage at a check-in counter."
 {{< example "*수하물 찾는 곳은~수하물 찾는 곳~baggage claim as topic|어디예요?~어디~where is it" "Where is baggage claim?" >}}
 
 
-{{< recall "A notice says 지연. What happened?" "The flight is delayed." >}}
-
+{{< recall "A notice says 지연. What happened?" "지연" "The flight is delayed." >}}

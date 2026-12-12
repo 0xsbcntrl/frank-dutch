@@ -64,5 +64,4 @@ Put the reference first. **문 앞에** means in front of the door. **문 뒤에
 {{< example "*화장실이~화장실~restroom as subject|*어디에~어디~where|있어요?~있다~is located" "Where is the restroom?" >}}
 
 
-{{< recall "What direction is 오른쪽?" "Right. 왼쪽 is left." >}}
-
+{{< recall "What direction is 오른쪽?" "오른쪽" "Right. 왼쪽 means left." >}}

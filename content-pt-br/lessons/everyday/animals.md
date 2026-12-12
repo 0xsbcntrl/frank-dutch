@@ -50,4 +50,4 @@ image_alt: "Um gato, um cachorro, um cavalo e pássaros ao redor de um pátio de
 {{< example "*까치가~까치~pega como sujeito~magpie as subject|*나무에~나무~em uma árvore~in a tree|앉아요.~앉다~sentado~sits" "Uma pega está pousada numa árvore." >}}
 
 
-{{< recall "Leia 토끼 한 마리. O que está sendo contado?" "Um coelho." >}}
+{{< recall "Leia 토끼 한 마리. O que está sendo contado?" "토끼 한 마리" "Um coelho." >}}

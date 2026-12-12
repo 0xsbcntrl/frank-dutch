@@ -48,5 +48,4 @@ image_alt: "Reception and a meeting room in a modern office."
 {{< example "*회의~meeting|*자료를~자료~materials as object|보냈어요.~보내다~sent" "I sent the meeting materials." >}}
 
 
-{{< recall "Which word is the meeting and which is the room, 회의 or 회의실?" "회의 is the meeting. 회의실 is the meeting room." >}}
-
+{{< recall "Which word is the meeting and which is the room, 회의 or 회의실?" "회의, 회의실" "회의 is the meeting. 회의실 is the meeting room." >}}

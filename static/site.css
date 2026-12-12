@@ -717,11 +717,19 @@ summary {
   margin: 0.15rem 0 0.2rem;
   color: var(--muted);
 }
-.example .audio {
+:is(.example, .recall) .audio {
   margin-left: 0;
 }
-.example .pronunciation-hint:empty {
+:is(.example, .recall) .pronunciation-hint:empty {
   display: none;
+}
+.reading .recall-answer {
+  font: 500 clamp(1.35rem, 2.3vw, 1.65rem) / 1.65 var(--korean);
+  margin: 0.35rem 0;
+  overflow-wrap: anywhere;
+}
+.reading .recall[open] {
+  padding-bottom: 0.75rem;
 }
 .word {
   display: inline;

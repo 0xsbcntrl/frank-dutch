@@ -53,5 +53,4 @@ image_alt: "A subway train and an escalator in a modern station."
 {{< example "*막차가~막차~last train as subject|몇~what number|시에~시~at the hour|와요?~오다~comes" "What time does the last train come?" >}}
 
 
-{{< recall "What does 다음 역 mean?" "The next station." >}}
-
+{{< recall "What does 다음 역 mean?" "다음 역" "The next station." >}}

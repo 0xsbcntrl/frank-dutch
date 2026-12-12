@@ -50,5 +50,4 @@ image_alt: "A cat, dog, horse, and birds around a farmyard."
 {{< example "*까치가~까치~magpie as subject|*나무에~나무~in a tree|앉아요.~앉다~sits" "A magpie sits in a tree." >}}
 
 
-{{< recall "Read 토끼 한 마리. What is being counted?" "One rabbit." >}}
-
+{{< recall "Read 토끼 한 마리. What is being counted?" "토끼 한 마리" "One rabbit." >}}

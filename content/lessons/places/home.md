@@ -80,5 +80,4 @@ image_alt: "Cutaway of a home showing its rooms and furniture."
 
 Use **-에** for where something is and **-에서** for where an action happens.
 
-{{< recall "You want to say you eat in the kitchen. Which marker follows 부엌?" "-에서. 부엌에서 밥을 먹어요." >}}
-
+{{< recall "You want to say you eat in the kitchen. Which marker follows 부엌?" "부엌에서 밥을 먹어요." "-에서 marks where the action happens." >}}

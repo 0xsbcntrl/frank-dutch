@@ -96,7 +96,8 @@ class Portuguese:
         elif name == "example":
             args = [self.korean(args[0]), self.string(args[1])]
         elif name == "recall":
-            args = [self.string(value) for value in args]
+            prompt, answer, *notes = args
+            args = [self.string(prompt), answer, *(self.string(note) for note in notes)]
         elif name in {"sound", "scene"} and len(args) == 2:
             args[1] = self.string(args[1])
         elif name in {"swatch", "mix"}:

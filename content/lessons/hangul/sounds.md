@@ -51,7 +51,7 @@ A doubled ㄹ across blocks sounds like a longer **l**, as in {{< w "빨리" "qu
 - Match the written vowel to a word you know. {{< w "개" "dog" >}} uses ㅐ. {{< w "세" "three, before a counter" "셋" >}} uses ㅔ.
 - Write **ㅂ** in {{< w "밥" "cooked rice or a meal" >}} even when the final sound is a stopped p. Read the whole word before deciding what a final letter sounds like.
 
-{{< recall "Which one means uncooked rice, 살 or 쌀?" "쌀. The first letter is tense ㅆ." >}}
-{{< recall "Which block has an ng sound, 아 or 앙?" "앙. Its last letter is ㅇ." >}}
+{{< recall "Which one means uncooked rice, 살 or 쌀?" "쌀" "The first letter is tense ㅆ." >}}
+{{< recall "Which block has an ng sound, 아 or 앙?" "앙" "The final ㅇ sounds like ng." >}}
 
 The Listen buttons play synthesized Korean on this page. For recordings, try the [Korean–English Learners’ Dictionary](https://krdict.korean.go.kr/m/eng).

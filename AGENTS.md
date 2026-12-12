@@ -17,6 +17,10 @@ and Brazilian Portuguese. Give each lesson or popup example an ear-first
 reading and in-page audio for the full phrase. Prefer common phrases and check
 that the examples match the meaning taught in the lesson or story.
 
+Use recall cards for short prompts learners can answer aloud. Put the spoken
+Korean answer first when the card opens, with an ear-first hint and in-page
+audio. Add a short note when it helps explain the answer.
+
 When editing lessons, stories, or examples, keep the Brazilian Portuguese
 version current. Preserve the Korean text, ear-first hints, and English gloss
 keys across both languages so audio and saved words keep working.

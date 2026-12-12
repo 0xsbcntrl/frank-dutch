@@ -99,7 +99,6 @@ Use Sino-Korean for prices, dates, minutes, phone digits, and numbered floors. U
 {{< example "*오~five, Sino-Korean|*층에~층~on the floor|있어요.~있다~is located" "It’s on the fifth floor." >}}
 
 
-{{< recall "Say two dogs." "개 두 마리." >}}
+{{< recall "Say two dogs." "개 두 마리." "Use 마리 to count animals." >}}
 
-{{< recall "Read ₩23,000 aloud." "이만 삼천 원." >}}
-
+{{< recall "Read ₩23,000 aloud." "이만 삼천 원." "이만 is 20,000. 삼천 is 3,000." >}}

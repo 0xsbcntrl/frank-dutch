@@ -18,8 +18,10 @@ class Page(HTMLParser):
         self.words = []
         self.lines = []
         self.full_lines = []
+        self.answers = []
         self.word = None
         self.line = None
+        self.answer = None
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
@@ -28,12 +30,16 @@ class Page(HTMLParser):
         if tag == "p" and "korean-line" in attrs.get("class", "").split():
             self.line = ""
             self.full_line = ""
+        if tag == "p" and attrs.get("class") == "recall-answer":
+            self.answer = ""
         if tag == "button" and "data-word" in attrs:
             self.word = attrs
             self.words.append(attrs)
             attrs["surface"] = ""
 
     def handle_data(self, data):
+        if self.answer is not None:
+            self.answer += data
         if self.word is not None:
             self.word["surface"] += data
         if self.line is not None:
@@ -42,6 +48,9 @@ class Page(HTMLParser):
                 self.line += data
 
     def handle_endtag(self, tag):
+        if tag == "p" and self.answer is not None:
+            self.answers.append(self.answer)
+            self.answer = None
         if tag == "p" and self.line is not None:
             self.lines.append(self.line)
             self.full_lines.append(self.full_line)
@@ -230,7 +239,7 @@ class PublishedSite(unittest.TestCase):
                 self.assertEqual(clip[0], 0xFF)
                 self.assertEqual(clip[1] & 0xE0, 0xE0)
 
-    def test_lesson_and_popup_examples_have_full_phrase_readings_and_clips(self):
+    def test_lesson_examples_and_answers_and_popup_examples_have_full_phrase_audio(self):
         catalog = json.loads((PUBLIC / "word-examples.json").read_text(encoding="utf-8"))
         audio = PUBLIC / "audio" / "examples"
         index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
@@ -249,8 +258,11 @@ class PublishedSite(unittest.TestCase):
                 page = Page(path)
                 spoken = [attrs["data-say"] for attrs in page.select("button", attr="data-audio-library", value="examples")]
                 hints = [attrs["data-phrase-pronunciation"] for attrs in page.select("p") if "data-phrase-pronunciation" in attrs]
-                self.assertEqual(spoken, page.full_lines, path)
+                self.assertCountEqual(spoken, page.full_lines + page.answers, path)
                 self.assertEqual(hints, spoken, path)
+                cards = page.select("details", attr="class", value="recall")
+                self.assertEqual(len(cards), len(page.answers), path)
+                self.assertTrue(all("open" not in card for card in cards), path)
                 phrases.update(spoken)
         self.assertIn("사과 세 개 주세요.", phrases)
         groups = list(catalog["words"].values())
@@ -286,10 +298,24 @@ class PublishedSite(unittest.TestCase):
     def test_lesson_sequence_connects_curriculum_groups(self):
         hangul = Page(PUBLIC / "lessons/hangul/reading/index.html")
         next_link = hangul.select("a", attr="class", value="next-page")
-        self.assertEqual([a["href"] for a in next_link], [BASE + "lessons/everyday/first-words/"])
+        self.assertEqual([a["href"] for a in next_link], [BASE + "lessons/hangul/practice/"])
         airport = Page(PUBLIC / "lessons/travel/airport/index.html")
         next_link = airport.select("a", attr="class", value="next-page")
         self.assertEqual([a["href"] for a in next_link], [BASE + "lessons/travel/metro/"])
+
+    def test_each_lesson_group_has_practice_in_both_languages(self):
+        sections = ("hangul", "everyday", "places", "travel")
+        following = ("everyday/first-words", "places/home", "travel/airport", None)
+        for section, after in zip(sections, following):
+            for locale in ("", "pt-br"):
+                prefix = BASE + (locale + "/" if locale else "") + "lessons/"
+                page = Page(PUBLIC / locale / "lessons" / section / "practice/index.html")
+                self.assertGreaterEqual(len(page.answers), 8)
+                links = page.select("a", attr="class", value="next-page")
+                self.assertEqual([link["href"] for link in links], [prefix + after + "/"] if after else [])
+                self.assertIn(prefix + section + "/practice/", [
+                    link["href"] for link in page.select("a") if "data-browse-page" in link
+                ])
 
     def test_color_swatches_retain_their_background_and_gloss(self):
         colors = Page(PUBLIC / "lessons/everyday/colors/index.html")
@@ -319,6 +345,7 @@ class PublishedSite(unittest.TestCase):
                     self.assertEqual(switch["href"], target)
                     self.assertEqual(switch["hreflang"], other_language)
                 self.assertEqual(portuguese.full_lines, english.full_lines)
+                self.assertEqual(portuguese.answers, english.answers)
                 self.assertEqual(
                     [audio["src"] for audio in portuguese.select("audio")],
                     [audio["src"] for audio in english.select("audio")],

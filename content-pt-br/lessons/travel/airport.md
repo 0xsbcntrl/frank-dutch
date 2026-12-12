@@ -48,7 +48,7 @@ image_alt: "Viajantes com bagagem no balcão de check-in."
 
 {{< example "*환승은~환승~conexão como tópico~connection as topic|어디로~어디~em direção a onde~toward where|가야 해요?~가다~eu tenho que ir?~do I have to go" "Para onde vou para fazer a conexão?" >}}
 
-{{< example "*수하물 찾는 곳은~수하물 찾는 곳~retirada de bagagem como tópico~baggage claim as topic|어디예요?~어디~onde fica~where is it" "Onde fica a entrega de bagagens?" >}}
+{{< example "*수하물 찾는 곳은~수하물 찾는 곳~retirada de bagagem como tópico~baggage claim as topic|어디예요?~어디~onde fica~where is it" "Onde fica a retirada de bagagens?" >}}
 
 
-{{< recall "Um aviso diz 지연. O que aconteceu?" "O voo está atrasado." >}}
+{{< recall "Um aviso diz 지연. O que aconteceu?" "지연" "O voo está atrasado." >}}

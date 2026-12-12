@@ -47,4 +47,4 @@ image_alt: "Um prédio público com um balcão de informações, escadas e um el
 {{< example "오늘은~오늘~hoje como tópico~today as topic|*휴무예요.~휴무~fechado pelo dia~closed for the day" "Estamos fechados hoje." >}}
 
 
-{{< recall "Você precisa da saída de emergência. Qual palavra você procura?" "비상구." >}}
+{{< recall "Você precisa da saída de emergência. Qual palavra você procura?" "비상구" "Saída de emergência." >}}

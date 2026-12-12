@@ -66,4 +66,4 @@ image_alt: "Produtos, uma banca de carnes e garrafas dentro de um mercado."
 {{< example "*사케~~saquê japonês~Japanese sake|*한~하나~um antes de um balcão~one before a counter|*병~~contador de garrafas~bottle counter|샀어요.~사다~comprou~bought" "Eu comprei uma garrafa de saquê." >}}
 
 
-{{< recall "Qual é a diferença entre 쌀 e 밥?" "쌀 é arroz cru. 밥 é arroz cozido ou uma refeição." >}}
+{{< recall "Qual é a diferença entre 쌀 e 밥?" "쌀, 밥" "쌀 é arroz cru. 밥 é arroz cozido ou uma refeição." >}}

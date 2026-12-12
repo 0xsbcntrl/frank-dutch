@@ -35,6 +35,8 @@ Lessons live in `content/lessons` and use `sequence` for reading order. Stories 
 
 An inline word looks like `{{< w "집에" "at home" "집" >}}`. The last argument is the optional dictionary form used by My words. In examples and scenes, use `집에~집~at home|가요.~가다~go, polite`. A leading `*` marks a word to pay attention to.
 
+Add a reveal-answer card with `{{< recall "Say two dogs." "개 두 마리." "Two dogs." >}}`. The Korean answer gets a pronunciation hint and audio automatically. The final note is optional.
+
 For Brazilian Portuguese, update the translations in `data/pt-br-translations.json` and run `python3 scripts/build-pt-br.py` to rebuild the localized pages and popups. Use `python3 scripts/build-pt-br.py --collect /tmp/frank-korean-strings.json` to export the current English strings. Interface labels are in `i18n/` and `static/ui-language.mjs`.
 
 For a reference, add the title, publisher, and a short note to `data/references.yaml`. Add `embed` and `embed_publisher` for a source that allows framing or a credited companion on the same topic.

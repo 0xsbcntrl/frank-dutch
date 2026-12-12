@@ -63,8 +63,8 @@ Recognize the eleven clusters. Check the spoken word when you meet one.
 {{< example "*저는~저~I, with topic particle 는|*학교에~학교~to school|가요.~가다~go, polite" "I go to school." >}}
 {{< example "*옷을~옷~clothes, marked as an object|입어요.~입다~put on or wear, polite" "I put on clothes." >}}
 
-{{< recall "Read 국물 before revealing the answer." "[궁물]. The k closing sound becomes ng before ㅁ." >}}
-{{< recall "Read 앉아요. Where does ㅈ go?" "[안자요]. ㄴ stays at the bottom and ㅈ starts the next block." >}}
-{{< recall "What makes the first sound of [타] in 좋다?" "The ㅎ in 좋 and the ㄷ in 다 combine into ㅌ." >}}
+{{< recall "Read 국물 before revealing the answer." "국물" "The final k sound becomes ng before ㅁ." >}}
+{{< recall "Read 앉아요. Where does ㅈ go?" "앉아요" "ㄴ stays at the bottom and ㅈ starts the next block." >}}
+{{< recall "What makes the first sound of [타] in 좋다?" "좋다" "The ㅎ in 좋 and the ㄷ in 다 combine into ㅌ." >}}
 
 Read a few new blocks tomorrow before you recheck the chart. See the [standard pronunciation rules](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002) for further patterns and exceptions.

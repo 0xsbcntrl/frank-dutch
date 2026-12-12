@@ -80,4 +80,4 @@ image_alt: "Corte de uma casa mostrando os quartos e os móveis."
 
 Use **-에** para onde algo está e **-에서** para onde uma ação acontece.
 
-{{< recall "Você quer dizer que come na cozinha. Qual marcador vem depois de 부엌?" "-에서. 부엌에서 밥을 먹어요." >}}
+{{< recall "Você quer dizer que come na cozinha. Qual marcador vem depois de 부엌?" "부엌에서 밥을 먹어요." "-에서 indica onde a ação acontece." >}}

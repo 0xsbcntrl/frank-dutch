@@ -53,5 +53,4 @@ image_alt: "A shop with clothes, price tags, and a checkout counter."
 {{< example "*환불할 수 있어요?~환불하다~can I get a refund" "Can I get a refund?" >}}
 
 
-{{< recall "At the register, which word do you use for a credit card?" "신용카드." >}}
-
+{{< recall "At the register, which word do you use for a credit card?" "신용카드" "Credit card." >}}

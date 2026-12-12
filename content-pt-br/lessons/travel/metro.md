@@ -53,4 +53,4 @@ image_alt: "Um trem de metrô e uma escada rolante em uma estação moderna."
 {{< example "*막차가~막차~último trem como sujeito~last train as subject|몇~~que número~what number|시에~시~na hora~at the hour|와요?~오다~vem~comes" "A que horas passa o último trem?" >}}
 
 
-{{< recall "O que significa 다음 역?" "A próxima estação." >}}
+{{< recall "O que significa 다음 역?" "다음 역" "A próxima estação." >}}

@@ -48,6 +48,6 @@ Use essas formas com adultos que você acabou de conhecer. Use **-이에요** de
 {{< example "*천천히~~devagar~slowly|말해~말하다~dizer~say|주세요.~주다~por favor, faça isso para mim~please do it for me" "Por favor, fale devagar." >}}
 
 
-{{< recall "Um visitante está indo embora e você fica. O que você diz?" "안녕히 가세요." >}}
+{{< recall "Um visitante está indo embora e você fica. O que você diz?" "안녕히 가세요." "Diga isso para quem está indo embora." >}}
 
-{{< recall "Qual final vem depois de 학생, significando estudante?" "-이에요, porque 학생 termina em ㅇ. 학생이에요." >}}
+{{< recall "Qual final vem depois de 학생, significando estudante?" "학생이에요." "Use -이에요 depois de uma consoante." >}}

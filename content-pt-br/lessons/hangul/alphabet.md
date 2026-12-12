@@ -68,6 +68,6 @@ Essas formas vêm depois das básicas aqui. Algumas, especialmente **ㅐ** e **�
 | {{< w "ㅝ" "vogal woh, escrita com ㅜ e ㅓ" "" "vowel woh, written with ㅜ and ㅓ" >}} {{< w "ㅞ" "vogal weh, escrita com ㅜ e ㅔ" "" "vowel weh, written with ㅜ and ㅔ" >}} {{< w "ㅟ" "vogal wee, escrita com ㅜ e ㅣ" "" "vowel wee, written with ㅜ and ㅣ" >}} | 워 · 웨 · 위 | Mantenha os dois traços juntos no mesmo bloco. |
 | {{< w "ㅢ" "vogal uee, escrita com ㅡ e ㅣ; o som varia conforme a posição" "" "vowel uee, written with ㅡ and ㅣ; sound varies by position" >}} | 의 | O som dele depende da palavra e da posição. |
 
-{{< recall "Montar 고 com ㄱ mais qual vogal?" "ㅗ. Coloque a vogal embaixo de ㄱ." >}}
-{{< recall "Montar 밤 com ㅂ, ㅏ e ㅁ. Onde fica ㅁ?" "No final. 밤 significa noite ou castanha, dependendo do contexto." >}}
-{{< recall "Encontre o ㅇ silencioso em 오리. Qual bloco começa com ele?" "오. O segundo bloco 리 começa com ㄹ. 오리 significa pato." >}}
+{{< recall "Montar 고 com ㄱ mais qual vogal?" "고" "Coloque ㅗ embaixo de ㄱ." >}}
+{{< recall "Montar 밤 com ㅂ, ㅏ e ㅁ. Onde fica ㅁ?" "밤" "O ㅁ final fica embaixo. A palavra significa noite ou castanha." >}}
+{{< recall "Encontre o ㅇ silencioso em 오리. Qual bloco começa com ele?" "오" "O segundo bloco 리 começa com ㄹ. A palavra 오리 significa pato." >}}

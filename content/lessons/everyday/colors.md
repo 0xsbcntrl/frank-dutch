@@ -31,5 +31,4 @@ Use **연한** for light and **진한** for deep or strong. For an item, {{< w "
 {{< mix "#bc3c36~빨간색~red|#f1d257~노란색~yellow|#e78335~주황색~orange" >}}
 {{< mix "#262c29~검은색~black|#fbfaf6~흰색~white|#868c8b~회색~gray" >}}
 
-{{< recall "What does 연한 회색 mean?" "Light gray." >}}
-
+{{< recall "What does 연한 회색 mean?" "연한 회색" "Light gray." >}}

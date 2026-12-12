@@ -51,7 +51,7 @@ Um ㄹ duplicado entre blocos soa como um **l** mais longo, como em {{< w "빨�
 - Combine a vogal escrita a uma palavra que você já conhece. {{< w "개" "cachorro" "" "dog" >}} usa ㅐ. {{< w "세" "três, antes de um contador" "셋" "three, before a counter" >}} usa ㅔ.
 - Escreva **ㅂ** em {{< w "밥" "arroz cozido ou uma refeição" "" "cooked rice or a meal" >}} mesmo quando o som final for um p oclusivo. Leia a palavra inteira antes de decidir como o som final é.
 
-{{< recall "Qual significa arroz não cozido, 살 ou 쌀?" "쌀. A primeira letra é a tensa ㅆ." >}}
-{{< recall "Qual bloco tem o som ng, 아 ou 앙?" "앙. A última letra é ㅇ." >}}
+{{< recall "Qual significa arroz não cozido, 살 ou 쌀?" "쌀" "A primeira letra é o ㅆ tenso." >}}
+{{< recall "Qual bloco tem o som ng, 아 ou 앙?" "앙" "O ㅇ final tem som de ng." >}}
 
 Os botões **Ouvir** reproduzem áudio sintetizado em coreano. Para gravações de falantes, consulte o [Dicionário Coreano–Inglês para Estudantes](https://krdict.korean.go.kr/m/eng).

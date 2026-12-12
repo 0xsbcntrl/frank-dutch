@@ -57,4 +57,4 @@ image_alt: "Um laptop, monitor, celular e outros equipamentos de computador."
 {{< example "*소셜 미디어에~소셜 미디어~nas redes sociais~on social media|*사진을~사진~foto como objeto~photo as object|올려요.~올리다~postar ou enviar~post or upload" "Eu posto uma foto nas redes sociais." >}}
 
 
-{{< recall "Qual palavra significa senha, 계정 ou 비밀번호?" "비밀번호. 계정 significa conta." >}}
+{{< recall "Qual palavra significa senha, 계정 ou 비밀번호?" "비밀번호" "Senha. 계정 significa conta." >}}

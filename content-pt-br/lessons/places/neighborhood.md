@@ -51,4 +51,4 @@ image_alt: "Uma faixa de pedestres e calçadas em um bairro coreano."
 {{< example "*표지판에~표지판~na placa~on the sign|‘출입 금지’라고~출입 금지~dizendo entrada proibida~saying no entry|쓰여~쓰이다~escrito~written|있어요.~있다~é~is" "A placa diz “Proibido entrar”." >}}
 
 
-{{< recall "Qual sinal avisa para não estacionar?" "주차 금지." >}}
+{{< recall "Qual sinal avisa para não estacionar?" "주차 금지" "Proibido estacionar." >}}

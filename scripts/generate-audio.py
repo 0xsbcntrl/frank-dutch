@@ -103,9 +103,13 @@ def scan_exercises(site):
     return exercises
 
 
-def input_terms(site, exercises):
+def word_readings(site):
     source = (site / "spoken-hangul.mjs").read_text(encoding="utf-8")
-    words = json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
+    return json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
+
+
+def input_terms(site, exercises):
+    words = word_readings(site)
     words.update({phrase: phrase for phrase in exercises.phrases})
     return sorted(words.items()), sorted(exercises.passages.items())
 
@@ -115,7 +119,11 @@ def example_terms(site, exercises):
     groups = list(catalog["words"].values())
     groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
     phrases = exercises.examples | {example[0] for rows in groups for example in rows}
-    return [(phrase, phrase) for phrase in sorted({" ".join(phrase.split()) for phrase in phrases})]
+    readings = word_readings(site)
+    return [
+        (phrase, readings.get(phrase, phrase))
+        for phrase in sorted({" ".join(phrase.split()) for phrase in phrases})
+    ]
 
 
 def main():

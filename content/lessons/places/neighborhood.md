@@ -51,5 +51,4 @@ image_alt: "A crosswalk and sidewalks in a Korean neighborhood."
 {{< example "*표지판에~표지판~on the sign|‘출입 금지’라고~출입 금지~saying no entry|쓰여~쓰이다~written|있어요.~있다~is" "The sign says “No entry.”" >}}
 
 
-{{< recall "Which sign tells you not to park?" "주차 금지." >}}
-
+{{< recall "Which sign tells you not to park?" "주차 금지" "No parking." >}}

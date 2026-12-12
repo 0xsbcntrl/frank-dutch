@@ -53,4 +53,4 @@ image_alt: "Uma loja com roupas, etiquetas de preço e um caixa."
 {{< example "*환불할 수 있어요?~환불하다~posso pedir um reembolso~can I get a refund" "Posso pedir reembolso?" >}}
 
 
-{{< recall "No caixa, que palavra você usa para cartão de crédito?" "신용카드." >}}
+{{< recall "No caixa, que palavra você usa para cartão de crédito?" "신용카드" "Cartão de crédito." >}}

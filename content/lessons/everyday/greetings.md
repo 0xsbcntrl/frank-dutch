@@ -48,7 +48,6 @@ Use these forms with adults you’ve just met. Use **-이에요** after a conson
 {{< example "*천천히~slowly|말해~말하다~say|주세요.~주다~please do it for me" "Please speak slowly." >}}
 
 
-{{< recall "A visitor is leaving and you’re staying. What do you say?" "안녕히 가세요." >}}
+{{< recall "A visitor is leaving and you’re staying. What do you say?" "안녕히 가세요." "Say this to someone who is leaving." >}}
 
-{{< recall "Which ending follows 학생, meaning student?" "-이에요, because 학생 ends in ㅇ. 학생이에요." >}}
-
+{{< recall "Which ending follows 학생, meaning student?" "학생이에요." "Use -이에요 after a consonant." >}}

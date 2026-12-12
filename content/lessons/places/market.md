@@ -66,5 +66,4 @@ image_alt: "Produce, a meat counter, and bottles inside a grocery market."
 {{< example "*사케~Japanese sake|*한~하나~one before a counter|*병~bottle counter|샀어요.~사다~bought" "I bought one bottle of sake." >}}
 
 
-{{< recall "What is the difference between 쌀 and 밥?" "쌀 is uncooked rice. 밥 is cooked rice or a meal." >}}
-
+{{< recall "What is the difference between 쌀 and 밥?" "쌀, 밥" "쌀 is uncooked rice. 밥 is cooked rice or a meal." >}}

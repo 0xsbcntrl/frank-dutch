@@ -63,8 +63,8 @@ Reconheça os onze grupos. Confira a palavra falada quando encontrar um deles.
 {{< example "*저는~저~Eu, com a partícula de tópico 는~I, with topic particle 는|*학교에~학교~para ir à escola~to school|가요.~가다~ir, em forma polida~go, polite" "Eu vou à escola." >}}
 {{< example "*옷을~옷~roupas, marcadas como objeto~clothes, marked as an object|입어요.~입다~colocar ou usar (veste), formal~put on or wear, polite" "Eu vesti roupas." >}}
 
-{{< recall "Leia 국물 antes de mostrar a resposta." "[궁물]. O som final k vira ng antes de ㅁ." >}}
-{{< recall "Leia 앉아요. Onde fica ㅈ?" "[안자요]. ㄴ fica embaixo e ㅈ começa o próximo bloco." >}}
-{{< recall "O que faz o primeiro som de [타] em 좋다?" "O ㅎ em 좋 e o ㄷ em 다 se combinam em ㅌ." >}}
+{{< recall "Leia 국물 antes de mostrar a resposta." "국물" "O som final de k vira ng antes de ㅁ." >}}
+{{< recall "Leia 앉아요. Onde fica ㅈ?" "앉아요" "ㄴ fica embaixo e ㅈ passa para o começo do próximo bloco." >}}
+{{< recall "O que faz o primeiro som de [타] em 좋다?" "좋다" "O ㅎ de 좋 e o ㄷ de 다 se juntam e formam ㅌ." >}}
 
 Leia alguns blocos novos amanhã antes de conferir a tabela de novo. Veja as [regras de pronúncia padrão](https://www.korean.go.kr/kornorms/m/m_regltn.do?regltn_code=0002) para mais padrões e exceções.

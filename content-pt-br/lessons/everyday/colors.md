@@ -31,4 +31,4 @@ Use **연한** para claro e **진한** para escuro ou forte. Para um objeto, {{<
 {{< mix "#bc3c36~빨간색~vermelho~red|#f1d257~노란색~amarelo~yellow|#e78335~주황색~laranja~orange" >}}
 {{< mix "#262c29~검은색~preto~black|#fbfaf6~흰색~branco~white|#868c8b~회색~cinza~gray" >}}
 
-{{< recall "O que significa 연한 회색?" "Cinza-claro." >}}
+{{< recall "O que significa 연한 회색?" "연한 회색" "Cinza-claro." >}}
