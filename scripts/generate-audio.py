@@ -12,14 +12,24 @@ import numpy as np
 import sherpa_onnx
 
 
+SPEAKING_SPEED = 0.70
+
+
 class ExerciseAudio(HTMLParser):
     def __init__(self):
         super().__init__()
         self.phrases = set()
+        self.passages = {}
 
     def handle_starttag(self, tag, attrs):
-        if tag == "button" and (phrase := dict(attrs).get("data-say")):
+        attrs = dict(attrs)
+        if tag == "button" and (phrase := attrs.get("data-say")):
             self.phrases.add(phrase)
+        if tag == "audio" and (script := attrs.get("data-passage")):
+            name = Path(attrs["src"]).name
+            if name != f"{sha256(script.encode()).hexdigest()[:20]}.mp3":
+                raise ValueError(f"Invalid source fingerprint for {name}")
+            self.passages[name] = script
 
 
 def make_engine(voice):
@@ -40,23 +50,25 @@ def init_worker(voice):
     engine = make_engine(voice)
 
 
-def encode(item):
-    word, spoken = item
+def synthesize(spoken):
+    # Repeating an isolated short syllable gives the voice room to say it.
     utterance = spoken.rstrip(".")
-    # The voice can truncate isolated short syllables. Repeating one gives
-    # the model room to produce a clear example.
-    for prompt in (utterance, f"{utterance}.", f"{utterance}, {utterance}."):
-        audio = engine.generate(prompt, speed=0.88)
+    for prompt in (f"{utterance}.", spoken, f"{utterance}, {utterance}."):
+        audio = engine.generate(prompt, speed=SPEAKING_SPEED)
         samples = np.asarray(audio.samples, dtype=np.float32)
         peak = np.max(np.abs(samples), initial=0.0)
         if peak >= 0.05 and len(samples) >= audio.sample_rate * 0.12:
-            break
-    else:
-        raise ValueError(f"No clear audio for {word!r}")
-    samples *= min(4.0, 0.84 / peak)
-    mp3 = subprocess.run(
+            samples *= min(4.0, 0.84 / peak)
+            return samples, audio.sample_rate
+    raise ValueError(f"No clear audio for {spoken!r}")
+
+
+def make_mp3(samples, sample_rate):
+    # Leave room around the signal so the first and last sounds are audible.
+    samples = np.pad(samples, (round(sample_rate * 0.075), round(sample_rate * 0.27)))
+    return subprocess.run(
         [
-            "ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(audio.sample_rate),
+            "ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sample_rate),
             "-ac", "1", "-i", "pipe:0", "-acodec", "libmp3lame", "-b:a", "40k",
             "-write_xing", "0", "-id3v2_version", "0", "-f", "mp3", "pipe:1",
         ],
@@ -64,7 +76,20 @@ def encode(item):
         capture_output=True,
         check=True,
     ).stdout
-    return word, mp3
+
+
+def encode(item):
+    word, spoken = item
+    return word, make_mp3(*synthesize(spoken))
+
+
+def encode_passage(item):
+    name, script = item
+    rendered = [synthesize(paragraph) for paragraph in script.splitlines()]
+    sample_rate = rendered[0][1]
+    pause = np.zeros(round(sample_rate * 0.35), dtype=np.float32)
+    samples = [chunk for audio, _ in rendered for chunk in (audio, pause)]
+    return name, make_mp3(np.concatenate(samples[:-1]), sample_rate)
 
 
 def input_terms(site):
@@ -74,7 +99,7 @@ def input_terms(site):
     for page in site.rglob("index.html"):
         examples.feed(page.read_text(encoding="utf-8"))
     words.update({phrase: phrase for phrase in examples.phrases})
-    return sorted(words.items())
+    return sorted(words.items()), sorted(examples.passages.items())
 
 
 def main():
@@ -83,29 +108,42 @@ def main():
     parser.add_argument("--site", type=Path, default=Path("public"))
     parser.add_argument("--output", type=Path, default=Path("static/audio"))
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--passages-only", action="store_true")
     args = parser.parse_args()
-    terms = input_terms(args.site)
+    terms, passages = input_terms(args.site)
+    with ProcessPoolExecutor(args.workers, initializer=init_worker, initargs=(args.voice.resolve(),)) as pool:
+        if not args.passages_only:
+            write_word_packs(terms, args.output, pool)
+        directory = args.output / "passages"
+        directory.mkdir(parents=True, exist_ok=True)
+        if not passages:
+            raise ValueError("No story passages were found. Build the site first.")
+        for name, encoded in pool.map(encode_passage, passages):
+            (directory / name).write_bytes(encoded)
+        print(f"Wrote {len(passages)} story passages")
+
+
+def write_word_packs(terms, output, pool):
     packs = [bytearray() for _ in range(64)]
     index = {}
-    with ProcessPoolExecutor(args.workers, initializer=init_worker, initargs=(args.voice.resolve(),)) as pool:
-        for count, (word, data) in enumerate(pool.map(encode, terms, chunksize=8), 1):
-            bucket = sha256(word.encode()).digest()[0] % len(packs)
-            pack = packs[bucket]
-            index[word] = [bucket, len(pack), len(data)]
-            pack.extend(data)
-            if count % 200 == 0:
-                print(f"Synthesized {count}/{len(terms)}", flush=True)
-    args.output.mkdir(parents=True, exist_ok=True)
+    for count, (word, data) in enumerate(pool.map(encode, terms, chunksize=8), 1):
+        bucket = sha256(word.encode()).digest()[0] % len(packs)
+        pack = packs[bucket]
+        index[word] = [bucket, len(pack), len(data)]
+        pack.extend(data)
+        if count % 200 == 0:
+            print(f"Synthesized {count}/{len(terms)}", flush=True)
+    output.mkdir(parents=True, exist_ok=True)
     names = []
     for number, pack in enumerate(packs):
         name = f"{number:02x}-{sha256(pack).hexdigest()[:12]}.bin"
-        (args.output / name).write_bytes(pack)
+        (output / name).write_bytes(pack)
         names.append(name)
-    (args.output / "index.json").write_text(
+    (output / "index.json").write_text(
         json.dumps({"packs": names, "clips": index}, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
-    for old_pack in args.output.glob("[0-9a-f][0-9a-f]*.bin"):
+    for old_pack in output.glob("[0-9a-f][0-9a-f]*.bin"):
         if old_pack.name not in names:
             old_pack.unlink()
     print(f"Wrote {len(index)} clips across {len(packs)} packs")

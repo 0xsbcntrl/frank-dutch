@@ -1,0 +1,16 @@
+{{- $tokens := slice -}}
+{{- range split . "|" -}}
+  {{- $encoded := strings.TrimSpace . -}}
+  {{- $parts := split $encoded "~" -}}
+  {{- $end := sub (len $parts) 1 -}}
+  {{- if or (lt $end 1) (gt $end 2) -}}
+    {{ errorf "Use surface~gloss or surface~lemma~gloss in Korean token %q" $encoded }}
+  {{- else -}}
+    {{- $surface := index $parts 0 -}}
+    {{- $focus := hasPrefix $surface "*" -}}
+    {{- $lemma := "" -}}
+    {{- if eq $end 2 }}{{ $lemma = index $parts 1 }}{{ end -}}
+    {{- $tokens = $tokens | append (dict "surface" (strings.TrimPrefix "*" $surface) "lemma" $lemma "gloss" (index $parts $end) "focus" $focus) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $tokens -}}

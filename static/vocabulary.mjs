@@ -6,6 +6,12 @@ let storage;
 try { storage = window.localStorage; } catch { /* The vocabulary store can work in memory. */ }
 const store = vocabulary(storage);
 const buttons = [...document.querySelectorAll('button[data-word]')];
+const passages = [...document.querySelectorAll('audio[data-passage]')];
+
+function speakWord(text, status) {
+  for (const passage of passages) passage.pause();
+  playKorean(text, status);
+}
 const notebook = document.querySelector('[data-notebook]');
 const results = notebook?.querySelector('[data-entries]');
 const filter = notebook?.querySelector('[data-filter]');
@@ -106,7 +112,7 @@ if (buttons.length) {
   const definition = element('p');
   definition.id = 'word-dialog-definition';
   const audio = audioControls();
-  audio.listen.addEventListener('click', () => playKorean(activeWord.textContent, audio.status));
+  audio.listen.addEventListener('click', () => speakWord(activeWord.textContent, audio.status));
   const info = element('p');
   info.setAttribute('role', 'status');
   info.hidden = true;
@@ -139,10 +145,7 @@ if (buttons.length) {
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => {
-    stopKorean();
-    activeWord?.focus();
-  });
+  dialog.addEventListener('close', () => activeWord?.focus());
   dialog.append(close, title, hint, definition, audio.controls, info, save);
   document.body.append(dialog);
   for (const button of buttons) {
@@ -177,5 +180,14 @@ renderNotebook();
 
 for (const button of document.querySelectorAll('[data-say]')) {
   const status = button.parentElement.querySelector('[role=status]');
-  button.addEventListener('click', () => playKorean(button.dataset.say, status));
+  button.addEventListener('click', () => speakWord(button.dataset.say, status));
+}
+
+for (const passage of passages) {
+  passage.addEventListener('play', () => {
+    stopKorean();
+    for (const other of passages) {
+      if (other !== passage) other.pause();
+    }
+  });
 }

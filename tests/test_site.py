@@ -1,3 +1,4 @@
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -16,6 +17,7 @@ class Page(HTMLParser):
         self.tags = []
         self.words = []
         self.lines = []
+        self.full_lines = []
         self.word = None
         self.line = None
         self.feed(path.read_text(encoding="utf-8"))
@@ -25,6 +27,7 @@ class Page(HTMLParser):
         self.tags.append((tag, attrs))
         if tag == "p" and "korean-line" in attrs.get("class", "").split():
             self.line = ""
+            self.full_line = ""
         if tag == "button" and "data-word" in attrs:
             self.word = attrs
             self.words.append(attrs)
@@ -33,12 +36,15 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.word is not None:
             self.word["surface"] += data
-        if self.line is not None and self.word is None:
-            self.line += data
+        if self.line is not None:
+            self.full_line += data
+            if self.word is None:
+                self.line += data
 
     def handle_endtag(self, tag):
         if tag == "p" and self.line is not None:
             self.lines.append(self.line)
+            self.full_lines.append(self.full_line)
             self.line = None
         if tag == "button":
             self.word = None
@@ -93,6 +99,56 @@ class PublishedSite(unittest.TestCase):
             BASE + "stories/",
             BASE + "vocabulary/",
         }.issubset(links))
+
+    def test_browse_lists_every_reader_page_and_story_group(self):
+        directories = ("lessons", "stories")
+        expected = {BASE, BASE + "vocabulary/"}
+        for directory in directories:
+            expected.update(BASE + path.parent.relative_to(PUBLIC).as_posix() + "/"
+                            for path in (PUBLIC / directory).rglob("index.html"))
+        for page_path in ["index.html", "lessons/hangul/alphabet/index.html", "stories/persimmon/index.html"]:
+            with self.subTest(page=page_path):
+                page = Page(PUBLIC / page_path)
+                [menu] = page.select("details", attr="class", value="browse-menu")
+                self.assertNotIn("open", menu)
+                links = [link for link in page.select("a") if "data-browse-page" in link]
+                self.assertEqual({urlsplit(link["href"]).path for link in links}, expected)
+                self.assertEqual(len([link for link in links if link.get("aria-current") == "page"]), 1)
+                story_groups = {link["href"].split("#", 1)[1] for link in links if "#" in link["href"]}
+                story_index = Page(PUBLIC / "stories/index.html")
+                self.assertEqual(story_groups, {group["id"] for group in story_index.select(
+                    "section", attr="class", value="story-group")})
+
+    def test_story_reference_dialogs_offer_real_embeds(self):
+        for path in (PUBLIC / "stories").glob("*/index.html"):
+            page = Page(path)
+            [link] = [attrs for attrs in page.select("a") if attrs.get("data-reference")]
+            embed = urlsplit(link["data-reference-embed"])
+            self.assertEqual(embed.scheme, "https")
+            self.assertEqual(embed.netloc, "world.kbs.co.kr")
+            self.assertEqual(link["data-embed-publisher"], "KBS World")
+            [frame] = page.select("iframe", attr="id", value="reference-frame")
+            self.assertNotIn("src", frame)
+            self.assertIn("sandbox", frame)
+
+    def test_each_story_audio_player_covers_the_complete_passage(self):
+        for path in (PUBLIC / "stories").glob("*/index.html"):
+            page = Page(path)
+            players = page.select("audio")
+            self.assertEqual(len(players), 2)
+            spoken = []
+            for player in players:
+                script = player["data-passage"]
+                spoken.extend(script.splitlines())
+                self.assertIn("controls", player)
+                self.assertEqual(player["preload"], "none")
+                name = sha256(script.encode()).hexdigest()[:20] + ".mp3"
+                self.assertEqual(player["src"], BASE + "audio/passages/" + name)
+                clip = (PUBLIC / "audio" / "passages" / name).read_bytes()
+                self.assertGreater(len(clip), 15_000)
+                self.assertEqual(clip[0], 0xFF)
+                self.assertEqual(clip[1] & 0xE0, 0xE0)
+            self.assertEqual(spoken, page.full_lines)
 
     def test_story_spreads_and_word_glosses(self):
         stories = sorted((PUBLIC / "stories").glob("*/index.html"))

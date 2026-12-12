@@ -2,13 +2,28 @@
 {{- if ne (len $parts) 2 -}}
   {{- errorf "A story scene at %s needs Korean and English separated by a line containing ---" .Position -}}
 {{- else -}}
-<section class="spread">
-  <figure class="spread-art"><img src="{{ .Get 0 | relURL }}" alt="{{ .Get 1 }}" loading="lazy"></figure>
-  <div class="spread-text">
-    {{ range split (strings.TrimSpace (index $parts 0)) "\n" }}{{ with strings.TrimSpace . }}<p class="korean-line" lang="ko">{{ partial "korean-line.html" . }}</p>{{ end }}{{ end }}
-    <details><summary>English</summary>
-      {{ range split (strings.TrimSpace (index $parts 1)) "\n" }}{{ with strings.TrimSpace . }}<p>{{ . }}</p>{{ end }}{{ end }}
-    </details>
-  </div>
-</section>
+  {{- $paragraphs := slice -}}
+  {{- $spoken := slice -}}
+  {{- range split (strings.TrimSpace (index $parts 0)) "\n" -}}
+    {{- with strings.TrimSpace . -}}
+      {{- $tokens := partial "korean-tokens.html" . -}}
+      {{- $paragraphs = $paragraphs | append (dict "tokens" $tokens) -}}
+      {{- $spoken = $spoken | append (delimit (apply $tokens "index" "." "surface") " ") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $script := delimit $spoken "\n" -}}
+  {{- $audio := printf "audio/passages/%s.mp3" (substr (sha256 $script) 0 20) -}}
+  <section class="spread">
+    <figure class="spread-art"><img src="{{ .Get 0 | relURL }}" alt="{{ .Get 1 }}" loading="lazy"></figure>
+    <div class="spread-text">
+      <div class="passage-audio">
+        <p>Listen to this passage</p>
+        <audio controls preload="none" src="{{ $audio | relURL }}" aria-label="Listen to this passage" data-passage="{{ $script }}"></audio>
+      </div>
+      {{ range $paragraphs }}<p class="korean-line" lang="ko">{{ partial "korean-line.html" .tokens }}</p>{{ end }}
+      <details><summary>English</summary>
+        {{ range split (strings.TrimSpace (index $parts 1)) "\n" }}{{ with strings.TrimSpace . }}<p>{{ . }}</p>{{ end }}{{ end }}
+      </details>
+    </div>
+  </section>
 {{- end -}}

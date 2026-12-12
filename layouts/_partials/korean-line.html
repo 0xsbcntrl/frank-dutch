@@ -1,15 +1,4 @@
-{{- range $i, $encoded := split . "|" -}}
+{{- range $i, $token := . -}}
   {{- if $i }}{{ " " }}{{ end -}}
-  {{- $parts := split (strings.TrimSpace $encoded) "~" -}}
-  {{- $end := sub (len $parts) 1 -}}
-  {{- if or (lt $end 1) (gt $end 2) -}}
-    {{ errorf "Use surface~gloss or surface~lemma~gloss in Korean token %q" $encoded }}
-  {{- else -}}
-    {{- $surface := index $parts 0 -}}
-    {{- $focus := hasPrefix $surface "*" -}}
-    {{- $surface = strings.TrimPrefix "*" $surface -}}
-    {{- $lemma := "" -}}
-    {{- if eq $end 2 }}{{ $lemma = index $parts 1 }}{{ end -}}
-    {{- partial "word.html" (dict "surface" $surface "lemma" $lemma "gloss" (index $parts $end) "focus" $focus) -}}
-  {{- end -}}
+  {{- partial "word.html" $token -}}
 {{- end -}}

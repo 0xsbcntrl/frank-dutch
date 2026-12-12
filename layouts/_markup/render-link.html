@@ -3,7 +3,7 @@
 {{- $external := and (in (slice "http" "https") $url.Scheme) (ne $url.Host (urls.Parse site.BaseURL).Host) -}}
 {{- if $external -}}
   {{- $reference := index hugo.Data.references $destination | default dict -}}
-  <a href="{{ $destination }}" aria-haspopup="dialog" data-reference="{{ $reference.title | default .PlainText }}" data-publisher="{{ $reference.publisher | default $url.Host }}" data-reference-note="{{ $reference.note }}">{{ .Text | safeHTML }}</a>
+  <a href="{{ $destination }}" aria-haspopup="dialog" data-reference="{{ $reference.title | default .PlainText }}" data-publisher="{{ $reference.publisher | default $url.Host }}" data-reference-note="{{ $reference.note }}"{{ with $reference.embed }} data-reference-embed="{{ . }}" data-embed-publisher="{{ $reference.embed_publisher }}"{{ end }}{{ with $reference.embed_note }} data-embed-note="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- else -}}
   {{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") -}}
     {{- with .PageInner.GetPage $url.Path -}}
