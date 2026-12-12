@@ -11,3 +11,7 @@ Open external references inside an in-page iframe dialog. When a publisher
 blocks framing, use a clearly credited embeddable companion on the same topic
 where available. Keep the original source available in the same tab. Lesson
 and story navigation use ordinary links.
+
+Give each popup headword two or three short examples, with an English meaning
+and an audio clip for each. Prefer common phrases and check that the examples
+match the meaning taught in the lesson or story.

@@ -196,6 +196,34 @@ class PublishedSite(unittest.TestCase):
                 self.assertEqual(clip[0], 0xFF)
                 self.assertEqual(clip[1] & 0xE0, 0xE0)
 
+    def test_popup_examples_cover_each_headword_and_have_playable_clips(self):
+        catalog = json.loads((PUBLIC / "word-examples.json").read_text(encoding="utf-8"))
+        audio = PUBLIC / "audio" / "examples"
+        index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
+        packs = [(audio / name).read_bytes() for name in index["packs"]]
+        headwords = {
+            word["data-word"]
+            for path in PUBLIC.rglob("index.html")
+            for word in Page(path).words
+        }
+        self.assertEqual(set(catalog["words"]), headwords)
+        groups = list(catalog["words"].values())
+        groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
+        for rows in groups:
+            self.assertIn(len(rows), (2, 3))
+            for korean, english, highlight, source in rows:
+                self.assertTrue(HANGUL.search(korean))
+                self.assertRegex(english, r"[A-Za-z]")
+                self.assertTrue(highlight)
+                self.assertIn(highlight, korean)
+                self.assertIn(source, ("site", "krdict"))
+                bucket, start, length = index["clips"][" ".join(korean.split())]
+                clip = packs[bucket][start : start + length]
+                self.assertEqual(len(clip), length)
+                self.assertGreater(length, 100)
+                self.assertEqual(clip[0], 0xFF)
+                self.assertEqual(clip[1] & 0xE0, 0xE0)
+
     def test_starter_vocabulary_and_story_share_the_same_headword(self):
         lesson = Page(PUBLIC / "lessons/everyday/first-words/index.html")
         story = Page(PUBLIC / "stories/persimmon/index.html")

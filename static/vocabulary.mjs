@@ -1,5 +1,6 @@
 import { playKorean, stopKorean } from './korean-audio.mjs';
 import { pronunciation } from './pronunciation.mjs';
+import { examplesFor, loadWordExamples } from './word-examples.mjs';
 import { matches, storageKey, vocabulary, wordKey } from './vocabulary-store.mjs';
 
 let storage;
@@ -8,9 +9,9 @@ const store = vocabulary(storage);
 const buttons = [...document.querySelectorAll('button[data-word]')];
 const passages = [...document.querySelectorAll('audio[data-passage]')];
 
-function speakWord(text, status) {
+function speakWord(text, status, library) {
   for (const passage of passages) passage.pause();
-  playKorean(text, status);
+  playKorean(text, status, library);
 }
 const notebook = document.querySelector('[data-notebook]');
 const results = notebook?.querySelector('[data-entries]');
@@ -43,6 +44,27 @@ function audioControls() {
   status.setAttribute('role', 'status');
   controls.append(listen, status);
   return { controls, listen, status };
+}
+
+function exampleRow(example, number) {
+  const [korean, english, target] = example;
+  const row = element('li');
+  const line = element('p');
+  line.className = 'word-example-korean';
+  line.lang = 'ko';
+  const match = target ? korean.indexOf(target) : -1;
+  if (match === -1) {
+    line.textContent = korean;
+  } else {
+    line.append(korean.slice(0, match), element('mark', target), korean.slice(match + target.length));
+  }
+  const translation = element('p', english);
+  translation.className = 'word-example-english';
+  const sound = audioControls();
+  sound.listen.setAttribute('aria-label', 'Listen to example ' + number);
+  sound.listen.addEventListener('click', () => speakWord(korean, sound.status, 'examples'));
+  row.append(line, translation, sound.controls);
+  return row;
 }
 
 function syncHighlights() {
@@ -113,6 +135,39 @@ if (buttons.length) {
   definition.id = 'word-dialog-definition';
   const audio = audioControls();
   audio.listen.addEventListener('click', () => speakWord(activeWord.textContent, audio.status));
+  const exampleSection = element('section');
+  exampleSection.className = 'word-examples';
+  const exampleHeading = element('h3', 'In use');
+  exampleHeading.id = 'word-examples-heading';
+  exampleSection.setAttribute('aria-labelledby', exampleHeading.id);
+  const exampleStatus = element('p');
+  exampleStatus.setAttribute('role', 'status');
+  const exampleList = element('ul');
+  const exampleCredit = element('p', 'Some examples are from the Korean Learners’ Dictionary.');
+  exampleCredit.className = 'word-example-credit';
+  exampleCredit.hidden = true;
+  exampleSection.append(exampleHeading, exampleStatus, exampleList, exampleCredit);
+
+  async function showExamples(button) {
+    exampleStatus.textContent = 'Loading examples…';
+    exampleStatus.hidden = false;
+    exampleList.replaceChildren();
+    exampleCredit.hidden = true;
+    try {
+      const catalog = await loadWordExamples();
+      if (activeWord !== button || !dialog.open) return;
+      const examples = examplesFor(catalog, button.dataset.word, button.dataset.gloss, button.textContent);
+      exampleList.replaceChildren(...examples.map((example, index) => exampleRow(example, index + 1)));
+      exampleCredit.hidden = !examples.some(example => example[3] === 'krdict');
+      exampleStatus.hidden = examples.length > 0;
+      exampleStatus.textContent = examples.length ? '' : 'No examples for this entry yet.';
+    } catch {
+      if (activeWord === button && dialog.open) {
+        exampleStatus.textContent = 'Examples could not load. Reopen this word to try again.';
+      }
+    }
+  }
+
   const info = element('p');
   info.setAttribute('role', 'status');
   info.hidden = true;
@@ -146,7 +201,7 @@ if (buttons.length) {
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => activeWord?.focus());
-  dialog.append(close, title, hint, definition, audio.controls, info, save);
+  dialog.append(close, title, hint, definition, audio.controls, info, save, exampleSection);
   document.body.append(dialog);
   for (const button of buttons) {
     button.addEventListener('click', () => {
@@ -158,7 +213,9 @@ if (buttons.length) {
       definition.textContent = button.dataset.gloss;
       info.hidden = true;
       updateSave();
+      dialog.scrollTop = 0;
       dialog.showModal();
+      showExamples(button);
     });
   }
 }

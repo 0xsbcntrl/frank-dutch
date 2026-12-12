@@ -10,7 +10,7 @@ I made this for the point where I could sound out Hangul slowly and still had to
 - [The tiger and the dried persimmon](https://akitaonrails.github.io/frank-korean/stories/persimmon/) is the first illustrated story. Read a passage, play the Korean audio at a study pace, and open the English when you get stuck.
 - [Hangul](https://akitaonrails.github.io/frank-korean/lessons/hangul/) covers syllable blocks, tricky sounds, and what changes when consonants meet. Use **Browse** at the top of the site to jump to any lesson or story.
 
-Save a word from its popup and you’ll see it highlighted when it comes up again, including forms like **집에**. [My words](https://akitaonrails.github.io/frank-korean/vocabulary/) lets you look it up or try recalling the meaning before revealing it. Your list stays in this browser. Clearing the site’s browser data clears the list.
+Under **In use**, you’ll find a couple of short examples for the word, each with English and its own audio. Save a word from its popup and you’ll see it highlighted when it comes up again, including forms like **집에**. [My words](https://akitaonrails.github.io/frank-korean/vocabulary/) lets you look it up or try recalling the meaning before revealing it. Your list stays in this browser. Clearing the site’s browser data clears the list.
 
 ## Run it locally
 
@@ -54,12 +54,16 @@ python scripts/generate-audio.py /path/to/vits-mimic3-ko_KO-kss_low
 hugo --minify --cleanDestinationDir
 ```
 
-Use `--passages-only` after editing story text if the word clips are up to date.
+Use `--passages-only` after editing narration. For popup example audio alone, use `--examples-only`.
+
+Popup examples live in `static/word-examples.json`. To rebuild the catalog, run `python3 scripts/build-word-examples.py /path/to/KO-EN.KRDICT.zip` after a Hugo build. Use the English export with examples from [yomitan-ko-dic](https://github.com/Lyroxide/yomitan-ko-dic/releases/tag/2.0.0). The authored examples, sense choices, and English translations are in `data/word-examples.json`. Rebuild the site before regenerating the corresponding audio.
 
 </details>
 
 ## Sources and credits
 
 The [research notes](docs/research.md) cover the decisions behind the Hangul lessons and graded reading. The illustrations were generated with Google Nano Banana 3. You’ll find them in `static/art` and the font licenses in `static/fonts`.
+
+Popup examples marked as dictionary-derived use the National Institute of Korean Language’s [Korean Learners’ Dictionary](https://krdict.korean.go.kr/eng/mainAction) under [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/). The selected dictionary excerpts and their adapted English translations are available under the same license. Some English glosses were drafted with a local translation model.
 
 The audio is synthesized using [Mimic 3’s CC0 Korean voice](https://github.com/MycroftAI/mimic3-voices/tree/master/voices/ko_KO/kss_low) via Sherpa-ONNX. The [Korean Single Speaker Speech Dataset](https://www.kaggle.com/datasets/bryanpark/korean-single-speaker-speech-dataset) used to train it lists CC BY-NC-SA.

@@ -102,18 +102,32 @@ def input_terms(site):
     return sorted(words.items()), sorted(examples.passages.items())
 
 
+def example_terms(site):
+    catalog = json.loads((site / "word-examples.json").read_text(encoding="utf-8"))
+    groups = list(catalog["words"].values())
+    groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
+    phrases = {" ".join(example[0].split()) for rows in groups for example in rows}
+    return [(phrase, phrase) for phrase in sorted(phrases)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("voice", type=Path)
     parser.add_argument("--site", type=Path, default=Path("public"))
     parser.add_argument("--output", type=Path, default=Path("static/audio"))
     parser.add_argument("--workers", type=int, default=6)
-    parser.add_argument("--passages-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--passages-only", action="store_true")
+    mode.add_argument("--examples-only", action="store_true")
     args = parser.parse_args()
-    terms, passages = input_terms(args.site)
     with ProcessPoolExecutor(args.workers, initializer=init_worker, initargs=(args.voice.resolve(),)) as pool:
+        if args.examples_only:
+            write_word_packs(example_terms(args.site), args.output / "examples", pool)
+            return
+        terms, passages = input_terms(args.site)
         if not args.passages_only:
             write_word_packs(terms, args.output, pool)
+            write_word_packs(example_terms(args.site), args.output / "examples", pool)
         directory = args.output / "passages"
         directory.mkdir(parents=True, exist_ok=True)
         if not passages:

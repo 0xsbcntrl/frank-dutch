@@ -1012,6 +1012,44 @@ summary {
   min-height: 44px;
   cursor: pointer;
 }
+.word-examples {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.word-examples ul {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.word-examples li + li {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+.word-dialog .word-example-korean {
+  margin: 0 0 0.3rem;
+  font-size: 1.28rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.word-example-korean mark {
+  color: var(--green);
+  background: var(--light);
+  padding: 0.06em 0.14em;
+  border-radius: 0.15em;
+  font-weight: 700;
+}
+.word-dialog .word-example-credit {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.93rem;
+}
+.word-dialog .word-example-english {
+  color: var(--muted);
+  margin: 0 0 0.35rem;
+  font-size: 1.04rem;
+}
 .word-dialog .action {
   cursor: pointer;
 }
