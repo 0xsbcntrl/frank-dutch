@@ -1,3 +1,9 @@
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7CS7PFM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
 {{- /* Pin the reader bundle and its fetched data to the same build as the HTML. */ -}}
 {{- $css := resources.Get "frank-korean/site.css" | resources.Copy "site.css" | fingerprint }}
