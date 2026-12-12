@@ -4,7 +4,7 @@ korean: "혹부리 영감"
 description: "A night of singing gives two neighbors very different results."
 age: "Ages 7–8"
 level: "Growing readers"
-weight: 6
+weight: 11
 image: art/lump-1.webp
 ---
 

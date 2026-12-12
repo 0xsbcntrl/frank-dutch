@@ -4,7 +4,7 @@ korean: "콩쥐팥쥐"
 description: "With help from unlikely friends, Kongjwi finishes her chores and goes to a feast."
 age: "Ages 8–9"
 level: "Growing readers"
-weight: 7
+weight: 13
 image: art/shoe-1.webp
 ---
 

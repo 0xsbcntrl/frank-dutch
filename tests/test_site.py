@@ -159,13 +159,19 @@ class PublishedSite(unittest.TestCase):
                     "section", attr="class", value="story-group")})
 
     def test_story_reference_dialogs_offer_real_embeds(self):
+        publishers = {
+            "world.kbs.co.kr": "KBS World",
+            "sejongculturalsociety.org": "Sejong Cultural Society",
+            "kookykidsworld.com": "Kooky Kids World",
+            "yomul.zzxxccvv.com": "YOMUL Korean folklore archive",
+        }
         for path in (PUBLIC / "stories").glob("*/index.html"):
             page = Page(path)
             [link] = [attrs for attrs in page.select("a") if attrs.get("data-reference")]
             embed = urlsplit(link["data-reference-embed"])
             self.assertEqual(embed.scheme, "https")
-            self.assertEqual(embed.netloc, "world.kbs.co.kr")
-            self.assertEqual(link["data-embed-publisher"], "KBS World")
+            self.assertIn(embed.netloc, publishers)
+            self.assertEqual(link["data-embed-publisher"], publishers[embed.netloc])
             [frame] = page.select("iframe", attr="id", value="reference-frame")
             self.assertNotIn("src", frame)
             self.assertIn("sandbox", frame)
@@ -220,6 +226,22 @@ class PublishedSite(unittest.TestCase):
                     self.assertEqual(word["lang"], "ko")
                 for image in story.select("img"):
                     self.assertTrue(image["alt"])
+
+    def test_story_collection_has_nine_or_more_stories_at_each_level(self):
+        for locale in ("", "pt-br"):
+            page = Page(PUBLIC / locale / "stories/index.html")
+            counts = {}
+            for tag, attrs in page.tags:
+                if tag == "section" and attrs.get("class") == "story-group":
+                    group = attrs["id"]
+                    counts[group] = 0
+                if tag == "a" and attrs.get("class") == "story-card":
+                    counts[group] += 1
+            self.assertEqual(set(counts), {
+                "first-stories", "growing-readers", "longer-tales",
+            })
+            for group, count in counts.items():
+                self.assertGreaterEqual(count, 9, group)
 
     def test_each_published_word_and_headword_has_a_pronunciation(self):
         source = (PUBLIC / "spoken-hangul.mjs").read_text(encoding="utf-8")

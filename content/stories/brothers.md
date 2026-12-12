@@ -4,7 +4,7 @@ korean: "흥부와 놀부"
 description: "A swallow leaves two brothers very different gifts."
 age: "Ages 6–7"
 level: "First stories"
-weight: 3
+weight: 5
 image: art/brothers-1.webp
 ---
 

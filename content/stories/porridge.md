@@ -4,7 +4,7 @@ korean: "팥죽 할머니와 호랑이"
 description: "A hungry tiger returns to a kitchen where unexpected helpers are waiting."
 age: "Ages 9–10"
 level: "Growing readers"
-weight: 9
+weight: 17
 image: art/porridge-1.webp
 ---
 

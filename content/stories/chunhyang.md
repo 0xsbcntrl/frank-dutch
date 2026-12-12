@@ -4,7 +4,7 @@ korean: "춘향전"
 description: "In Namwon, Chunhyang stands up to a governor who abuses his power."
 age: "Ages 12+"
 level: "Longer tales"
-weight: 12
+weight: 25
 image: art/chunhyang-1.webp
 ---
 

@@ -4,7 +4,7 @@ korean: "선녀와 나무꾼"
 description: "Um lenhador esconde uma veste que tem o poder de levar seu dono para casa."
 age: "De 8 a 9 anos"
 level: "Growing readers"
-weight: 8
+weight: 15
 image: art/woodcutter-1.webp
 ---
 

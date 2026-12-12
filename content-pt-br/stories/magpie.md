@@ -4,7 +4,7 @@ korean: "은혜 갚은 까치"
 description: "Um pássaro lembra do viajante que o ajudou."
 age: "De 5 a 6 anos"
 level: "First stories"
-weight: 2
+weight: 3
 image: art/magpie-1.webp
 ---
 

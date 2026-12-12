@@ -4,7 +4,7 @@ korean: "심청전"
 description: "A promise at a temple sends Simcheong to sea. A feast brings her home again."
 age: "Ages 10–11"
 level: "Longer tales"
-weight: 10
+weight: 20
 image: art/sim-1.webp
 content_note: "This retelling includes an offering at sea and a character in danger."
 ---

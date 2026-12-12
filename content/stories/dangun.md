@@ -4,7 +4,7 @@ korean: "단군 신화"
 description: "A bear and a tiger seek human form in a myth about Korea’s first kingdom."
 age: "Ages 11–12"
 level: "Longer tales"
-weight: 11
+weight: 22
 image: art/dangun-1.webp
 ---
 

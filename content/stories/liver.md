@@ -4,7 +4,7 @@ korean: "토끼와 용왕"
 description: "A quick-thinking rabbit talks its way out of an underwater palace."
 age: "Ages 7–8"
 level: "Growing readers"
-weight: 5
+weight: 10
 image: art/liver-1.webp
 ---
 
