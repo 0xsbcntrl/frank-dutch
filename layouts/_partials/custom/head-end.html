@@ -15,6 +15,10 @@
   {{- $script := resources.Get (printf "frank-korean/%s" .) | js.Build (merge $scriptOptions (dict "targetPath" .)) | fingerprint }}
 <script type="module" src="{{ $script.RelPermalink }}"></script>
 {{- end }}
+{{- if .IsHome }}
+  {{- $featured := resources.Get "frank-korean/featured-story.mjs" | js.Build (merge $scriptOptions (dict "targetPath" "featured-story.mjs")) | fingerprint }}
+<script type="module" src="{{ $featured.RelPermalink }}"></script>
+{{- end }}
 {{ if .IsTranslated }}
   {{ range .AllTranslations }}
   <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">

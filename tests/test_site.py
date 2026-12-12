@@ -139,6 +139,23 @@ class PublishedSite(unittest.TestCase):
             BASE + "vocabulary/",
         }.issubset(links))
 
+    def test_home_has_one_fallback_card_and_a_shared_pool_of_localized_stories(self):
+        pools = []
+        for locale in ("", "pt-br"):
+            home = Page(PUBLIC / locale / "index.html")
+            [card] = home.select("section", attr="class", value="home-story")
+            self.assertIn("data-home-story", card)
+            choices = [tags["data-home-story-choice"] for tags in home.select("template")]
+            self.assertGreaterEqual(len(set(choices)), 6)
+            self.assertEqual(len(choices), len(set(choices)))
+            pools.append(choices)
+            for slug in choices:
+                self.assertTrue((PUBLIC / locale / "stories" / slug / "index.html").is_file())
+            [entry] = [attrs for attrs in home.select("script")
+                       if attrs.get("src", "").startswith(BASE + "featured-story.")]
+            self.assertEqual(entry["type"], "module")
+        self.assertEqual(*pools)
+
     def test_browse_lists_every_reader_page_and_story_group(self):
         directories = ("lessons", "stories")
         expected = {BASE, BASE + "vocabulary/"}
