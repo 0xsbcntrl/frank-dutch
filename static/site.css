@@ -877,7 +877,7 @@ summary {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(1.35rem, 4vw, 3.4rem);
-  align-items: center;
+  align-items: start;
   padding: clamp(1.15rem, 3vw, 2.35rem);
   margin: 0 0 1.5rem;
   border: 1px solid var(--rule);
