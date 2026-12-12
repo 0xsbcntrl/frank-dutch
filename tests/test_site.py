@@ -4,10 +4,12 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json
 import re
+import tomllib
 import unittest
 
 PUBLIC = Path("public")
-BASE = "/frank-korean/"
+SITE_URL = urlsplit(tomllib.loads(Path("hugo.toml").read_text(encoding="utf-8"))["baseURL"])
+BASE = SITE_URL.path
 HANGUL = re.compile(r"[가-힣]")
 
 
@@ -113,14 +115,13 @@ class PublishedSite(unittest.TestCase):
                     self.assertTrue(target.is_file() or (target / "index.html").is_file())
 
     def test_all_external_references_preview_in_the_same_page(self):
-        site_host = "akitaonrails.github.io"
         reference_count = 0
         for path in PUBLIC.rglob("*.html"):
             page = Page(path)
             for link in page.select("a"):
                 self.assertNotEqual(link.get("target"), "_blank", f"New-window link in {path}")
                 target = urlsplit(link.get("href", ""))
-                if target.scheme not in {"http", "https"} or target.netloc == site_host:
+                if target.scheme not in {"http", "https"} or target.netloc == SITE_URL.netloc:
                     continue
                 self.assertEqual(link.get("aria-haspopup"), "dialog", f"External link in {path}")
                 for field in ("data-reference", "data-publisher", "data-reference-note"):

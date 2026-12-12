@@ -1,16 +1,16 @@
 # Frank Korean
 
-[Open Frank Korean](https://akitaonrails.github.io/frank-korean/) · [Português (Brasil)](https://akitaonrails.github.io/frank-korean/pt-br/)
+[Open Frank Korean](https://korean.akitaonrails.com/) · [Português (Brasil)](https://korean.akitaonrails.com/pt-br/)
 
 I made this for the point where I could sound out Hangul slowly and still had to look up almost every word. It’s a place to learn enough Korean to read a short story, then come back for another one.
 
 ## Where to start
 
-- [First words](https://akitaonrails.github.io/frank-korean/lessons/everyday/first-words/) gives you words you’ll see again in the stories. Tap **집** to see “home or house,” read the sound hint **chip**, and hear it aloud.
-- [The tiger and the dried persimmon](https://akitaonrails.github.io/frank-korean/stories/persimmon/) is the first illustrated story. Play the Korean audio at a study pace, turn on **Show pronunciation** for line-by-line hints, or open the translation when you get stuck.
-- [Hangul](https://akitaonrails.github.io/frank-korean/lessons/hangul/) covers syllable blocks, tricky sounds, and what changes when consonants meet. Use **Browse** at the top of the site to jump to any lesson or story.
+- [First words](https://korean.akitaonrails.com/lessons/everyday/first-words/) gives you words you’ll see again in the stories. Tap **집** to see “home or house,” read the sound hint **chip**, and hear it aloud.
+- [The tiger and the dried persimmon](https://korean.akitaonrails.com/stories/persimmon/) is the first illustrated story. Play the Korean audio at a study pace, turn on **Show pronunciation** for line-by-line hints, or open the translation when you get stuck.
+- [Hangul](https://korean.akitaonrails.com/lessons/hangul/) covers syllable blocks, tricky sounds, and what changes when consonants meet. Use **Browse** at the top of the site to jump to any lesson or story.
 
-Example phrases in lessons and word popups have a translation, a pronunciation hint, and a **Listen to phrase** button. Save a word from its popup and you’ll see it highlighted when it comes up again, including forms like **집에**. [My words](https://akitaonrails.github.io/frank-korean/vocabulary/) lets you look it up or try recalling the meaning before revealing it. English and Brazilian Portuguese share the same list in this browser. Use the language link at the top to switch on any lesson or story. Clearing the site’s browser data clears the list.
+Example phrases in lessons and word popups have a translation, a pronunciation hint, and a **Listen to phrase** button. Save a word from its popup and you’ll see it highlighted when it comes up again, including forms like **집에**. [My words](https://korean.akitaonrails.com/vocabulary/) lets you look it up or try recalling the meaning before revealing it. English and Brazilian Portuguese share the same list in this browser. Use the language link at the top to switch on any lesson or story. Clearing the site’s browser data clears the list.
 
 ## Run it locally
 
@@ -20,7 +20,7 @@ Install Hugo 0.170.1 and Go 1.24 or newer, then run:
 hugo server
 ```
 
-Open the URL Hugo prints. The site uses Hextra and deploys to GitHub Pages after the checks pass on `main`. To run the same checks locally, you’ll also need Node.js 22 or newer and Python 3.
+Open the URL Hugo prints. The site uses Hextra and deploys to GitHub Pages after the checks pass on `main`. To run the same checks locally, you’ll also need Node.js 22 or newer and Python 3.11 or newer.
 
 ```sh
 node --test
