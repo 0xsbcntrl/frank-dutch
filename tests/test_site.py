@@ -67,6 +67,23 @@ class PublishedSite(unittest.TestCase):
                     target = PUBLIC / unquote(link.path[len(BASE):])
                     self.assertTrue(target.is_file() or (target / "index.html").is_file())
 
+    def test_all_external_references_preview_in_the_same_page(self):
+        site_host = "akitaonrails.github.io"
+        reference_count = 0
+        for path in PUBLIC.rglob("*.html"):
+            page = Page(path)
+            for link in page.select("a"):
+                self.assertNotEqual(link.get("target"), "_blank", f"New-window link in {path}")
+                target = urlsplit(link.get("href", ""))
+                if target.scheme not in {"http", "https"} or target.netloc == site_host:
+                    continue
+                self.assertEqual(link.get("aria-haspopup"), "dialog", f"External link in {path}")
+                for field in ("data-reference", "data-publisher", "data-reference-note"):
+                    self.assertTrue(link.get(field), f"Missing {field} for {target.geturl()}")
+                self.assertEqual(len(page.select("dialog", attr="id", value="reference-dialog")), 1)
+                reference_count += 1
+        self.assertGreaterEqual(reference_count, 14)
+
     def test_home_links_to_first_words_hangul_and_stories(self):
         home = Page(PUBLIC / "index.html")
         links = {a["href"] for a in home.select("a") if "href" in a}
@@ -103,6 +120,25 @@ class PublishedSite(unittest.TestCase):
                 for field in ("data-word", "surface"):
                     written = " ".join(word[field].split())
                     self.assertTrue(data.get(written), f"Missing pronunciation for {written!r} in {path}")
+
+    def test_audio_packs_cover_words_and_listening_exercises(self):
+        audio = PUBLIC / "audio"
+        index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
+        packs = [(audio / name).read_bytes() for name in index["packs"]]
+        clips = index["clips"]
+        for path in PUBLIC.rglob("index.html"):
+            page = Page(path)
+            terms = {word[field] for word in page.words for field in ("data-word", "surface")}
+            terms.update(attrs["data-say"] for tag, attrs in page.tags if tag == "button" and "data-say" in attrs)
+            for term in terms:
+                term = " ".join(term.split())
+                self.assertIn(term, clips, f"Missing audio for {term!r} in {path}")
+                bucket, start, length = clips[term]
+                clip = packs[bucket][start : start + length]
+                self.assertEqual(len(clip), length)
+                self.assertGreater(length, 100)
+                self.assertEqual(clip[0], 0xFF)
+                self.assertEqual(clip[1] & 0xE0, 0xE0)
 
     def test_starter_vocabulary_and_story_share_the_same_headword(self):
         lesson = Page(PUBLIC / "lessons/everyday/first-words/index.html")

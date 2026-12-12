@@ -13,21 +13,21 @@ Read one square per syllable. Start at the upper left. A tall vowel goes to the 
 {{< example "*나무~tree|*모자~hat|*문.~door" "Tree · hat · door. Read each word one block at a time." >}}
 {{< sound "나무, 모자, 문" "Hear the three words" >}}
 
-The Latin letters below are reading hints. Try the Korean block before checking the hint.
+The ear-first hints give you a sound to try. Read the Korean block, then tap **Listen** to check it.
 
 ## Basic consonants
 
 | Letter | Hint at the start | Read it |
 | --- | --- | --- |
-| {{< w "ㄱ" "basic consonant: g/k at the start, stopped k at the end" >}} | g/k | {{< w "가" "practice block: ㄱ + ㅏ" >}} |
+| {{< w "ㄱ" "basic consonant: k-like at the start of a word, often g-like between vowels, stopped k at the end" >}} | k | {{< w "가" "practice block: ㄱ + ㅏ" >}} |
 | {{< w "ㄴ" "basic consonant: n" >}} | n | {{< w "나" "I or me, casual" >}} |
-| {{< w "ㄷ" "basic consonant: d/t at the start, stopped t at the end" >}} | d/t | {{< w "다" "practice block: ㄷ + ㅏ" >}} |
+| {{< w "ㄷ" "basic consonant: t-like at the start of a word, often d-like between vowels, stopped t at the end" >}} | t | {{< w "다" "practice block: ㄷ + ㅏ" >}} |
 | {{< w "ㄹ" "basic consonant: a quick tongue tap at the start or between vowels, l at the end" >}} | quick tap | {{< w "라" "practice block: ㄹ + ㅏ" >}} |
 | {{< w "ㅁ" "basic consonant: m" >}} | m | {{< w "마" "practice block: ㅁ + ㅏ" >}} |
-| {{< w "ㅂ" "basic consonant: b/p at the start, stopped p at the end" >}} | b/p | {{< w "바" "practice block: ㅂ + ㅏ" >}} |
+| {{< w "ㅂ" "basic consonant: p-like at the start of a word, often b-like between vowels, stopped p at the end" >}} | p | {{< w "바" "practice block: ㅂ + ㅏ" >}} |
 | {{< w "ㅅ" "basic consonant: s, often sh-like before i or a y glide" >}} | s | {{< w "사" "practice block: ㅅ + ㅏ" >}} |
 | {{< w "ㅇ" "silent at the start; ng at the end" >}} | silent | {{< w "아" "practice block: silent ㅇ + ㅏ" >}} |
-| {{< w "ㅈ" "basic consonant: j/ch-like" >}} | j/ch | {{< w "자" "practice block: ㅈ + ㅏ" >}} |
+| {{< w "ㅈ" "basic consonant: ch-like at the start of a word, often j-like between vowels" >}} | ch | {{< w "자" "practice block: ㅈ + ㅏ" >}} |
 | {{< w "ㅊ" "aspirated consonant: ch with a puff of air" >}} | ch + air | {{< w "차" "practice block: ㅊ + ㅏ; car or tea depending on context" >}} |
 | {{< w "ㅋ" "aspirated consonant: k with a puff of air" >}} | k + air | {{< w "카" "practice block: ㅋ + ㅏ" >}} |
 | {{< w "ㅌ" "aspirated consonant: t with a puff of air" >}} | t + air | {{< w "타" "practice block: ㅌ + ㅏ" >}} |
@@ -40,16 +40,16 @@ The Latin letters below are reading hints. Try the Korean block before checking 
 
 | Letter | Hint | Read it |
 | --- | --- | --- |
-| {{< w "ㅏ" "vowel a, as in ah" >}} | a | {{< w "아" "vowel a, written with silent ㅇ" >}} |
-| {{< w "ㅓ" "vowel eo; open the mouth with the lips relaxed" >}} | eo | {{< w "어" "vowel eo, written with silent ㅇ" >}} |
-| {{< w "ㅗ" "vowel o; round the lips" >}} | o | {{< w "오" "vowel o, written with silent ㅇ" >}} |
-| {{< w "ㅜ" "vowel u, roughly oo; round the lips" >}} | u | {{< w "우" "vowel u, written with silent ㅇ" >}} |
-| {{< w "ㅡ" "vowel eu; high tongue, unrounded lips" >}} | eu | {{< w "으" "vowel eu, written with silent ㅇ" >}} |
-| {{< w "ㅣ" "vowel i, roughly ee" >}} | i | {{< w "이" "vowel i, written with silent ㅇ" >}} |
-| {{< w "ㅑ" "vowel ya" >}} | ya | {{< w "야" "vowel ya, written with silent ㅇ" >}} |
-| {{< w "ㅕ" "vowel yeo" >}} | yeo | {{< w "여" "vowel yeo, written with silent ㅇ" >}} |
-| {{< w "ㅛ" "vowel yo" >}} | yo | {{< w "요" "vowel yo, written with silent ㅇ" >}} |
-| {{< w "ㅠ" "vowel yu" >}} | yu | {{< w "유" "vowel yu, written with silent ㅇ" >}} |
+| {{< w "ㅏ" "vowel ah" >}} | ah | {{< w "아" "vowel ah, written with silent ㅇ" >}} |
+| {{< w "ㅓ" "vowel uh; open the mouth with the lips relaxed" >}} | uh | {{< w "어" "vowel uh, written with silent ㅇ" >}} |
+| {{< w "ㅗ" "vowel oh; round the lips" >}} | oh | {{< w "오" "vowel oh, written with silent ㅇ" >}} |
+| {{< w "ㅜ" "vowel ooh; round the lips" >}} | oo | {{< w "우" "vowel oo, written with silent ㅇ" >}} |
+| {{< w "ㅡ" "vowel eu; high tongue, unrounded lips" >}} | eu | {{< w "으" "vowel eoo, written with silent ㅇ" >}} |
+| {{< w "ㅣ" "vowel ee" >}} | ee | {{< w "이" "vowel ee, written with silent ㅇ" >}} |
+| {{< w "ㅑ" "vowel yah" >}} | yah | {{< w "야" "vowel yah, written with silent ㅇ" >}} |
+| {{< w "ㅕ" "vowel yuh" >}} | yuh | {{< w "여" "vowel yuh, written with silent ㅇ" >}} |
+| {{< w "ㅛ" "vowel yoh" >}} | yoh | {{< w "요" "vowel yoh, written with silent ㅇ" >}} |
+| {{< w "ㅠ" "vowel yoo" >}} | yoo | {{< w "유" "vowel yoo, written with silent ㅇ" >}} |
 
 An extra short stroke adds a **y** glide in the last four pairs. Compare ㅏ → ㅑ and ㅜ → ㅠ.
 
@@ -62,11 +62,11 @@ These forms come after the basics here. Some, especially **ㅐ** and **ㅔ**, ar
 | Form | Read it | What to notice |
 | --- | --- | --- |
 | {{< w "ㄲ" "tense g/k consonant" >}} {{< w "ㄸ" "tense d/t consonant" >}} {{< w "ㅃ" "tense b/p consonant" >}} {{< w "ㅆ" "tense s consonant" >}} {{< w "ㅉ" "tense j consonant" >}} | 까 · 따 · 빠 · 싸 · 짜 | Five tense consonants. |
-| {{< w "ㅐ" "vowel ae; commonly merges in sound with ㅔ" >}} {{< w "ㅔ" "vowel e; commonly merges in sound with ㅐ" >}} | 애 · 에 | Often sound alike. Learn the spelling with the word. |
-| {{< w "ㅒ" "vowel yae" >}} {{< w "ㅖ" "vowel ye" >}} | 얘 · 예 | Add a y glide in careful reading. |
-| {{< w "ㅘ" "vowel wa, written with ㅗ and ㅏ" >}} {{< w "ㅙ" "vowel wae, written with ㅗ and ㅐ" >}} {{< w "ㅚ" "vowel oe; often pronounced like we" >}} | 와 · 왜 · 외 | Start with rounded lips. |
-| {{< w "ㅝ" "vowel wo, written with ㅜ and ㅓ" >}} {{< w "ㅞ" "vowel we, written with ㅜ and ㅔ" >}} {{< w "ㅟ" "vowel wi, written with ㅜ and ㅣ" >}} | 워 · 웨 · 위 | Keep the two strokes together in the same block. |
-| {{< w "ㅢ" "vowel ui, written with ㅡ and ㅣ; sound varies by position" >}} | 의 | Its sound depends on the word and position. |
+| {{< w "ㅐ" "vowel eh; commonly merges in sound with ㅔ" >}} {{< w "ㅔ" "vowel eh; commonly merges in sound with ㅐ" >}} | 애 · 에 | Often sound alike. Learn the spelling with the word. |
+| {{< w "ㅒ" "vowel yeh" >}} {{< w "ㅖ" "vowel yeh" >}} | 얘 · 예 | Add a y glide in careful reading. |
+| {{< w "ㅘ" "vowel wah, written with ㅗ and ㅏ" >}} {{< w "ㅙ" "vowel weh, written with ㅗ and ㅐ" >}} {{< w "ㅚ" "vowel often pronounced weh" >}} | 와 · 왜 · 외 | Start with rounded lips. |
+| {{< w "ㅝ" "vowel woh, written with ㅜ and ㅓ" >}} {{< w "ㅞ" "vowel weh, written with ㅜ and ㅔ" >}} {{< w "ㅟ" "vowel wee, written with ㅜ and ㅣ" >}} | 워 · 웨 · 위 | Keep the two strokes together in the same block. |
+| {{< w "ㅢ" "vowel uee, written with ㅡ and ㅣ; sound varies by position" >}} | 의 | Its sound depends on the word and position. |
 
 {{< recall "Build 고 from ㄱ plus which vowel?" "ㅗ. Put the vowel underneath ㄱ." >}}
 {{< recall "Build 밤 from ㅂ, ㅏ, and ㅁ. Where does ㅁ go?" "At the bottom. 밤 means night or chestnut, depending on context." >}}

@@ -1,0 +1,16 @@
+{{- $destination := .Destination -}}
+{{- $url := urls.Parse $destination -}}
+{{- $external := and (in (slice "http" "https") $url.Scheme) (ne $url.Host (urls.Parse site.BaseURL).Host) -}}
+{{- if $external -}}
+  {{- $reference := index hugo.Data.references $destination | default dict -}}
+  <a href="{{ $destination }}" aria-haspopup="dialog" data-reference="{{ $reference.title | default .PlainText }}" data-publisher="{{ $reference.publisher | default $url.Host }}" data-reference-note="{{ $reference.note }}">{{ .Text | safeHTML }}</a>
+{{- else -}}
+  {{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") -}}
+    {{- with .PageInner.GetPage $url.Path -}}
+      {{- $destination = .RelPermalink -}}
+      {{- with $url.RawQuery }}{{ $destination = printf "%s?%s" $destination . }}{{ end -}}
+      {{- with $url.Fragment }}{{ $destination = printf "%s#%s" $destination . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  <a href="{{ $destination }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}

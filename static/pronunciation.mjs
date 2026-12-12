@@ -1,20 +1,37 @@
 import { spokenHangul } from './spoken-hangul.mjs';
 
-const initials = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
-const vowels = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
-const finals = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+const initialSounds = [
+  'k', 'kk', 'n', 't', 'tt', 'r', 'm', 'p', 'pp', 's', 'ss', '',
+  'ch', 'tch', 'ch’', 'k’', 't’', 'p’', 'h',
+];
+const vowels = [
+  'ah', 'eh', 'yah', 'yeh', 'uh', 'eh', 'yuh', 'yeh', 'oh', 'wah', 'weh',
+  'weh', 'yoh', 'oo', 'wuh', 'weh', 'wee', 'yoo', 'eu', 'eui', 'ee',
+];
+const finals = [
+  '', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l',
+  'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't',
+];
+const voicedOnsets = new Map([['k', 'g'], ['t', 'd'], ['p', 'b'], ['ch', 'j']]);
+const sonorantFinals = new Set(['', 'l', 'm', 'n', 'ng']);
 
-function romanize(hangul) {
+function earSpelling(hangul) {
   return hangul.replace(/[가-힣]+/gu, word => {
-    let previousFinal = '';
+    let previousFinal = null;
     return [...word].map(letter => {
       const index = letter.codePointAt(0) - 0xAC00;
-      const initial = initials[Math.floor(index / 588)];
+      const initial = initialSounds[Math.floor(index / 588)];
       const vowel = vowels[Math.floor(index / 28) % 21];
       const final = finals[index % 28];
-      const onset = initial === 'r' && previousFinal === 'l' ? 'l' : initial;
+      let onset = sonorantFinals.has(previousFinal) ? voicedOnsets.get(initial) ?? initial : initial;
+      if (initial === 'r' && previousFinal === 'l') onset = 'l';
+      if (vowel === 'ee' || vowel.startsWith('y')) {
+        if (initial === 's') onset = 'sh';
+        if (initial === 'ss') onset = 'ssh';
+      }
+      const nucleus = vowel === 'ee' && final ? 'i' : vowel;
       previousFinal = final;
-      return onset + vowel + final;
+      return onset + nucleus + final;
     }).join('-');
   });
 }
@@ -24,34 +41,6 @@ export function pronunciation(text) {
   const hangul = Object.hasOwn(spokenHangul, written) ? spokenHangul[written] : written;
   return {
     hangul,
-    latin: romanize(hangul),
-    audio: /^[ㄱ-ㅣ]$/u.test(written) ? hangul : written,
+    hint: earSpelling(hangul),
   };
-}
-
-export function googleTranslateUrl(text) {
-  const url = new URL('https://translate.google.com/');
-  url.search = new URLSearchParams({ sl: 'ko', tl: 'en', text, op: 'translate' });
-  return url.href;
-}
-
-export function playKorean(text, status) {
-  const speech = window.speechSynthesis;
-  const voice = speech?.getVoices().find(candidate => candidate.localService && /^ko(?:-|_|$)/i.test(candidate.lang));
-  if (!voice) {
-    status.textContent = 'No Korean system voice. Try Google Translate.';
-    return;
-  }
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'ko-KR';
-  utterance.voice = voice;
-  utterance.rate = 0.82;
-  utterance.onerror = event => {
-    if (event.error !== 'interrupted' && event.error !== 'canceled') {
-      status.textContent = 'Audio could not play. Try Google Translate.';
-    }
-  };
-  speech.cancel();
-  status.textContent = '';
-  speech.speak(utterance);
 }

@@ -20,14 +20,16 @@ Hold your palm near your mouth. Compare the air in the right-hand column with th
 {{< example "*달~moon|*딸~daughter|*탈~mask" "Moon · daughter · mask. Only the first consonant changes." >}}
 {{< example "*살~flesh or years of age|*쌀~uncooked rice" "Flesh / years of age · uncooked rice. Compare plain ㅅ and tense ㅆ." >}}
 
+In the ear-first hints, **ch** marks the sound at the start of {{< w "집" "home or house" >}} (**chip**). A mark after a consonant signals extra air, as in **ch’** for ㅊ. A doubled letter or **tch** marks a tense start. Keep the vowel in **chip** close to a short **ee**, and stop at the final **p**.
+
 ## Vowels to compare
 
 | Compare | Listen for |
 | --- | --- |
-| {{< w "어" "vowel eo; keep your lips relaxed" >}} ↔ {{< w "오" "vowel o; round your lips" >}} | Lip rounding on ㅗ. |
-| {{< w "으" "vowel eu with unrounded lips" >}} ↔ {{< w "우" "vowel u with rounded lips" >}} | Unrounded ㅡ, rounded ㅜ. |
-| {{< w "애" "vowel ae; often sounds like 에" >}} ↔ {{< w "에" "vowel e; often sounds like 애" >}} | Often alike in modern speech. Keep spellings separate. |
-| {{< w "왜" "why" >}} ↔ {{< w "외" "oe, often pronounced like we" >}} ↔ {{< w "웨" "we, written with ㅜ and ㅔ" >}} | Often similar. Learn the spelling in each word. |
+| {{< w "어" "vowel uh; keep your lips relaxed" >}} ↔ {{< w "오" "vowel oh; round your lips" >}} | Lip rounding on ㅗ. |
+| {{< w "으" "vowel eu with unrounded lips" >}} ↔ {{< w "우" "vowel oo with rounded lips" >}} | Unrounded ㅡ, rounded ㅜ. |
+| {{< w "애" "vowel eh; often sounds like 에" >}} ↔ {{< w "에" "vowel eh; often sounds like 애" >}} | Often alike in modern speech. Keep spellings separate. |
+| {{< w "왜" "why" >}} ↔ {{< w "외" "often pronounced weh" >}} ↔ {{< w "웨" "weh, written with ㅜ and ㅔ" >}} | Often similar. Learn the spelling in each word. |
 
 - At the beginning of {{< w "의자" "chair" >}}, keep the ㅡ-to-ㅣ movement in careful speech.
 - In {{< w "희망" "hope" >}}, 희 sounds like 히.
@@ -39,7 +41,7 @@ Hold your palm near your mouth. Compare the air in the right-hand column with th
 | --- | --- | --- |
 | ㅇ | {{< w "아" "a, with silent ㅇ" >}}, silent | {{< w "강" "river" >}}, ng |
 | ㄹ | {{< w "소리" "sound" >}}, a tongue tap in 리 | {{< w "달" "moon" >}}, l |
-| ㅅ | {{< w "시" "si block, sh-like onset" >}}, sh-like before ㅣ | {{< w "옷" "clothes" >}}, stopped t sound alone |
+| ㅅ | {{< w "시" "shee, with an sh-like onset" >}}, sh-like before ㅣ | {{< w "옷" "clothes" >}}, stopped t sound alone |
 
 A doubled ㄹ across blocks sounds like a longer **l**, as in {{< w "빨리" "quickly" >}}.
 
@@ -52,4 +54,4 @@ A doubled ㄹ across blocks sounds like a longer **l**, as in {{< w "빨리" "qu
 {{< recall "Which one means uncooked rice, 살 or 쌀?" "쌀. The first letter is tense ㅆ." >}}
 {{< recall "Which block has an ng sound, 아 or 앙?" "앙. Its last letter is ㅇ." >}}
 
-Browser audio uses a Korean system voice when available. For recorded examples, try the [Korean–English Learners’ Dictionary](https://krdict.korean.go.kr/m/eng).
+The Listen buttons play synthesized Korean on this page. For recordings, try the [Korean–English Learners’ Dictionary](https://krdict.korean.go.kr/m/eng).

@@ -1,1 +1,4 @@
-<span class="sound-example"><button class="audio" type="button" data-say="{{ .Get 0 }}">{{ .Get 1 | default "Listen" }}</button><a class="text-link" href="https://translate.google.com/?sl=ko&amp;tl=en&amp;text={{ .Get 0 | urlquery }}&amp;op=translate" target="_blank" rel="noopener noreferrer">Hear on Google Translate ↗</a><span class="sound-status" role="status"></span></span>
+<span class="sound-example">
+  <button class="audio" type="button" data-say="{{ .Get 0 }}">{{ .Get 1 | default "Listen" }}</button>
+  <span class="sound-status" role="status"></span>
+</span>

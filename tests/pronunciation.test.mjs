@@ -1,36 +1,32 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { googleTranslateUrl, pronunciation } from '../static/pronunciation.mjs';
+import { pronunciation } from '../static/pronunciation.mjs';
 
-test('writes the house word in Hangul and Latin letters', () => {
-  assert.deepEqual(pronunciation('집'), { hangul: '집', latin: 'jip', audio: '집' });
+test('uses an ear-first reading for a word-initial Korean affricate', () => {
+  assert.deepEqual(pronunciation('집'), { hangul: '집', hint: 'chip' });
+  assert.equal(pronunciation('자').hint, 'chah');
+  assert.equal(pronunciation('짜').hint, 'tchah');
+  assert.equal(pronunciation('차').hint, 'ch’ah');
+  assert.equal(pronunciation('모자').hint, 'moh-jah');
 });
 
 test('shows how the form a reader clicked differs from its headword', () => {
-  assert.deepEqual(pronunciation('집에'), { hangul: '지베', latin: 'ji-be', audio: '집에' });
+  assert.deepEqual(pronunciation('집에'), { hangul: '지베', hint: 'chee-beh' });
   assert.equal(pronunciation('꽃').hangul, '꼳');
   assert.equal(pronunciation('꽃이').hangul, '꼬치');
   assert.equal(pronunciation('닭이').hangul, '달기');
 });
 
 test('handles assimilation, tense consonants, and dictionary overrides', () => {
-  assert.equal(pronunciation('국물').latin, 'gung-mul');
-  assert.equal(pronunciation('신라').latin, 'sil-la');
-  assert.equal(pronunciation('학교').latin, 'hak-kkyo');
+  assert.equal(pronunciation('국물').hint, 'koong-mool');
+  assert.equal(pronunciation('신라').hint, 'shil-lah');
+  assert.equal(pronunciation('학교').hint, 'hahk-kkyoh');
   assert.equal(pronunciation('핥다').hangul, '할따');
   assert.equal(pronunciation('없어요').hangul, '업써요');
 });
 
-test('normalizes Hangul and whitespace and speaks a standalone consonant by name', () => {
-  assert.equal(pronunciation('집').latin, 'jip');
-  assert.equal(pronunciation(' 안녕히  가세요 ').latin, 'an-nyeong-hi ga-se-yo');
-  assert.deepEqual(pronunciation('ㄱ'), { hangul: '기역', latin: 'gi-yeok', audio: '기역' });
-});
-
-test('Google Translate opens Korean source text as data, including spaces and symbols', () => {
-  const url = new URL(googleTranslateUrl('집에 가요 & 물'));
-  assert.equal(url.origin, 'https://translate.google.com');
-  assert.equal(url.searchParams.get('sl'), 'ko');
-  assert.equal(url.searchParams.get('tl'), 'en');
-  assert.equal(url.searchParams.get('text'), '집에 가요 & 물');
+test('normalizes Hangul and whitespace and spells an isolated consonant by name', () => {
+  assert.equal(pronunciation('집').hint, 'chip');
+  assert.equal(pronunciation(' 안녕히  가세요 ').hint, 'ahn-nyuhng-hee kah-seh-yoh');
+  assert.deepEqual(pronunciation('ㄱ'), { hangul: '기역', hint: 'kee-yuhk' });
 });

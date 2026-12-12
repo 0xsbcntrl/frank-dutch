@@ -2,7 +2,7 @@
 
 A static Korean reading room for a learner who recognizes most Hangul and is building their first vocabulary. Start with **First words**, then read **The tiger and the dried persimmon**. The Hangul lessons cover letters, sound changes, and reading practice.
 
-Tap a Korean word for its spoken Hangul, a syllable-by-syllable Latin guide, and a contextual gloss. The popup gives the pronunciation of the form you clicked. My words shows the pronunciation of the saved headword. Saved headwords are highlighted in lessons and stories, including annotated forms with particles and endings. Open **My words** to search, reveal meanings, or remove a word. Vocabulary lives in `localStorage` for this site in the current browser profile. Clearing the site’s browser data clears the notebook. Listen plays a Korean system voice when available. The Google Translate link opens the Korean text so you can use its speaker button.
+Tap a Korean word for its spoken Hangul, a syllable-by-syllable ear-first hint, and a contextual gloss. The popup gives the pronunciation of the form you clicked. My words shows the pronunciation of the saved headword. Saved headwords are highlighted in lessons and stories, including annotated forms with particles and endings. Open **My words** to search, reveal meanings, or remove a word. Vocabulary lives in `localStorage` for this site in the current browser profile. Clearing the site’s browser data clears the notebook. Listen plays a bundled Korean audio clip in place. The clips are synthesized with the Mimic 3 Korean KSS voice via Sherpa-ONNX.
 
 ## Preview and test
 
@@ -26,6 +26,7 @@ The project URL is [akitaonrails.github.io/frank-korean](https://akitaonrails.gi
 
 ## Edit a lesson or story
 
+- Published external references open in an in-page dialog. Add a source title, publisher, and a short note in `data/references.yaml` when adding a reference.
 - Lessons are in `content/lessons`. The `sequence` field sets the lesson-to-lesson order.
 - Stories are in `content/stories`. The `weight` field sets reading order, while `age` and `level` group the adaptations. A scene contains Korean lines, a separator consisting of `---`, and the corresponding English paragraphs.
 - Inline words use `{{< w "집에" "at home" "집" >}}`. The last argument is the optional headword. Examples and scene lines take bar-separated units written as `집에~집~at home|가요.~가다~go, polite`. A leading `*` marks a teaching focus. Use headwords consistently so prior saves carry into new reading.
@@ -40,6 +41,23 @@ hugo --destination "$work/site"
 node scripts/update-pronunciations.cjs "$work/node_modules/korean-pronunciation" "$work/site"
 ```
 
-The reading guides use the [korean-pronunciation port of g2pK](https://github.com/ntdgo/korean-pronunciation) and overrides for entries that need correction. The guides show one isolated pronunciation, with approximate Latin spelling for learners.
+The reading guides use the [korean-pronunciation port of g2pK](https://github.com/ntdgo/korean-pronunciation) and overrides for entries that need correction. The guides show one isolated pronunciation, with ear-first spelling for learners. **ch** is the plain sound at the start of **집** (**chip**). The apostrophe in **ch’** signals the extra air in **ㅊ**.
+
+### Update speech clips
+
+Install FFmpeg and `sherpa-onnx==1.12.29` in a Python virtual environment. Extract
+the [Sherpa-ONNX Korean KSS voice archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-ko_KO-kss_low.tar.bz2), then run:
+
+```sh
+hugo --minify
+python scripts/generate-audio.py /path/to/vits-mimic3-ko_KO-kss_low
+hugo --minify --cleanDestinationDir
+```
+
+The archive is used for local generation. The site serves short MP3 clips on
+demand from the generated audio packs. The voice model comes from
+[Mimic 3's CC0 Korean voice](https://github.com/MycroftAI/mimic3-voices/tree/master/voices/ko_KO/kss_low),
+trained from the [Korean Single Speaker Speech Dataset](https://www.kaggle.com/datasets/bryanpark/korean-single-speaker-speech-dataset)
+for which the dataset lists CC BY-NC-SA. The speech in this personal study site is synthesized.
 
 See the [research notes](docs/research.md) for the findings that informed the lessons and reading design.

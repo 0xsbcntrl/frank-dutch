@@ -1,10 +1,10 @@
-import { googleTranslateUrl, playKorean, pronunciation } from './pronunciation.mjs';
+import { playKorean, stopKorean } from './korean-audio.mjs';
+import { pronunciation } from './pronunciation.mjs';
 import { matches, storageKey, vocabulary, wordKey } from './vocabulary-store.mjs';
 
 let storage;
 try { storage = window.localStorage; } catch { /* The vocabulary store can work in memory. */ }
 const store = vocabulary(storage);
-window.speechSynthesis?.getVoices();
 const buttons = [...document.querySelectorAll('button[data-word]')];
 const notebook = document.querySelector('[data-notebook]');
 const results = notebook?.querySelector('[data-entries]');
@@ -23,7 +23,7 @@ function element(tag, text) {
 function writePronunciation(hint, reading) {
   const hangul = element('span', '[' + reading.hangul + ']');
   hangul.lang = 'ko';
-  hint.replaceChildren(hangul, document.createTextNode(' · ' + reading.latin));
+  hint.replaceChildren(hangul, document.createTextNode(' · ' + reading.hint));
 }
 
 function audioControls() {
@@ -32,15 +32,11 @@ function audioControls() {
   const listen = element('button', 'Listen');
   listen.className = 'audio';
   listen.type = 'button';
-  const translate = element('a', 'Hear on Google Translate ↗');
-  translate.className = 'text-link';
-  translate.target = '_blank';
-  translate.rel = 'noopener noreferrer';
   const status = element('p');
   status.className = 'sound-status';
   status.setAttribute('role', 'status');
-  controls.append(listen, translate, status);
-  return { controls, listen, translate, status };
+  controls.append(listen, status);
+  return { controls, listen, status };
 }
 
 function syncHighlights() {
@@ -110,7 +106,7 @@ if (buttons.length) {
   const definition = element('p');
   definition.id = 'word-dialog-definition';
   const audio = audioControls();
-  audio.listen.addEventListener('click', () => playKorean(pronunciation(activeWord.textContent).audio, audio.status));
+  audio.listen.addEventListener('click', () => playKorean(activeWord.textContent, audio.status));
   const info = element('p');
   info.setAttribute('role', 'status');
   info.hidden = true;
@@ -143,7 +139,10 @@ if (buttons.length) {
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => activeWord?.focus());
+  dialog.addEventListener('close', () => {
+    stopKorean();
+    activeWord?.focus();
+  });
   dialog.append(close, title, hint, definition, audio.controls, info, save);
   document.body.append(dialog);
   for (const button of buttons) {
@@ -152,7 +151,6 @@ if (buttons.length) {
       title.textContent = button.textContent;
       const reading = pronunciation(button.textContent);
       writePronunciation(hint, reading);
-      audio.translate.href = googleTranslateUrl(reading.audio);
       audio.status.textContent = '';
       definition.textContent = button.dataset.gloss;
       info.hidden = true;
