@@ -717,6 +717,12 @@ summary {
   margin: 0.15rem 0 0.2rem;
   color: var(--muted);
 }
+.example .audio {
+  margin-left: 0;
+}
+.example .pronunciation-hint:empty {
+  display: none;
+}
 .word {
   display: inline;
   background: transparent;
@@ -991,6 +997,7 @@ summary {
   color: var(--muted);
   font-size: 1.125rem;
   margin: 0.15rem 0 0.5rem;
+  overflow-wrap: anywhere;
 }
 .word-dialog .pronunciation-hint {
   margin: 0 0 0.75rem;

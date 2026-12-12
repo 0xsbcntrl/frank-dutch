@@ -112,6 +112,9 @@ other = "English"
 [frank-listen]
 other = "Listen"
 
+[frank-listen-phrase]
+other = "Listen to phrase"
+
 [frank-side-by-side]
 other = "Side by side"
 

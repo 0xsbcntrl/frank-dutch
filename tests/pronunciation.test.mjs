@@ -30,3 +30,14 @@ test('normalizes Hangul and whitespace and spells an isolated consonant by name'
   assert.equal(pronunciation(' 안녕히  가세요 ').hint, 'ahn-nyuhng-hee kah-seh-yoh');
   assert.deepEqual(pronunciation('ㄱ'), { hangul: '기역', hint: 'kee-yuhk' });
 });
+
+test('gives a connected ear-first reading for the entire lesson or popup example', () => {
+  assert.deepEqual(pronunciation('고양이 한 마리가 있어요.'), {
+    hangul: '고양이 한 마리가 이써요.',
+    hint: 'koh-yahng-ee hahn mah-ree-gah ee-ssuh-yoh.',
+  });
+  assert.deepEqual(pronunciation(' 집에  가요. '), {
+    hangul: '지베 가요.',
+    hint: 'chee-beh kah-yoh.',
+  });
+});

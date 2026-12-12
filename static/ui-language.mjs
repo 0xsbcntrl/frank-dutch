@@ -2,6 +2,7 @@ const portuguese = globalThis.document?.documentElement.lang.toLowerCase() === '
 
 const english = {
   listen: 'Listen',
+  listenPhrase: 'Listen to phrase',
   listenExample: 'Listen to example',
   savedWord: 'saved word',
   remove: 'Remove',
@@ -26,6 +27,7 @@ const english = {
 
 const brazilian = {
   listen: 'Ouvir',
+  listenPhrase: 'Ouvir a frase',
   listenExample: 'Ouvir exemplo',
   savedWord: 'palavra salva',
   remove: 'Remover',

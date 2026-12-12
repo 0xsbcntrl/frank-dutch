@@ -28,16 +28,20 @@ function element(tag, text) {
   return node;
 }
 
-function writePronunciation(hint, reading) {
+function writePronunciation(hint, reading, written) {
+  if (reading.hangul === written) {
+    hint.textContent = reading.hint;
+    return;
+  }
   const hangul = element('span', '[' + reading.hangul + ']');
   hangul.lang = 'ko';
   hint.replaceChildren(hangul, document.createTextNode(' · ' + reading.hint));
 }
 
-function audioControls() {
+function audioControls(label = ui.listen) {
   const controls = element('div');
   controls.className = 'pronunciation-controls';
-  const listen = element('button', ui.listen);
+  const listen = element('button', label);
   listen.className = 'audio';
   listen.type = 'button';
   const status = element('p');
@@ -61,10 +65,13 @@ function exampleRow(example, number) {
   }
   const translation = element('p', localizedGloss(english));
   translation.className = 'word-example-english';
-  const sound = audioControls();
+  const hint = element('p');
+  hint.className = 'pronunciation-hint';
+  writePronunciation(hint, pronunciation(korean), korean);
+  const sound = audioControls(ui.listenPhrase);
   sound.listen.setAttribute('aria-label', ui.listenExample + ' ' + number);
   sound.listen.addEventListener('click', () => speakWord(korean, sound.status, 'examples'));
-  row.append(line, translation, sound.controls);
+  row.append(line, translation, hint, sound.controls);
   return row;
 }
 
@@ -242,9 +249,14 @@ if (notebook) {
   });
 }
 
+for (const hint of document.querySelectorAll('[data-phrase-pronunciation]')) {
+  const phrase = hint.dataset.phrasePronunciation;
+  writePronunciation(hint, pronunciation(phrase), phrase);
+}
+
 for (const button of document.querySelectorAll('[data-say]')) {
   const status = button.parentElement.querySelector('[role=status]');
-  button.addEventListener('click', () => speakWord(button.dataset.say, status));
+  button.addEventListener('click', () => speakWord(button.dataset.say, status, button.dataset.audioLibrary));
 }
 
 for (const passage of passages) {

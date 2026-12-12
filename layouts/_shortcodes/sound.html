@@ -1,4 +1,1 @@
-<span class="sound-example">
-  <button class="audio" type="button" data-say="{{ .Get 0 }}">{{ .Get 1 | default (T "frank-listen") }}</button>
-  <span class="sound-status" role="status"></span>
-</span>
+{{ partial "sound-button.html" (dict "text" (.Get 0) "label" (.Get 1 | default (T "frank-listen"))) }}

@@ -185,7 +185,11 @@ class PublishedSite(unittest.TestCase):
         for path in PUBLIC.rglob("index.html"):
             page = Page(path)
             terms = {word[field] for word in page.words for field in ("data-word", "surface")}
-            terms.update(attrs["data-say"] for tag, attrs in page.tags if tag == "button" and "data-say" in attrs)
+            terms.update(
+                attrs["data-say"]
+                for tag, attrs in page.tags
+                if tag == "button" and "data-say" in attrs and "data-audio-library" not in attrs
+            )
             for term in terms:
                 term = " ".join(term.split())
                 self.assertIn(term, clips, f"Missing audio for {term!r} in {path}")
@@ -196,7 +200,7 @@ class PublishedSite(unittest.TestCase):
                 self.assertEqual(clip[0], 0xFF)
                 self.assertEqual(clip[1] & 0xE0, 0xE0)
 
-    def test_popup_examples_cover_each_headword_and_have_playable_clips(self):
+    def test_lesson_and_popup_examples_have_full_phrase_readings_and_clips(self):
         catalog = json.loads((PUBLIC / "word-examples.json").read_text(encoding="utf-8"))
         audio = PUBLIC / "audio" / "examples"
         index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
@@ -207,6 +211,18 @@ class PublishedSite(unittest.TestCase):
             for word in Page(path).words
         }
         self.assertEqual(set(catalog["words"]), headwords)
+        source = (PUBLIC / "phrase-hangul.mjs").read_text(encoding="utf-8")
+        readings = json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
+        phrases = set()
+        for language in (PUBLIC, PUBLIC / "pt-br"):
+            for path in (language / "lessons").rglob("index.html"):
+                page = Page(path)
+                spoken = [attrs["data-say"] for attrs in page.select("button", attr="data-audio-library", value="examples")]
+                hints = [attrs["data-phrase-pronunciation"] for attrs in page.select("p") if "data-phrase-pronunciation" in attrs]
+                self.assertEqual(spoken, page.full_lines, path)
+                self.assertEqual(hints, spoken, path)
+                phrases.update(spoken)
+        self.assertIn("사과 세 개 주세요.", phrases)
         groups = list(catalog["words"].values())
         groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
         for rows in groups:
@@ -217,12 +233,17 @@ class PublishedSite(unittest.TestCase):
                 self.assertTrue(highlight)
                 self.assertIn(highlight, korean)
                 self.assertIn(source, ("site", "krdict"))
-                bucket, start, length = index["clips"][" ".join(korean.split())]
-                clip = packs[bucket][start : start + length]
-                self.assertEqual(len(clip), length)
-                self.assertGreater(length, 100)
-                self.assertEqual(clip[0], 0xFF)
-                self.assertEqual(clip[1] & 0xE0, 0xE0)
+                phrases.add(" ".join(korean.split()))
+        self.assertEqual(phrases, readings.keys())
+        self.assertEqual(phrases, index["clips"].keys())
+        for phrase in phrases:
+            self.assertRegex(readings[phrase], HANGUL)
+            bucket, start, length = index["clips"][phrase]
+            clip = packs[bucket][start : start + length]
+            self.assertEqual(len(clip), length)
+            self.assertGreater(length, 100)
+            self.assertEqual(clip[0], 0xFF)
+            self.assertEqual(clip[1] & 0xE0, 0xE0)
 
     def test_starter_vocabulary_and_story_share_the_same_headword(self):
         lesson = Page(PUBLIC / "lessons/everyday/first-words/index.html")

@@ -1,4 +1,5 @@
 import { spokenHangul } from './spoken-hangul.mjs';
+import { phraseHangul } from './phrase-hangul.mjs';
 
 const initialSounds = [
   'k', 'kk', 'n', 't', 'tt', 'r', 'm', 'p', 'pp', 's', 'ss', '',
@@ -38,7 +39,9 @@ function earSpelling(hangul) {
 
 export function pronunciation(text) {
   const written = text.normalize('NFC').trim().replace(/\s+/gu, ' ');
-  const hangul = Object.hasOwn(spokenHangul, written) ? spokenHangul[written] : written;
+  let hangul = written;
+  if (Object.hasOwn(phraseHangul, written)) hangul = phraseHangul[written];
+  else if (Object.hasOwn(spokenHangul, written)) hangul = spokenHangul[written];
   return {
     hangul,
     hint: earSpelling(hangul),

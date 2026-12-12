@@ -19,12 +19,16 @@ class ExerciseAudio(HTMLParser):
     def __init__(self):
         super().__init__()
         self.phrases = set()
+        self.examples = set()
         self.passages = {}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "button" and (phrase := attrs.get("data-say")):
-            self.phrases.add(phrase)
+            if attrs.get("data-audio-library") == "examples":
+                self.examples.add(phrase)
+            else:
+                self.phrases.add(phrase)
         if tag == "audio" and (script := attrs.get("data-passage")):
             name = Path(attrs["src"]).name
             if name != f"{sha256(script.encode()).hexdigest()[:20]}.mp3":
@@ -92,22 +96,26 @@ def encode_passage(item):
     return name, make_mp3(np.concatenate(samples[:-1]), sample_rate)
 
 
-def input_terms(site):
+def scan_exercises(site):
+    exercises = ExerciseAudio()
+    for page in site.rglob("index.html"):
+        exercises.feed(page.read_text(encoding="utf-8"))
+    return exercises
+
+
+def input_terms(site, exercises):
     source = (site / "spoken-hangul.mjs").read_text(encoding="utf-8")
     words = json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
-    examples = ExerciseAudio()
-    for page in site.rglob("index.html"):
-        examples.feed(page.read_text(encoding="utf-8"))
-    words.update({phrase: phrase for phrase in examples.phrases})
-    return sorted(words.items()), sorted(examples.passages.items())
+    words.update({phrase: phrase for phrase in exercises.phrases})
+    return sorted(words.items()), sorted(exercises.passages.items())
 
 
-def example_terms(site):
+def example_terms(site, exercises):
     catalog = json.loads((site / "word-examples.json").read_text(encoding="utf-8"))
     groups = list(catalog["words"].values())
     groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
-    phrases = {" ".join(example[0].split()) for rows in groups for example in rows}
-    return [(phrase, phrase) for phrase in sorted(phrases)]
+    phrases = exercises.examples | {example[0] for rows in groups for example in rows}
+    return [(phrase, phrase) for phrase in sorted({" ".join(phrase.split()) for phrase in phrases})]
 
 
 def main():
@@ -120,14 +128,15 @@ def main():
     mode.add_argument("--passages-only", action="store_true")
     mode.add_argument("--examples-only", action="store_true")
     args = parser.parse_args()
+    exercises = scan_exercises(args.site)
     with ProcessPoolExecutor(args.workers, initializer=init_worker, initargs=(args.voice.resolve(),)) as pool:
         if args.examples_only:
-            write_word_packs(example_terms(args.site), args.output / "examples", pool)
+            write_word_packs(example_terms(args.site, exercises), args.output / "examples", pool)
             return
-        terms, passages = input_terms(args.site)
+        terms, passages = input_terms(args.site, exercises)
         if not args.passages_only:
             write_word_packs(terms, args.output, pool)
-            write_word_packs(example_terms(args.site), args.output / "examples", pool)
+            write_word_packs(example_terms(args.site, exercises), args.output / "examples", pool)
         directory = args.output / "passages"
         directory.mkdir(parents=True, exist_ok=True)
         if not passages:
