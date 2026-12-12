@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import json
 import re
 import unittest
 
@@ -27,8 +28,11 @@ class Page(HTMLParser):
         if tag == "button" and "data-word" in attrs:
             self.word = attrs
             self.words.append(attrs)
+            attrs["surface"] = ""
 
     def handle_data(self, data):
+        if self.word is not None:
+            self.word["surface"] += data
         if self.line is not None and self.word is None:
             self.line += data
 
@@ -90,6 +94,15 @@ class PublishedSite(unittest.TestCase):
                     self.assertEqual(word["lang"], "ko")
                 for image in story.select("img"):
                     self.assertTrue(image["alt"])
+
+    def test_each_published_word_and_headword_has_a_pronunciation(self):
+        source = (PUBLIC / "spoken-hangul.mjs").read_text(encoding="utf-8")
+        data = json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
+        for path in PUBLIC.rglob("index.html"):
+            for word in Page(path).words:
+                for field in ("data-word", "surface"):
+                    written = " ".join(word[field].split())
+                    self.assertTrue(data.get(written), f"Missing pronunciation for {written!r} in {path}")
 
     def test_starter_vocabulary_and_story_share_the_same_headword(self):
         lesson = Page(PUBLIC / "lessons/everyday/first-words/index.html")

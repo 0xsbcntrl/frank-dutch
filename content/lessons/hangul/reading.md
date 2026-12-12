@@ -24,7 +24,7 @@ Square brackets show how a word is pronounced.
 
 | Rule | Written → spoken | What happens |
 | --- | --- | --- |
-| Linking | {{< w "옷이" "clothes with subject marker 이" "옷" >}} → [오시] | Before a vowel-starting particle or ending, the final consonant can move into the next block. |
+| Linking | {{< w "옷이" "clothes with subject marker 이" "옷" >}} → [오시] · {{< w "꽃이" "flower with subject marker 이" "꽃" >}} → [꼬치] | Before a vowel-starting particle or ending, the final consonant can move into the next block. |
 | Linking a pair | {{< w "닭이" "chicken with subject marker 이" "닭" >}} → [달기] | With this pair, the first stays below and the second moves over. |
 | Nasal assimilation | {{< w "국물" "broth" >}} → [궁물] | Before ㄴ or ㅁ, final k, t, p become ng, n, m. |
 | Nasal assimilation | {{< w "먹는" "that eats or is eating" "먹다" >}} → [멍는] · {{< w "밥만" "only rice" "밥" >}} → [밤만] | Predict the final sound, then check the following nasal. |

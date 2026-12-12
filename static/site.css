@@ -805,6 +805,38 @@ summary {
 .word-dialog p {
   margin: 0.45rem 0 1rem;
 }
+.pronunciation-hint {
+  color: var(--muted);
+  font-size: 1.125rem;
+  margin: 0.15rem 0 0.5rem;
+}
+.word-dialog .pronunciation-hint {
+  margin: 0 0 0.75rem;
+}
+.pronunciation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.pronunciation-controls .audio {
+  margin-left: 0;
+}
+.pronunciation-controls .sound-status {
+  width: 100%;
+  margin: 0;
+}
+.pronunciation-controls .sound-status:empty {
+  display: none;
+}
+.sound-example .text-link,
+.pronunciation-controls .text-link {
+  font-size: 1rem;
+}
+.sound-example .text-link {
+  margin-left: 0.75rem;
+}
 .word-dialog .dialog-close {
   position: absolute;
   right: 0.5rem;
