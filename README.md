@@ -1,18 +1,26 @@
 # Frank Korean
 
-A static Korean reading room for a learner who recognizes most Hangul and is building their first vocabulary. Start with **First words**, then read **The tiger and the dried persimmon**. The Hangul lessons cover letters, sound changes, and reading practice. Open **Browse** in the header to go directly to any lesson or story.
+[Open Frank Korean](https://akitaonrails.github.io/frank-korean/)
 
-Tap a Korean word for its spoken Hangul, a syllable-by-syllable ear-first hint, and a contextual gloss. The popup gives the pronunciation of the form you clicked. My words shows the pronunciation of the saved headword. Saved headwords are highlighted in lessons and stories, including annotated forms with particles and endings. Open **My words** to search, reveal meanings, or remove a word. Vocabulary lives in `localStorage` for this site in the current browser profile. Clearing the site’s browser data clears the notebook. Listen plays a bundled Korean audio clip in place. Each illustrated story passage also has a player for the full Korean passage. The clips are synthesized with the Mimic 3 Korean KSS voice via Sherpa-ONNX.
+I made this for the point where I could sound out Hangul slowly and still had to look up almost every word. It’s a place to learn enough Korean to read a short story, then come back for another one.
 
-## Preview and test
+## Where to start
 
-Dependencies are Hugo 0.170.1, Go 1.24 or newer, Node.js 22 or newer, and Python 3.
+- [First words](https://akitaonrails.github.io/frank-korean/lessons/everyday/first-words/) gives you words you’ll see again in the stories. Tap **집** to see “home or house,” read the sound hint **chip**, and hear it aloud.
+- [The tiger and the dried persimmon](https://akitaonrails.github.io/frank-korean/stories/persimmon/) is the first illustrated story. Read a passage, play the Korean audio at a study pace, and open the English when you get stuck.
+- [Hangul](https://akitaonrails.github.io/frank-korean/lessons/hangul/) covers syllable blocks, tricky sounds, and what changes when consonants meet. Use **Browse** at the top of the site to jump to any lesson or story.
+
+Save a word from its popup and you’ll see it highlighted when it comes up again, including forms like **집에**. [My words](https://akitaonrails.github.io/frank-korean/vocabulary/) lets you look it up or try recalling the meaning before revealing it. Your list stays in this browser. Clearing the site’s browser data clears the list.
+
+## Run it locally
+
+Install Hugo 0.170.1 and Go 1.24 or newer, then run:
 
 ```sh
 hugo server
 ```
 
-Open the local URL printed by Hugo.
+Open the URL Hugo prints. The site uses Hextra and deploys to GitHub Pages after the checks pass on `main`. To run the same checks locally, you’ll also need Node.js 22 or newer and Python 3.
 
 ```sh
 node --test
@@ -20,19 +28,16 @@ hugo --minify --panicOnWarning
 python3 -m unittest discover -s tests
 ```
 
-## GitHub Pages
+<details>
+<summary>Editing lessons, stories, and pronunciation</summary>
 
-The project URL is [akitaonrails.github.io/frank-korean](https://akitaonrails.github.io/frank-korean/). To publish, push `main` to `origin` and select **Settings → Pages → Source → GitHub Actions** in the repository. Run the **GitHub Pages** workflow if the first push ran before Pages was enabled. Subsequent pushes to `main` run the tests, build the static site, and publish it.
+Lessons live in `content/lessons` and use `sequence` for reading order. Stories live in `content/stories` and use `weight` for order and `age` and `level` for the reading bands. In a story scene, put the Korean lines above `---` and the matching English paragraphs below it.
 
-## Edit a lesson or story
+An inline word looks like `{{< w "집에" "at home" "집" >}}`. The last argument is the optional dictionary form used by My words. In examples and scenes, use `집에~집~at home|가요.~가다~go, polite`. A leading `*` marks a word to pay attention to.
 
-- Published references open in an in-page dialog that embeds the source or a credited companion. Add the source title, publisher, and note in `data/references.yaml`. Set `embed` and `embed_publisher` for a URL verified to permit framing.
-- Lessons are in `content/lessons`. The `sequence` field sets the lesson-to-lesson order.
-- Stories are in `content/stories`. The `weight` field sets reading order, while `age` and `level` group the adaptations. A scene contains Korean lines, a separator consisting of `---`, and the corresponding English paragraphs.
-- Inline words use `{{< w "집에" "at home" "집" >}}`. The last argument is the optional headword. Examples and scene lines take bar-separated units written as `집에~집~at home|가요.~가다~go, polite`. A leading `*` marks a teaching focus. Use headwords consistently so prior saves carry into new reading.
-- `static/art` contains WebP illustrations generated with Google Nano Banana 3. The prompts called for original Korean picture-book scenes in soft gouache and colored pencil, with period-appropriate hanok, clothing, and landscapes where relevant. The cover prompt depicted an open book with a Korean hillside village, autumn trees, a winding trail, and a tiger. Story prompts follow the alt text for each scene, with plain backgrounds for countable objects and readable silhouettes for lesson illustrations. Each story has two scene illustrations. Colors use CSS swatches. Font licenses are in `static/fonts`.
+For a reference, add the title, publisher, and a short note to `data/references.yaml`. Add `embed` and `embed_publisher` for a source that allows framing or a credited companion on the same topic.
 
-When adding Korean words, update the checked-in pronunciation data. The converter is only needed for this editorial step.
+When adding words, regenerate the pronunciation data. The editing tool uses the [korean-pronunciation port of g2pK](https://github.com/ntdgo/korean-pronunciation) with local corrections. The sound hints use approximate spelling, such as **chip** for **집**. In a hint like **ch’ah**, the apostrophe marks the extra air in **ㅊ**.
 
 ```sh
 work=$(mktemp -d)
@@ -41,12 +46,7 @@ hugo --destination "$work/site"
 node scripts/update-pronunciations.cjs "$work/node_modules/korean-pronunciation" "$work/site"
 ```
 
-The reading guides use the [korean-pronunciation port of g2pK](https://github.com/ntdgo/korean-pronunciation) and overrides for entries that need correction. The guides show one isolated pronunciation, with ear-first spelling for learners. **ch** is the plain sound at the start of **집** (**chip**). The apostrophe in **ch’** signals the extra air in **ㅊ**.
-
-### Update speech clips
-
-Install FFmpeg and `sherpa-onnx==1.12.29` in a Python virtual environment. Extract
-the [Sherpa-ONNX Korean KSS voice archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-ko_KO-kss_low.tar.bz2), then run:
+To regenerate the speech clips, install FFmpeg and `sherpa-onnx==1.12.29` in a Python virtual environment and extract the [Korean KSS voice archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-ko_KO-kss_low.tar.bz2).
 
 ```sh
 hugo --minify
@@ -54,9 +54,12 @@ python scripts/generate-audio.py /path/to/vits-mimic3-ko_KO-kss_low
 hugo --minify --cleanDestinationDir
 ```
 
-The archive is used for local generation. The site serves MP3 clips on demand. The voice reads at a slower study pace, with a short pause before and after the speech. Use `--passages-only` to regenerate the full-story clips after editing a passage without changing vocabulary. The voice model comes from
-[Mimic 3's CC0 Korean voice](https://github.com/MycroftAI/mimic3-voices/tree/master/voices/ko_KO/kss_low),
-trained from the [Korean Single Speaker Speech Dataset](https://www.kaggle.com/datasets/bryanpark/korean-single-speaker-speech-dataset)
-for which the dataset lists CC BY-NC-SA. The speech in this personal study site is synthesized.
+Use `--passages-only` after editing story text if the word clips are up to date.
 
-See the [research notes](docs/research.md) for the findings that informed the lessons and reading design.
+</details>
+
+## Sources and credits
+
+The [research notes](docs/research.md) cover the decisions behind the Hangul lessons and graded reading. The illustrations were generated with Google Nano Banana 3. You’ll find them in `static/art` and the font licenses in `static/fonts`.
+
+The audio is synthesized using [Mimic 3’s CC0 Korean voice](https://github.com/MycroftAI/mimic3-voices/tree/master/voices/ko_KO/kss_low) via Sherpa-ONNX. The [Korean Single Speaker Speech Dataset](https://www.kaggle.com/datasets/bryanpark/korean-single-speaker-speech-dataset) used to train it lists CC BY-NC-SA.
