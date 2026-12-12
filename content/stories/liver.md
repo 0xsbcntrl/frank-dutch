@@ -32,6 +32,10 @@ The rabbit was startled but soon thought of a trick. “I left my liver on land.
 The turtle took the rabbit back to shore. The rabbit bounded away into the tall grass.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+In the pansori version 수궁가, the turtle serves an underwater court. The animal called 자라 is a softshell turtle.
 
-In the pansori version 수궁가, the turtle serves an underwater court. The animal called 자라 is a softshell turtle. [About this tradition](https://www.nfm.go.kr/user/bbs/english/17/469/bbsDataView/23465.do?page=1).
+The Dragon King has the whole court on his side. The rabbit can still influence what the court believes about his liver. That is how a small animal wins a contest of wits.
+
+[About this tradition](https://www.nfm.go.kr/user/bbs/english/17/469/bbsDataView/23465.do?page=1)
+{{< /story-context >}}

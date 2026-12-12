@@ -36,6 +36,10 @@ A woman stepped out of the snail shell and cooked the rice.
 The two decided to live together.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+A 우렁이 is a freshwater snail found in places such as rice paddies. This short adaptation ends with the couple’s promise. Some tellings go on to a contest with a magistrate.
 
-A 우렁이 is a freshwater snail found in places such as rice paddies. This short adaptation ends with the couple’s promise. Some tellings go on to a contest with a magistrate. [About this tradition](https://sejongculturalsociety.org/writing/current/tales/mudsnailbride.php).
+The meals are clues. A table already set when the farmer comes home makes him wonder who has been there. In the longer version, the woman also tells him how to face the magistrate.
+
+[About this tradition](https://sejongculturalsociety.org/writing/current/tales/mudsnailbride.php)
+{{< /story-context >}}

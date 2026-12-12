@@ -36,6 +36,10 @@ Ungnyeo rezou por um filho sob uma árvore sagrada. O filho que depois nasceu de
 Dangun fundou um reino e o chamou de Joseon. Hoje chamamos esse reino de Gojoseon para diferenciá-lo da dinastia Joseon posterior.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+O 삼국유사 registra uma versão desse mito fundacional. A história cita Dangun como o fundador de Gojoseon.
 
-O 삼국유사 registra uma versão desse mito fundacional. A história cita Dangun como o fundador de Gojoseon. [Sobre essa tradição](https://folkency.nfm.go.kr/en/topic/detail/5336).
+O mito também tem lugar no calendário. Em 3 de outubro, a Coreia do Sul celebra o 개천절, Dia da Fundação Nacional, em memória da fundação de Gojoseon.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/5336)
+{{< /story-context >}}

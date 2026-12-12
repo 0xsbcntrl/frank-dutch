@@ -32,6 +32,10 @@ Um gato entra.
 O garoto falso volta a ser um rato.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+O conto dá um motivo assustador para recolher as unhas cortadas. O rato assume a aparência do menino e se entrega quando um gato aparece.
 
-O conto dá um motivo assustador para recolher as unhas cortadas. O rato assume a aparência do menino e se entrega quando um gato aparece. [Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=129588&lang=e).
+O sósia é parecido o suficiente para enganar a família. O gato pode revelar o que as pessoas deixam passar. Essa é a pista para observar quando os dois meninos se encontram.
+
+[Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=129588&lang=e)
+{{< /story-context >}}

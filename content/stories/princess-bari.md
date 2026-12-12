@@ -37,6 +37,10 @@ At the end of a long journey, she found the spring and got the water.
 Her parents drank the water she brought and grew well again.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+Bari’s story is sung in several Korean ritual traditions. The details of her journey and the gift she brings back vary by region.
 
-Bari’s story is sung in several Korean ritual traditions. The details of her journey and the gift she brings back vary by region. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/2132).
+The daughter who was cast out is the one who takes on the journey. Some ritual versions connect her return with her later role guiding the dead, which helps explain why her story is sung in rites for the departed.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/2132)
+{{< /story-context >}}

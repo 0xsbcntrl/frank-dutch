@@ -32,6 +32,10 @@ O irmão mais novo também quer dar arroz ao mais velho.
 Os dois estão carregando arroz.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Nesta história de colheita, os dois irmãos compartilham seu arroz em silêncio. É uma história diferente da de Heungbu e Nolbu.
 
-Nesta história de colheita, os dois irmãos compartilham seu arroz em silêncio. É uma história diferente da de Heungbu e Nolbu. [Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405043&lang=e).
+Cada irmão tem a mesma ideia porque está pensando no que o outro precisa. O encontro à noite permite que as crianças descubram os dois presentes de uma vez.
+
+[Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405043&lang=e)
+{{< /story-context >}}

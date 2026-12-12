@@ -36,6 +36,10 @@ Ungnyeo prayed for a child beneath a sacred tree. The child later born to Ungnye
 Dangun founded a kingdom and named it Joseon. Today we call it Gojoseon to distinguish it from the later Joseon dynasty.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The 삼국유사 records a version of this founding myth. The story names Dangun as the founder of Gojoseon.
 
-The 삼국유사 records a version of this founding myth. The story names Dangun as the founder of Gojoseon. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/5336).
+The myth has a place on the calendar, too. South Korea observes 개천절, National Foundation Day, on October 3 to commemorate the founding of Gojoseon.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/5336)
+{{< /story-context >}}

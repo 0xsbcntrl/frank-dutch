@@ -32,6 +32,10 @@ A cat comes in.
 The fake boy turns back into a mouse.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+This tale gives a spooky reason to pick up your nail clippings. The mouse becomes a double and gives itself away when a cat appears.
 
-This tale gives a spooky reason to pick up your nail clippings. The mouse becomes a double and gives itself away when a cat appears. [About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=129588&lang=e).
+The double looks convincing enough to fool the household. A cat can reveal what the people cannot see, which gives children a clue to watch for when the two boys meet.
+
+[About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=129588&lang=e)
+{{< /story-context >}}

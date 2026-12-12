@@ -36,6 +36,10 @@ Uma mulher saiu do casco do caracol e cozinhou o arroz.
 Os dois decidiram viver juntos.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A 우렁이 é um caracol de água doce encontrado em lugares como arrozais. Esta adaptação curta termina com a promessa do casal. Algumas versões continuam com um confronto com um magistrado.
 
-A 우렁이 é um caracol de água doce encontrado em lugares como arrozais. Esta adaptação curta termina com a promessa do casal. Algumas versões continuam com um confronto com um magistrado. [Sobre essa tradição](https://sejongculturalsociety.org/writing/current/tales/mudsnailbride.php).
+As refeições são pistas. Ao voltar e encontrar a mesa posta, o agricultor começa a se perguntar quem passou por ali. Na versão mais longa, a mulher também ensina a ele como enfrentar o magistrado.
+
+[Sobre esta tradição](https://sejongculturalsociety.org/writing/current/tales/mudsnailbride.php)
+{{< /story-context >}}

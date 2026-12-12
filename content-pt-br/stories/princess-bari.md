@@ -37,6 +37,10 @@ No fim de uma longa jornada, ela encontrou a nascente e pegou a água.
 Os pais beberam a água que ela trouxe e voltaram a ficar bem.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A história de Bari é cantada em várias tradições rituais coreanas. Os detalhes de sua jornada e do presente que ela traz de volta variam conforme a região.
 
-A história de Bari é cantada em várias tradições rituais coreanas. Os detalhes de sua jornada e do presente que ela traz de volta variam conforme a região. [Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/2132).
+A filha que foi abandonada é quem aceita fazer a viagem. Algumas versões rituais ligam sua volta ao papel que ela assume mais tarde como guia dos mortos. Isso ajuda a entender por que sua história é cantada em ritos fúnebres.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/2132)
+{{< /story-context >}}

@@ -32,6 +32,10 @@ O irmão mais velho dele, Nolbu, também abre uma cabaça, mas um duende sai del
 Nolbu se arrepende da sua ganância. Heungbu ajuda o irmão.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Andorinhas fazem ninho embaixo dos telhados na primavera. Esta canção também é cantada como 흥보가, parte da tradição narrativa do pansori.
 
-Andorinhas fazem ninho embaixo dos telhados na primavera. Esta canção também é cantada como 흥보가, parte da tradição narrativa do pansori. [Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405815).
+Repare no que cada irmão quer ao lidar com uma ave ferida. Heungbu cuida dela até que melhore. Nolbu já está pensando no que uma andorinha poderia lhe trazer. A diferença ajuda a conversar sobre o que leva alguém a fazer uma boa ação.
+
+[Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405815)
+{{< /story-context >}}

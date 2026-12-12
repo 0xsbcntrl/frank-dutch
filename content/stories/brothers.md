@@ -32,6 +32,10 @@ His older brother Nolbu opens a gourd too, but a goblin comes out.
 Nolbu regrets his greed. Heungbu helps his brother.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+Swallows nest under roofs in spring. This tale is also sung as 흥보가, part of the pansori storytelling tradition.
 
-Swallows nest under roofs in spring. This tale is also sung as 흥보가, part of the pansori storytelling tradition. [About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405815).
+Notice what each brother wants when he handles a wounded bird. Heungbu helps it recover. Nolbu is already thinking about what a swallow might bring him. That difference gives children a way to talk about the reasons behind a good deed.
+
+[About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405815)
+{{< /story-context >}}

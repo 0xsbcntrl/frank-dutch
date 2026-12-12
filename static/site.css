@@ -938,6 +938,30 @@ summary {
   margin: 0.85rem 0 0;
   background: var(--paper);
 }
+.story-context {
+  max-width: 46rem;
+  margin-top: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--rule);
+  border-inline-start: 0.2rem solid var(--green);
+  border-radius: 0.65rem;
+  background: var(--white);
+}
+.reading .story-context h2 {
+  margin: 0 0 0.65rem;
+}
+.story-context p {
+  max-width: 65ch;
+  margin: 0 0 0.8rem;
+}
+.story-context p:last-child {
+  margin-bottom: 0;
+}
+.story-context [data-reference] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .series-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;

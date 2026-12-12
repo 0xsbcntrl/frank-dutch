@@ -32,6 +32,10 @@ A neighbor also had a lump. He wanted treasure and went to the empty house.
 The angry goblins stuck the first man’s lump on him as well. He went home with two lumps.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+도깨비 are Korean supernatural beings. Their love of music and tricks makes them as comic as they are unsettling.
 
-도깨비 are Korean supernatural beings. Their love of music and tricks makes them as comic as they are unsettling. [About this tradition](https://folkency.nfm.go.kr/topic/detail/6021).
+The first old man sings because he is passing the time. His neighbor goes looking for a reward. The two visits give the storyteller the same setup twice, with a different ending the second time.
+
+[About this tradition](https://folkency.nfm.go.kr/topic/detail/6021)
+{{< /story-context >}}

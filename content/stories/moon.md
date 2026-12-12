@@ -34,6 +34,10 @@ The tiger got a rotten rope and fell.
 The sister became the sun, and her brother became the moon.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+Some tellers switch which sibling becomes the sun. The sister becomes the sun in the variant used here.
 
-Some tellers switch which sibling becomes the sun. The sister becomes the sun in the variant used here. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/10333).
+The tiger copies the mother’s words, but the children notice his fur. That small clue turns the chase into a guessing game for young listeners.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/10333)
+{{< /story-context >}}

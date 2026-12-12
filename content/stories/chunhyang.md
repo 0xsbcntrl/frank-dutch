@@ -36,6 +36,10 @@ In the middle of Byeon Hakdo’s birthday banquet, Mongryong came to the governm
 The room erupted. Byeon Hakdo lost his post, and Chunhyang was released from jail. After a long separation, the two met again.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The story is set in Namwon and survives as the novel 춘향전 and the pansori 춘향가. Secret royal inspectors are also figures in other Joseon stories.
 
-The story is set in Namwon and survives as the novel 춘향전 and the pansori 춘향가. Secret royal inspectors are also figures in other Joseon stories. [About this tradition](https://encykorea.aks.ac.kr/Article/E0058064).
+The horse emblem lets Mongryong prove he is a royal inspector. The moment works like a reveal: the official who thought he had all the power suddenly has to answer for what he did.
+
+[About this tradition](https://encykorea.aks.ac.kr/Article/E0058064)
+{{< /story-context >}}

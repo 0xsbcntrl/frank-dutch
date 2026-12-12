@@ -32,6 +32,10 @@ Quando ela atravessava a rua, perdeu um sapato. O magistrado local o pegou.
 Na festa, ele procurou a dona do sapato. Era o pé de Kongjwi, serviu perfeitamente.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Esta adaptação curta termina na cena do sapato. Outras versões continuam com um segundo conjunto de provações e o retorno à vida de Kongjwi.
 
-Esta adaptação curta termina na cena do sapato. Outras versões continuam com um segundo conjunto de provações e o retorno à vida de Kongjwi. [Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/5996).
+O sapato perdido pode lembrar a história da Cinderela. O pote furado e o sapo são uma cena marcante do conto de Kongjwi. Um ajudante pequeno resolve uma tarefa que parecia impossível.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/5996)
+{{< /story-context >}}

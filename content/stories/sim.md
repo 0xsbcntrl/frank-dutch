@@ -37,6 +37,10 @@ The lotus reaches the palace, and the king meets Simcheong when its petals open.
 To find him, she holds a feast at the palace. When her father comes and hears her voice, he is so startled that he opens his eyes and can see.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The story appears in novels and in the pansori 심청가. It often prompts discussion of 효, devotion to one’s parents.
 
-The story appears in novels and in the pansori 심청가. It often prompts discussion of 효, devotion to one’s parents. [About this tradition](https://encykorea.aks.ac.kr/Article/E0033945).
+The reunion gives the story its emotional ending: Simcheong’s father recognizes her voice before he can see her. The tale can also start a conversation about how much a child should be asked to sacrifice for a parent.
+
+[About this tradition](https://encykorea.aks.ac.kr/Article/E0033945)
+{{< /story-context >}}

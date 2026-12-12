@@ -33,6 +33,10 @@ Desta vez, o sapo faz o que a mãe pede.
 Quando chove, o sapo chora à beira do rio.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Em coreano, chamar alguém de 청개구리 pode significar que a pessoa sempre faz o contrário do que lhe mandam.
 
-Em coreano, chamar alguém de 청개구리 pode significar que a pessoa sempre faz o contrário do que lhe mandam. [Sobre esta tradição](https://sejongculturalsociety.org/writing/current/tales/greenfrog.php).
+O sapo finalmente faz o que a mãe pede sobre onde enterrá-la. O final na chuva torna o hábito de fazer tudo ao contrário engraçado e triste ao mesmo tempo. Também dá uma origem, no conto, ao coaxar dos sapos nos dias chuvosos.
+
+[Sobre esta tradição](https://sejongculturalsociety.org/writing/current/tales/greenfrog.php)
+{{< /story-context >}}

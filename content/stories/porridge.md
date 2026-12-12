@@ -32,6 +32,10 @@ When the tiger pushed the door open, the chestnut by the brazier popped up. Star
 The turtle and the others joined forces and drove the tiger out. Grandmother warmed up the remaining porridge.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+Red bean porridge is associated with 동지, the winter solstice. The tale gives a voice to everyday objects as well as animals.
 
-Red bean porridge is associated with 동지, the winter solstice. The tale gives a voice to everyday objects as well as animals. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/10332).
+In one solstice custom, families sprinkled red bean porridge on gates or walls to keep harmful spirits away. In the tale, the porridge brings together the unlikely helpers who defend the house.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/10332)
+{{< /story-context >}}

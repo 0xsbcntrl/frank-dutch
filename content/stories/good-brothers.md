@@ -32,6 +32,10 @@ At night, the two meet on the road.
 Both are carrying rice.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+In this harvest tale, both brothers quietly share their rice. It is a different story from Heungbu and Nolbu.
 
-In this harvest tale, both brothers quietly share their rice. It is a different story from Heungbu and Nolbu. [About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405043&lang=e).
+Each brother has the same idea because he is thinking about the other’s needs. Their meeting in the dark lets children discover both gifts at the same time.
+
+[About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405043&lang=e)
+{{< /story-context >}}

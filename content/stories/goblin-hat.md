@@ -34,6 +34,10 @@ A mouse chewed a hole in the cap, so he put a red patch on it.
 The people saw the moving red cloth and caught the thief.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+A 도깨비 in a folktale often has a magical object. Here the hat hides whoever wears it, but a piece of ordinary cloth gives the wearer away.
 
-A 도깨비 in a folktale often has a magical object. Here the hat hides whoever wears it, but a piece of ordinary cloth gives the wearer away. [About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405506&lang=e).
+The red patch gives away the person under the cap. Once children know the trick, they can predict what the people in the market will see before the man realizes it himself.
+
+[About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405506&lang=e)
+{{< /story-context >}}

@@ -36,6 +36,10 @@ Fish and turtles gathered into a bridge.
 Jumong crossed and founded a new kingdom, Goguryeo.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The Jumong myth survives in several historical and literary accounts. The crossing on fish and turtles is one of its memorable episodes.
 
-The Jumong myth survives in several historical and literary accounts. The crossing on fish and turtles is one of its memorable episodes. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/5395).
+Before Jumong can found a kingdom, he has to get past a river. The bridge made by fish and turtles turns his escape into a founding legend in which the natural world helps the future ruler.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/5395)
+{{< /story-context >}}

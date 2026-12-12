@@ -12,6 +12,9 @@ blocks framing, use a clearly credited embeddable companion on the same topic
 where available. Keep the original source available in the same tab. Lesson
 and story navigation use ordinary links.
 
+End each story with a short cultural or reading note in both languages. Link
+the source and label interpretations or regional versions clearly.
+
 Give each popup headword two or three short examples, with meanings in English
 and Brazilian Portuguese. Give each lesson or popup example an ear-first
 reading and in-page audio for the full phrase. Prefer common phrases and check

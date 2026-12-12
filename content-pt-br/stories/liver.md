@@ -32,6 +32,10 @@ O coelho se assustou, mas logo pensou em uma artimanha. “Deixei meu fígado na
 A tartaruga levou o coelho de volta para a margem. O coelho fugiu pulando para o mato alto.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Na versão de pansori 수궁가, a tartaruga serve um tribunal debaixo d'água. O animal chamado 자라 é uma tartaruga de água doce.
 
-Na versão de pansori 수궁가, a tartaruga serve um tribunal debaixo d'água. O animal chamado 자라 é uma tartaruga de água doce. [Sobre essa tradição](https://www.nfm.go.kr/user/bbs/english/17/469/bbsDataView/23465.do?page=1).
+O Rei Dragão tem a corte inteira do seu lado. O coelho ainda consegue influenciar o que a corte acredita sobre seu fígado. É assim que um animal pequeno sai por cima numa disputa de esperteza.
+
+[Sobre esta tradição](https://www.nfm.go.kr/user/bbs/english/17/469/bbsDataView/23465.do?page=1)
+{{< /story-context >}}

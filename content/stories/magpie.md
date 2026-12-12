@@ -32,6 +32,10 @@ It’s night. Another snake catches the traveler.
 The magpie rings the bell. The traveler lives.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The story illustrates 은혜 갚기, returning a kindness. Some versions end with the magpie giving its life.
 
-The story illustrates 은혜 갚기, returning a kindness. Some versions end with the magpie giving its life. [About this tradition](https://folkency.nfm.go.kr/topic/detail/12297).
+The traveler helps the chicks before he knows he’ll need help himself. The bell gives the bird a way to repay him, even though the two have very different abilities.
+
+[About this tradition](https://folkency.nfm.go.kr/topic/detail/12297)
+{{< /story-context >}}

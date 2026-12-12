@@ -33,6 +33,10 @@ This time, the frog does what she asks.
 When it rains, the frog cries by the river.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+In Korean, calling someone a 청개구리 can mean they always do the opposite of what they are told.
 
-In Korean, calling someone a 청개구리 can mean they always do the opposite of what they are told. [About this tradition](https://sejongculturalsociety.org/writing/current/tales/greenfrog.php).
+The frog finally listens when his mother asks where to be buried. The rainy ending makes his earlier habit of doing the opposite both funny and sad, and gives a story to the croaking people hear on rainy days.
+
+[About this tradition](https://sejongculturalsociety.org/writing/current/tales/greenfrog.php)
+{{< /story-context >}}

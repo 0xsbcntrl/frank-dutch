@@ -36,6 +36,10 @@ Na caçada real, Ondal mostrou mais habilidade que os outros.
 O rei ficou surpreso ao saber que era Ondal.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A história está registrada no 삼국사기, a História dos Três Reinos. Esta adaptação termina com o reconhecimento de Ondal na caçada real.
 
-A história está registrada no 삼국사기, a História dos Três Reinos. Esta adaptação termina com o reconhecimento de Ondal na caçada real. [Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=60297&lang=e).
+O rei só muda de opinião quando vê Ondal na caçada. Pyeonggang já tinha percebido o que Ondal era capaz de aprender. Os dois pontos de vista ajudam a conversar sobre fama e oportunidade.
+
+[Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=60297&lang=e)
+{{< /story-context >}}

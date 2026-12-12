@@ -32,6 +32,10 @@ Um dia, quando as ondas estavam altas, a flauta foi tocada.
 Ao som da flauta, o mar ficou tranquilo.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+만파식적 é o nome de uma lendária flauta de Silla. Seu nome evoca o apaziguar das ondas.
 
-만파식적 é o nome de uma lendária flauta de Silla. Seu nome evoca o apaziguar das ondas. [Sobre essa tradição](https://folkency.nfm.go.kr/en/topic/detail/5491).
+Na versão da KBS, a lenda envolve o rei Sinmun e seu pai, o rei Munmu. A flauta pode proteger o reino, e o mar calmo dá às crianças uma imagem da paz voltando.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/5491)
+{{< /story-context >}}

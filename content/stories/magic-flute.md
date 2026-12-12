@@ -32,6 +32,10 @@ One day, when the waves were high, the flute was played.
 At the sound of the flute, the sea grew quiet.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+만파식적 is the name of a legendary Silla flute. Its name evokes the calming of waves.
 
-만파식적 is the name of a legendary Silla flute. Its name evokes the calming of waves. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/5491).
+KBS tells the legend as a story about King Sinmun and his father, King Munmu. The flute can protect the kingdom, so the calm sea gives children a concrete image of peace returning.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/5491)
+{{< /story-context >}}

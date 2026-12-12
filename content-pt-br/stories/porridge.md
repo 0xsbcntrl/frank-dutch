@@ -32,6 +32,10 @@ Quando o tigre abriu a porta, a castanha ao lado da braseira estourou. Assustado
 A tartaruga e os outros se uniram e expulsaram o tigre. A avó esquentou o mingau que sobrou.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+O mingau de feijão vermelho está associado a 동지, o solstício de inverno. A história dá voz a objetos do dia a dia, além de animais.
 
-O mingau de feijão vermelho está associado a 동지, o solstício de inverno. A história dá voz a objetos do dia a dia, além de animais. [Sobre essa tradição](https://folkency.nfm.go.kr/en/topic/detail/10332).
+Em um costume do solstício, as famílias espalhavam mingau de feijão vermelho nos portões ou muros para afastar espíritos ruins. No conto, o mingau reúne os ajudantes que defendem a casa.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/10332)
+{{< /story-context >}}

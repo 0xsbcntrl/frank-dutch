@@ -36,6 +36,10 @@ At the royal hunt, Ondal showed greater skill than the others.
 The king was astonished to learn that it was Ondal.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The story is recorded in the 삼국사기, the History of the Three Kingdoms. This adaptation ends with Ondal’s recognition at the royal hunt.
 
-The story is recorded in the 삼국사기, the History of the Three Kingdoms. This adaptation ends with Ondal’s recognition at the royal hunt. [About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=60297&lang=e).
+The king’s opinion changes only after he sees Ondal at the hunt. Pyeonggang has already seen what Ondal can learn. Their different judgments offer a way to talk about reputation and opportunity.
+
+[About this tradition](https://world.kbs.co.kr/service/contents_view.htm?board_seq=60297&lang=e)
+{{< /story-context >}}

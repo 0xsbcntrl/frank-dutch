@@ -36,6 +36,10 @@ The government troops tried to catch him, but he escaped them every time.
 At last Gildong left Joseon and founded a new kingdom elsewhere.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+In the novel 홍길동전, Gildong’s family treats him differently because his mother is a concubine. The author is traditionally identified as Heo Gyun.
 
-In the novel 홍길동전, Gildong’s family treats him differently because his mother is a concubine. The author is traditionally identified as Heo Gyun. [About this tradition](https://library.ltikorea.or.kr/originalworks/103479).
+The ban on calling his father “Father” shows how a social rule reaches into an ordinary family conversation. Later, taking grain to people who need it raises a bigger question: when is it fair to break a rule?
+
+[About this tradition](https://library.ltikorea.or.kr/originalworks/103479)
+{{< /story-context >}}

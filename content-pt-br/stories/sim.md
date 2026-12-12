@@ -37,6 +37,10 @@ A flor de lótus chega ao palácio. Quando suas pétalas se abrem, o rei encontr
 Para encontrá-lo, ela organiza uma grande festa no palácio. Quando o pai dela chega e ouve a voz dela, fica tão surpreso que abre os olhos e consegue enxergar.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A história aparece em romances e no pansori 심청가. Ela costuma levantar a discussão sobre 효, a devoção aos pais.
 
-A história aparece em romances e no pansori 심청가. Ela costuma levantar a discussão sobre 효, a devoção aos pais. [Sobre essa tradição](https://encykorea.aks.ac.kr/Article/E0033945).
+O reencontro dá emoção ao final: o pai de Simcheong reconhece a voz dela antes de conseguir enxergá-la. O conto também abre espaço para conversar sobre o que é justo pedir a um filho em nome da família.
+
+[Sobre esta tradição](https://encykorea.aks.ac.kr/Article/E0033945)
+{{< /story-context >}}

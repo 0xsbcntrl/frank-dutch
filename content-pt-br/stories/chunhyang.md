@@ -36,6 +36,10 @@ No meio do banquete de aniversário de Byeon Hakdo, Mongryong chegou ao escritó
 A sala foi à loucura. Byeon Hakdo perdeu o cargo, e Chunhyang foi solta da prisão. Depois de muita separação, os dois se reencontraram.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A história se passa em Namwon e sobrevive como o romance 춘향전 e o pansori 춘향가. Os inspetores reais secretos também aparecem em outras histórias da dinastia Joseon.
 
-A história se passa em Namwon e sobrevive como o romance 춘향전 e o pansori 춘향가. Os inspetores reais secretos também aparecem em outras histórias da dinastia Joseon. [Sobre essa tradição](https://encykorea.aks.ac.kr/Article/E0058064).
+A insígnia com cavalos permite que Mongryong prove que é um inspetor real. A revelação vira o jogo: o magistrado que achava ter todo o poder agora precisa responder pelo que fez.
+
+[Sobre esta tradição](https://encykorea.aks.ac.kr/Article/E0058064)
+{{< /story-context >}}

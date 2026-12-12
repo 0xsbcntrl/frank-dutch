@@ -32,6 +32,10 @@ Um viajante dispara uma flecha e salva os pintinhos.
 A pega toca o sino. O viajante se salva.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A história ilustra 은혜 갚기, retribuir uma gentileza. Algumas versões terminam com a pega dando a própria vida.
 
-A história ilustra 은혜 갚기, retribuir uma gentileza. Algumas versões terminam com a pega dando a própria vida. [Sobre essa tradição](https://folkency.nfm.go.kr/topic/detail/12297).
+O viajante salva os filhotes antes de saber que também vai precisar de ajuda. Ao tocar o sino, a pega retribui o favor do jeito que pode.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/topic/detail/12297)
+{{< /story-context >}}

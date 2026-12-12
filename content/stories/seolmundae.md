@@ -34,6 +34,10 @@ People called those hills oreum.
 Her biggest pile of earth became Mount Halla.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+In Jeju speech, 할망 means grandmother. One telling links the earth that fell from her skirt to the island’s 오름, or volcanic cones.
 
-In Jeju speech, 할망 means grandmother. One telling links the earth that fell from her skirt to the island’s 오름, or volcanic cones. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/2369).
+Jeju’s real volcanic hills make this a story a reader can look for in the landscape. A small accident, earth falling through a hole in a skirt, explains why the hills in the tale are scattered across the island.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/2369)
+{{< /story-context >}}

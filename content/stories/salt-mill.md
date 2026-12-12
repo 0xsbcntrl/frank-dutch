@@ -32,6 +32,10 @@ The salt kept coming, and the thief did not know how to stop it.
 The boat sank and the mill kept turning at the bottom of the sea.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+A 맷돌 is a stone hand mill. In this traditional explanation for the sea’s saltiness, the millstone is still turning below the water.
 
-A 맷돌 is a stone hand mill. In this traditional explanation for the sea’s saltiness, the millstone is still turning below the water. [About this tradition](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001888964).
+The tale turns a familiar question about the sea into a chain of consequences. The thief rushes to make salt and learns too late that starting a machine and stopping it are two different things.
+
+[About this tradition](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001888964)
+{{< /story-context >}}

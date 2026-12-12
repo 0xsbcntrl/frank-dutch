@@ -32,6 +32,10 @@ Um dia, ele viu o quanto ela sentia falta do céu e devolveu a roupa que tinha e
 Ela pegou seus filhos no colo e subiu ao céu. O lenhador ficou ali por muito tempo.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A veste alada permite que quem a usa viaje entre a terra e o céu. Outras versões acompanham o lenhador depois que a moça parte.
 
-A veste alada permite que quem a usa viaje entre a terra e o céu. Outras versões acompanham o lenhador depois que a moça parte. [Sobre essa tradição](https://folkency.nfm.go.kr/api/file/download/reference/3024#page=5).
+O lenhador, ao esconder a veste, tira da moça a chance de voltar para casa. Quando ela recupera a veste, pode decidir por si mesma para onde ir.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/api/file/download/reference/3024#page=5)
+{{< /story-context >}}

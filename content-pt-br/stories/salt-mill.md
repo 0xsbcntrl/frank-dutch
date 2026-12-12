@@ -32,6 +32,10 @@ O sal continuava saindo, e o ladrão não sabia como parar.
 O barco afundou e a mó continuou girando no fundo do mar.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+맷돌 é um moinho manual de pedra. Neste conto sobre a origem do sal no mar, a mó continua girando no fundo da água.
 
-맷돌 é um moinho manual de pedra. Neste conto sobre a origem do sal no mar, a mó continua girando no fundo da água. [Sobre esta tradição](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001888964).
+O conto transforma uma pergunta sobre o mar numa sequência de consequências. O ladrão se apressa para fazer sal e só percebe tarde demais que ligar o moinho é mais fácil do que pará-lo.
+
+[Sobre esta tradição](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001888964)
+{{< /story-context >}}

@@ -34,6 +34,10 @@ When he sees the iron axe, the woodcutter says, “That’s my axe.”
 The spirit gives him all three axes.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The three axes test whether the woodcutter will claim something that is not his. Versions of this honesty tale are told outside Korea as well.
 
-The three axes test whether the woodcutter will claim something that is not his. Versions of this honesty tale are told outside Korea as well. [About this tradition](https://sejongculturalsociety.org/writing/current/tales/twoaxes.php).
+Gold and silver make the temptation visible. The woodcutter recognizes the worn tool he actually uses, which gives young listeners a clear choice to think through before hearing his answer.
+
+[About this tradition](https://sejongculturalsociety.org/writing/current/tales/twoaxes.php)
+{{< /story-context >}}

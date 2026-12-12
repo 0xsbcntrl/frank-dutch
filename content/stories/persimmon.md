@@ -32,6 +32,10 @@ Just then, a thief climbs onto the tiger’s back.
 “It’s the dried persimmon!” The tiger runs away.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+Hang persimmons up to dry and they become 곶감, a sweet winter food. In this tale a very ordinary snack scares a tiger.
 
-Hang persimmons up to dry and they become 곶감, a sweet winter food. In this tale a very ordinary snack scares a tiger. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/6016).
+The child stops crying for a treat. The tiger hears the same word and imagines a monster. The joke lets children see how two listeners can make sense of the same words in very different ways.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/6016)
+{{< /story-context >}}

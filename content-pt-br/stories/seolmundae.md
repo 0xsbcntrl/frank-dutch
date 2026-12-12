@@ -34,6 +34,10 @@ As pessoas chamavam aquelas colinas de oreum.
 O monte mais alto virou o monte Halla.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Na fala de Jeju, 할망 significa avó. Uma versão liga a terra que caiu da saia dela aos 오름 da ilha, ou cones vulcânicos.
 
-Na fala de Jeju, 할망 significa avó. Uma versão liga a terra que caiu da saia dela aos 오름 da ilha, ou cones vulcânicos. [Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/2369).
+As colinas vulcânicas de Jeju fazem o conto aparecer na paisagem. Na história, a terra que cai por um buraco na saia explica por que os morros ficam espalhados pela ilha.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/2369)
+{{< /story-context >}}

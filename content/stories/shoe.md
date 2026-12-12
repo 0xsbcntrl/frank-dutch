@@ -32,6 +32,10 @@ As she crossed the road she lost one shoe. The local magistrate picked it up.
 At the feast he looked for the shoe’s owner. It fit Kongjwi perfectly.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+This short adaptation ends at the shoe scene. Other tellings continue with a second set of ordeals and Kongjwi’s return to life.
 
-This short adaptation ends at the shoe scene. Other tellings continue with a second set of ordeals and Kongjwi’s return to life. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/5996).
+The lost shoe is the part that may remind readers of Cinderella. The leaking jar and the toad are a memorable episode of Kongjwi’s own story, where a small helper solves a task that looked impossible.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/5996)
+{{< /story-context >}}

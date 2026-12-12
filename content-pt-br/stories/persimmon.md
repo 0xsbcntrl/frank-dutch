@@ -32,6 +32,10 @@ Nesse momento, um ladrão sobe nas costas do tigre.
 “É o caqui seco!” O tigre foge.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Pendure os caquis para secar e eles viram 곶감, uma comida doce de inverno. Nesta história, um lanche bem comum assusta um tigre.
 
-Pendure os caquis para secar e eles viram 곶감, uma comida doce de inverno. Nesta história, um lanche bem comum assusta um tigre. [Sobre essa tradição](https://folkency.nfm.go.kr/en/topic/detail/6016).
+A criança para de chorar por causa de um doce. O tigre ouve a mesma palavra e imagina um monstro. A graça está em ver como a mesma palavra pode soar diferente para cada um.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/6016)
+{{< /story-context >}}

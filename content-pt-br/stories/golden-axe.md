@@ -34,6 +34,10 @@ Quando ele vê o machado de ferro, o lenhador diz: “Esse é o meu machado.”
 O espírito lhe dá os três machados.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Os três machados testam se o lenhador vai reivindicar algo que não é seu. Versões desta história sobre honestidade também são contadas fora da Coreia.
 
-Os três machados testam se o lenhador vai reivindicar algo que não é seu. Versões desta história sobre honestidade também são contadas fora da Coreia. [Sobre esta tradição](https://sejongculturalsociety.org/writing/current/tales/twoaxes.php).
+O ouro e a prata deixam a tentação à vista. O lenhador reconhece a ferramenta que usa no trabalho. Quem ouve pode pensar no que escolheria antes de ouvir a resposta dele.
+
+[Sobre esta tradição](https://sejongculturalsociety.org/writing/current/tales/twoaxes.php)
+{{< /story-context >}}

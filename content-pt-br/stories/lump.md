@@ -32,6 +32,10 @@ Um vizinho também tinha um caroço. Ele queria um tesouro e foi até a casa vaz
 Os duendes irritados colocaram o caroço do primeiro homem nele também. Ele foi para casa com dois caroços.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+도깨비 são seres sobrenaturais da Coreia. O amor pela música e pelas travessuras os torna tão cômicos quanto perturbadores.
 
-도깨비 são seres sobrenaturais da Coreia. O amor pela música e pelas travessuras os torna tão cômicos quanto perturbadores. [Sobre essa tradição](https://folkency.nfm.go.kr/topic/detail/6021).
+O primeiro velho canta para passar o tempo. O vizinho vai atrás de uma recompensa. As duas visitas começam de um jeito parecido e terminam de formas diferentes.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/topic/detail/6021)
+{{< /story-context >}}

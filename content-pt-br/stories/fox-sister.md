@@ -37,6 +37,10 @@ Quando jogou o frasco, a água jorrou e bloqueou o caminho.
 A raposa ficou sem conseguir atravessar, e ele fugiu para longe.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A irmã raposa faz parte de um grupo de contos coreanos sobre raposas que assumem forma humana. Várias versões têm garrafas mágicas que ajudam o irmão a escapar.
 
-A irmã raposa faz parte de um grupo de contos coreanos sobre raposas que assumem forma humana. Várias versões têm garrafas mágicas que ajudam o irmão a escapar. [Sobre essa tradição](https://www.krm.or.kr/krmts/search/detailView.html?category=Report&dbGubun=SD&local_id=10102110&m201_id=10095715).
+O irmão vê algo em que a família se recusa a acreditar. A diferença entre o que ele sabe e o que os outros pensam cria boa parte do suspense, antes mesmo de a raposa persegui-lo.
+
+[Sobre esta tradição](https://www.krm.or.kr/krmts/search/detailView.html?category=Report&dbGubun=SD&local_id=10102110&m201_id=10095715)
+{{< /story-context >}}

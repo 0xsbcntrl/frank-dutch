@@ -32,6 +32,10 @@ O tigre às vezes vem até a casa.
 O tigre ajuda a família.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+A versão mais longa transforma a trapaça do lenhador em uma história sobre lealdade familiar. Algumas versões seguem o tigre e seus filhotes depois que a mãe morre.
 
-A versão mais longa transforma a trapaça do lenhador em uma história sobre lealdade familiar. Algumas versões seguem o tigre e seus filhotes depois que a mãe morre. [Sobre essa tradição](https://folkency.nfm.go.kr/en/topic/detail/6019).
+형님 é uma forma respeitosa de chamar um irmão mais velho. Uma palavra transforma um encontro perigoso numa relação de família, e o tigre leva a sério o papel que ganhou.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/6019)
+{{< /story-context >}}

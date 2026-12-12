@@ -36,6 +36,10 @@ Peixes e tartarugas se juntaram para formar uma ponte.
 Jumong atravessou o rio e fundou um novo reino, Goguryeo.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+O mito de Jumong sobrevive em vários registros históricos e literários. A travessia sobre peixes e tartarugas é um de seus episódios memoráveis.
 
-O mito de Jumong sobrevive em vários registros históricos e literários. A travessia sobre peixes e tartarugas é um de seus episódios memoráveis. [Sobre essa tradição](https://folkency.nfm.go.kr/en/topic/detail/5395).
+Antes de fundar um reino, Jumong precisa atravessar um rio. A ponte de peixes e tartarugas transforma a fuga numa lenda de fundação em que a natureza ajuda o futuro governante.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/5395)
+{{< /story-context >}}

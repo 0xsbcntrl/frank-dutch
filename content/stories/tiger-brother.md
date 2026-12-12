@@ -32,6 +32,10 @@ The tiger sometimes comes to the house.
 The tiger helps the family.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The longer tale turns the woodcutter’s trick into a story about family loyalty. Some versions follow the tiger and its cubs after the mother dies.
 
-The longer tale turns the woodcutter’s trick into a story about family loyalty. Some versions follow the tiger and its cubs after the mother dies. [About this tradition](https://folkency.nfm.go.kr/en/topic/detail/6019).
+형님 is a respectful way to address an older brother. That one word changes a dangerous encounter into a family relationship, and the tiger takes its new role seriously.
+
+[About this tradition](https://folkency.nfm.go.kr/en/topic/detail/6019)
+{{< /story-context >}}

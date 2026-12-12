@@ -34,6 +34,10 @@ Um rato roeu um buraco no chapéu, então ele colocou um remendo vermelho nele.
 As pessoas viram o pano vermelho se movendo e pegaram o ladrão.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Um 도깨비 num conto popular costuma ter um objeto mágico. Aqui, o chapéu esconde quem o usa, mas um pedaço de tecido comum entrega quem está vestindo.
 
-Um 도깨비 num conto popular costuma ter um objeto mágico. Aqui, o chapéu esconde quem o usa, mas um pedaço de tecido comum entrega quem está vestindo. [Sobre essa tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405506&lang=e).
+O remendo vermelho entrega quem está debaixo do chapéu. Quem ouve a história pode adivinhar o que as pessoas no mercado vão ver antes que o homem perceba o problema.
+
+[Sobre esta tradição](https://world.kbs.co.kr/service/contents_view.htm?board_seq=405506&lang=e)
+{{< /story-context >}}

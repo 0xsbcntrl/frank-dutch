@@ -32,6 +32,10 @@ One day he saw how much she missed the sky and gave back the robe he had hidden.
 She took her children in her arms and rose into the sky. The woodcutter stood there for a long while.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The winged robe lets its wearer travel between earth and sky. Different tellings follow the woodcutter after the maiden leaves.
 
-The winged robe lets its wearer travel between earth and sky. Different tellings follow the woodcutter after the maiden leaves. [About this tradition](https://folkency.nfm.go.kr/api/file/download/reference/3024#page=5).
+Hiding the robe controls whether the maiden can go home. That makes the robe a good clue to whose choices matter in the story, and to why getting it back changes everything.
+
+[About this tradition](https://folkency.nfm.go.kr/api/file/download/reference/3024#page=5)
+{{< /story-context >}}

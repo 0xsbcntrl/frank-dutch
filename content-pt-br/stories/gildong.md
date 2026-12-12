@@ -36,6 +36,10 @@ As tropas do governo tentaram capturá-lo, mas ele escapava delas todas as vezes
 Por fim, Gildong deixou Joseon e fundou outro reino.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+No romance 홍길동전, a família trata Gildong de modo diferente porque sua mãe é concubina. A autoria é tradicionalmente atribuída a Heo Gyun.
 
-No romance 홍길동전, a família trata Gildong de modo diferente porque sua mãe é concubina. A autoria é tradicionalmente atribuída a Heo Gyun. [Sobre esta tradição](https://library.ltikorea.or.kr/originalworks/103479).
+A proibição de chamar o pai de “pai” mostra como uma regra social chega a uma conversa comum de família. Mais tarde, ao levar grãos a quem precisa, Gildong levanta uma questão maior: quando é justo desobedecer a uma regra?
+
+[Sobre esta tradição](https://library.ltikorea.or.kr/originalworks/103479)
+{{< /story-context >}}

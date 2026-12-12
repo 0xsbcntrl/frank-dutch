@@ -37,6 +37,10 @@ When he threw the bottle, water poured out and blocked the path.
 While the fox was unable to cross, he ran far away.
 {{< /scene >}}
 
-## From Korean culture
+{{< story-context >}}
+The fox sister belongs to a group of Korean tales about foxes taking human form. Several versions have magical bottles that help the brother escape.
 
-The fox sister belongs to a group of Korean tales about foxes taking human form. Several versions have magical bottles that help the brother escape. [About this tradition](https://www.krm.or.kr/krmts/search/detailView.html?category=Report&dbGubun=SD&local_id=10102110&m201_id=10095715).
+The brother sees something the family refuses to believe. That gap between what he knows and what everyone else thinks creates much of the suspense, even before the fox starts chasing him.
+
+[About this tradition](https://www.krm.or.kr/krmts/search/detailView.html?category=Report&dbGubun=SD&local_id=10102110&m201_id=10095715)
+{{< /story-context >}}

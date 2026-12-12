@@ -176,6 +176,26 @@ class PublishedSite(unittest.TestCase):
             self.assertNotIn("src", frame)
             self.assertIn("sandbox", frame)
 
+    def test_each_story_ends_with_a_localized_context_card_and_source(self):
+        for locale, title in (("", "Behind the story"), ("pt-br", "Por trás da história")):
+            for path in (PUBLIC / locale / "stories").glob("*/index.html"):
+                with self.subTest(story=path):
+                    page = Page(path)
+                    [card] = page.select("section", attr="id", value="behind-the-story")
+                    [heading] = page.select("h2", attr="id", value=card["aria-labelledby"])
+                    self.assertIn(title, path.read_text(encoding="utf-8"))
+                    after_spread = max(i for i, (tag, attrs) in enumerate(page.tags)
+                                       if tag == "section" and attrs.get("class") == "spread")
+                    card_start = page.tags.index(("section", card))
+                    next_nav = next(i for i, (tag, attrs) in enumerate(page.tags)
+                                    if tag == "nav" and attrs.get("class") == "series-nav")
+                    self.assertLess(after_spread, card_start)
+                    self.assertGreater(page.tags.index(("h2", heading)), card_start)
+                    card_content = page.tags[card_start:next_nav]
+                    self.assertGreaterEqual(sum(tag == "p" for tag, _ in card_content), 3)
+                    [source] = [attrs for tag, attrs in card_content if tag == "a" and "data-reference" in attrs]
+                    self.assertTrue(source["data-reference-embed"])
+
     def test_each_story_audio_player_covers_the_complete_passage(self):
         for path in (PUBLIC / "stories").glob("*/index.html"):
             page = Page(path)

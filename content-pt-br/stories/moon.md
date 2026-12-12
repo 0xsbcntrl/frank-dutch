@@ -34,6 +34,10 @@ O tigre pegou uma corda podre e caiu.
 A irmã virou o sol, e o irmão virou a lua.
 {{< /scene >}}
 
-## Da cultura coreana
+{{< story-context  >}}
+Alguns contos trocam qual irmão vira o sol. Na versão usada aqui, é a irmã que vira o sol.
 
-Alguns contos trocam qual irmão vira o sol. Na versão usada aqui, é a irmã que vira o sol. [Sobre essa tradição](https://folkency.nfm.go.kr/en/topic/detail/10333).
+O tigre imita a fala da mãe, mas as crianças percebem os pelos dele. Essa pequena pista convida quem ouve a descobrir o disfarce junto com elas.
+
+[Sobre esta tradição](https://folkency.nfm.go.kr/en/topic/detail/10333)
+{{< /story-context >}}
