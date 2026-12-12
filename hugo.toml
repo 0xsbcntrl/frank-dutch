@@ -5,8 +5,13 @@ title = 'Frank Korean'
 enableRobotsTXT = true
 
 [module]
+  noJSConfigInAssets = true
   [[module.imports]]
     path = 'github.com/imfing/hextra'
+  [[module.mounts]]
+    source = 'static'
+    target = 'assets/frank-korean'
+    files = ['*.mjs', 'site.css', 'audio/index.json', 'audio/examples/index.json', 'word-examples.json', 'pt-br-glosses.json']
 
 [outputs]
   home = ['HTML']

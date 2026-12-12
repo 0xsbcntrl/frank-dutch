@@ -57,6 +57,36 @@ class Page(HTMLParser):
 
 
 class PublishedSite(unittest.TestCase):
+    def test_reader_assets_use_content_fingerprints_in_both_languages(self):
+        for locale in ("", "pt-br"):
+            page = Page(PUBLIC / locale / "lessons/everyday/numbers/index.html")
+            [vocabulary] = page.select("script", attr="id", value="frank-vocabulary")
+            [stylesheet] = [
+                link["href"] for link in page.select("link", attr="rel", value="stylesheet")
+                if link["href"].startswith(BASE + "site.")
+            ]
+            assets = {
+                "vocabulary.mjs": vocabulary["src"],
+                "site.css": stylesheet,
+                "audio/index.json": vocabulary["data-audio-index"],
+                "audio/examples/index.json": vocabulary["data-phrase-audio-index"],
+                "word-examples.json": vocabulary["data-examples"],
+                "pt-br-glosses.json": vocabulary["data-glosses"],
+            }
+            for name, url in assets.items():
+                with self.subTest(asset=name, locale=locale):
+                    self.assertTrue(url.startswith(BASE))
+                    versioned = PUBLIC / url.removeprefix(BASE)
+                    content = versioned.read_bytes()
+                    source = Path(name)
+                    self.assertEqual(versioned.relative_to(PUBLIC), source.with_name(
+                        f"{source.stem}.{sha256(content).hexdigest()}{source.suffix}"
+                    ))
+                    if name == "vocabulary.mjs":
+                        self.assertNotIn(b"from \"./", content)
+                    else:
+                        self.assertEqual(content, (PUBLIC / name).read_bytes())
+
     def test_internal_navigation_and_assets_use_the_project_prefix(self):
         for path in PUBLIC.rglob("index.html"):
             if "/page/" in str(path):

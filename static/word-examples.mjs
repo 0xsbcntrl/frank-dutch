@@ -1,4 +1,6 @@
-const path = new URL('./word-examples.json', import.meta.url);
+import { assetURL } from './asset-url.mjs';
+
+const path = assetURL('examples', './word-examples.json');
 let request;
 
 export function loadWordExamples() {

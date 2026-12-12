@@ -1,6 +1,8 @@
 import { ui } from './ui-language.mjs';
+import { assetURL } from './asset-url.mjs';
 
-const staticAudio = new URL('./audio/', import.meta.url);
+const wordIndex = assetURL('audioIndex', './audio/index.json');
+const phraseIndex = assetURL('phraseAudioIndex', './audio/examples/index.json');
 let audioContext;
 let currentSource;
 let currentRequest;
@@ -19,8 +21,8 @@ export async function readClip(directory, entry, signal, request = fetch) {
   return clip;
 }
 
-function audioIndex(directory) {
-  const url = new URL('index.json', directory).href;
+function audioIndex(indexURL) {
+  const url = indexURL.href;
   if (!indexRequests.has(url)) {
     const pending = fetch(url)
       .then(response => {
@@ -54,16 +56,16 @@ export async function playKorean(text, status, library) {
   const controller = new AbortController();
   const request = { controller, status };
   currentRequest = request;
-  const directory = library === 'examples' ? new URL('./examples/', staticAudio) : staticAudio;
+  const indexURL = library === 'examples' ? phraseIndex : wordIndex;
   const written = text.normalize('NFC').trim().replace(/\s+/gu, ' ');
   try {
     audioContext ??= new AudioContext();
     // Resume while the Listen click still grants playback permission on mobile.
-    const [index] = await Promise.all([audioIndex(directory), audioContext.resume()]);
+    const [index] = await Promise.all([audioIndex(indexURL), audioContext.resume()]);
     const entry = Object.hasOwn(index.clips, written) ? index.clips[written] : undefined;
     if (!entry) throw new Error('No pronunciation clip for this text.');
     const [bucket, offset, length] = entry;
-    const clip = await readClip(directory, [index.packs[bucket], offset, length], controller.signal);
+    const clip = await readClip(indexURL, [index.packs[bucket], offset, length], controller.signal);
     const decoded = await audioContext.decodeAudioData(clip);
     if (controller.signal.aborted) return;
 

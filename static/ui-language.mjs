@@ -1,3 +1,5 @@
+import { assetURL } from './asset-url.mjs';
+
 const portuguese = globalThis.document?.documentElement.lang.toLowerCase() === 'pt-br';
 
 const english = {
@@ -60,7 +62,7 @@ export function localizedGloss(english) {
 
 export async function loadGlosses() {
   if (!portuguese) return;
-  pending ??= fetch(new URL('./pt-br-glosses.json', import.meta.url))
+  pending ??= fetch(assetURL('glosses', './pt-br-glosses.json'))
     .then(response => {
       if (!response.ok) throw new Error('Portuguese translations could not be fetched.');
       return response.json();
