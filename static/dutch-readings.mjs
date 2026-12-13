@@ -4,6 +4,10 @@ export const dutchReadings = {
     "hint": "BOEK. BUIK.",
     "written": "Boek. Buik."
   },
+  "Daar is de trein.": {
+    "hint": "DAAR is de TREIN.",
+    "written": "Daar is de trein."
+  },
   "Daar is de wolf.": {
     "hint": "DAAR is de WOLF.",
     "written": "Daar is de wolf."
@@ -27,6 +31,10 @@ export const dutchReadings = {
   "De supermarkt is om de hoek.": {
     "hint": "De SU-per-markt is om de HOEK.",
     "written": "De supermarkt is om de hoek."
+  },
+  "De trein vertrekt van spoor drie.": {
+    "hint": "De TREIN ver-TREKT van spoor DRIE.",
+    "written": "De trein vertrekt van spoor drie."
   },
   "De tv-gids ligt op tafel.": {
     "hint": "De tv-GIDS ligt op TA-fel.",
@@ -216,9 +224,33 @@ export const dutchReadings = {
     "hint": "Mag ik een KOP-je THEE?",
     "written": "Mag ik een kopje thee?"
   },
+  "Pardon, van welk spoor vertrekt de trein naar Utrecht Centraal?": {
+    "cue": {
+      "en": "Round your lips for the first vowel of Utrecht and listen for the rough ch before the t.",
+      "pt-br": "Arredonde os lábios na primeira vogal de Utrecht e ouça o ch áspero antes do t."
+    },
+    "hint": "par-DON, van welk SPOOR ver-TREKT de TREIN naar U-trecht Cen-TRAAL?",
+    "written": "Pardon, van welk spoor vertrekt de trein naar Utrecht Centraal?"
+  },
   "Pardon, waar is de supermarkt?": {
     "hint": "par-DON, WAAR is de SU-per-markt?",
     "written": "Pardon, waar is de supermarkt?"
+  },
+  "Spoor": {
+    "cue": {
+      "en": "Hold the oo and listen to how the vowel leads into r.",
+      "pt-br": "Sustente o oo e ouça como a vogal passa para o r."
+    },
+    "hint": "SPOOR",
+    "synthesis": {
+      "reason": "Capitalization at the start of the reply does not change pronunciation.",
+      "text": "spoor"
+    },
+    "written": "Spoor"
+  },
+  "Spoor drie.": {
+    "hint": "Spoor DRIE.",
+    "written": "Spoor drie."
   },
   "Tafel. Banaan.": {
     "hint": "TA-fel. ba-NAAN.",
@@ -464,6 +496,14 @@ export const dutchReadings = {
     "hint": "SLEU-tels",
     "written": "sleutels"
   },
+  "spoor": {
+    "cue": {
+      "en": "Hold the oo and listen to how the vowel leads into r.",
+      "pt-br": "Sustente o oo e ouça como a vogal passa para o r."
+    },
+    "hint": "SPOOR",
+    "written": "spoor"
+  },
   "staan": {
     "hint": "STAAN",
     "written": "staan"
@@ -491,6 +531,14 @@ export const dutchReadings = {
   "tien": {
     "hint": "TIEN",
     "written": "tien"
+  },
+  "trein": {
+    "cue": {
+      "en": "Let ei glide from a sound near the e in bet toward ee.",
+      "pt-br": "No ei, deslize de um som perto do é de pé em direção a i."
+    },
+    "hint": "TREIN",
+    "written": "trein"
   },
   "tv-gids": {
     "cue": {

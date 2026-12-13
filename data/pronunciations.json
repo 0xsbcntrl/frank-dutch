@@ -1,4 +1,11 @@
 [
+  {"written":"spoor","hint":"SPOOR","cue":{"en":"Hold the oo and listen to how the vowel leads into r.","pt-br":"Sustente o oo e ouça como a vogal passa para o r."}},
+  {"written":"Spoor","hint":"SPOOR","cue":{"en":"Hold the oo and listen to how the vowel leads into r.","pt-br":"Sustente o oo e ouça como a vogal passa para o r."},"synthesis":{"text":"spoor","reason":"Capitalization at the start of the reply does not change pronunciation."}},
+  {"written":"trein","hint":"TREIN","cue":{"en":"Let ei glide from a sound near the e in bet toward ee.","pt-br":"No ei, deslize de um som perto do é de pé em direção a i."}},
+  {"written":"Pardon, van welk spoor vertrekt de trein naar Utrecht Centraal?","hint":"par-DON, van welk SPOOR ver-TREKT de TREIN naar U-trecht Cen-TRAAL?","cue":{"en":"Round your lips for the first vowel of Utrecht and listen for the rough ch before the t.","pt-br":"Arredonde os lábios na primeira vogal de Utrecht e ouça o ch áspero antes do t."}},
+  {"written":"Spoor drie.","hint":"Spoor DRIE."},
+  {"written":"De trein vertrekt van spoor drie.","hint":"De TREIN ver-TREKT van spoor DRIE."},
+  {"written":"Daar is de trein.","hint":"DAAR is de TREIN."},
   {"written":"sleutel","hint":"SLEU-tel","cue":{"en":"Hold eu steady with rounded lips. Keep the second vowel quick and relaxed.","pt-br":"Sustente o eu com os lábios arredondados, sem deslizar. Faça a segunda vogal breve e relaxada."}},
   {"written":"sleutels","hint":"SLEU-tels","cue":{"en":"Keep the same rounded eu as in sleutel and listen for the final s.","pt-br":"Mantenha o eu arredondado de sleutel e ouça o s final."}},
   {"written":"voordeur","hint":"VOOR-deur","cue":{"en":"Stress voor. Keep the eu in deur rounded, as in sleutel.","pt-br":"Dê destaque a voor. Faça o eu de deur com os lábios arredondados, como em sleutel."}},

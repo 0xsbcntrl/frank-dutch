@@ -13,9 +13,11 @@ from test_fd_07_audio import BUNDLE as PILOT_AUDIO, audio, collection_catalog, f
 from test_site import Page
 
 FD12_AUDIO = ROOT / "fixtures/fd-12/audio"
-BUNDLE = ROOT / "fixtures/fd-13/audio"
+FD13_AUDIO = ROOT / "fixtures/fd-13/audio"
+BUNDLE = ROOT / "fixtures/fd-14/audio"
 EVERYDAY_EXPANSION = ("pronunciation/sounds-in-words", "everyday/greetings", "everyday/numbers-and-orders")
 PLACES_EXPANSION = ("places/_index", "places/home", "places/neighborhood")
+TRAVEL_EXPANSION = ("travel/_index", "travel/train-platform")
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -51,7 +53,8 @@ class DutchExpansion(unittest.TestCase):
                              "--source", str(ROOT / "fixtures/fd-03/content"), "--output", str(localized),
                              "--translations", str(ROOT / "data/pt-br-translations.json"),
                              "--references", str(ROOT / "data/references.yaml"), "--catalog", str(catalog), cwd=work)
-            for path in [Path("pt-br/lessons") / f"{lesson}.md" for lesson in EVERYDAY_EXPANSION + PLACES_EXPANSION]:
+            for lesson in EVERYDAY_EXPANSION + PLACES_EXPANSION + TRAVEL_EXPANSION:
+                path = Path("pt-br/lessons") / f"{lesson}.md"
                 self.assertEqual((work / path).read_bytes(),
                                  (ROOT / "fixtures/fd-03/content-pt-br" / path.relative_to("pt-br")).read_bytes(), path)
             for path in ("static/pt-br-glosses.json", "data/pt-br-copy.json"):
@@ -60,9 +63,11 @@ class DutchExpansion(unittest.TestCase):
             print(self.run_checked(sys.executable, "scripts/build-pronunciations.py", "--site", str(work / "out"), "--check"))
             pilot = audio["load"](PILOT_AUDIO / "manifest.json")["clips"]
             fd12 = audio["load"](FD12_AUDIO / "manifest.json")["clips"]
+            fd13 = audio["load"](FD13_AUDIO / "manifest.json")["clips"]
             expanded = audio["load"](BUNDLE / "manifest.json")["clips"]
             self.assertEqual({key: fd12[key] for key in pilot}, pilot)
-            self.assertEqual({key: expanded[key] for key in fd12}, fd12)
+            self.assertEqual({key: fd13[key] for key in fd12}, fd12)
+            self.assertEqual({key: expanded[key] for key in fd13}, fd13)
             if ffmpeg_path():
                 print(self.run_checked(sys.executable, "scripts/generate-audio.py", "--site", str(work / "out"),
                                        "--check", "--output", str(BUNDLE)))
@@ -77,16 +82,20 @@ class DutchExpansion(unittest.TestCase):
                     index = Page(preview / locale / "lessons/index.html")
                     lessons = preview / locale / "lessons"
                     self.assertEqual((lessons / "places/index.html").exists(), drafts)
-                    for lesson in EVERYDAY_EXPANSION + PLACES_EXPANSION[1:]:
+                    self.assertEqual((lessons / "travel/index.html").exists(), drafts)
+                    for lesson in EVERYDAY_EXPANSION + PLACES_EXPANSION[1:] + TRAVEL_EXPANSION[1:]:
                         self.assertEqual((lessons / lesson / "index.html").exists(), drafts)
                         href = f"/frank-dutch/{locale}lessons/{lesson}/"
                         self.assertEqual(bool(index.select("a", attr="href", value=href)), drafts, href)
-                    for deferred in ("everyday/animals", "everyday/colors", "everyday/directions", "travel"):
+                    for deferred in ("everyday/animals", "everyday/colors", "everyday/directions",
+                                     "travel/airport", "travel/metro", "travel/practice"):
                         self.assertFalse((lessons / deferred / "index.html").exists())
                     if drafts:
                         self.assertEqual({p.parent.name for p in (lessons / "places").glob("*/index.html")},
                                          {"home", "neighborhood"})
-                        for lesson in PLACES_EXPANSION[1:]:
+                        self.assertEqual({p.parent.name for p in (lessons / "travel").glob("*/index.html")},
+                                         {"train-platform"})
+                        for lesson in PLACES_EXPANSION[1:] + TRAVEL_EXPANSION[1:]:
                             page = Page(lessons / lesson / "index.html")
                             self.assertFalse(page.select("figure", attr="class", value="lesson-banner"))
 
@@ -100,7 +109,7 @@ class DutchExpansion(unittest.TestCase):
                 thread = Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 try:
-                    for suite in ("fd-12", "fd-13"):
+                    for suite in ("fd-12", "fd-13", "fd-14"):
                         with self.subTest(suite=suite):
                             print(self.run_checked("node", str(ROOT / f"tests/{suite}-preview.cjs"),
                                                    f"http://127.0.0.1:{server.server_port}/frank-dutch/"))

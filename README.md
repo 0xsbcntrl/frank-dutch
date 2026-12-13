@@ -1,6 +1,6 @@
 # Frank Dutch
 
-Run the bilingual Dutch pilot with `hugo server --environment pilot --baseURL http://localhost:1313/frank-dutch/`. Start at `/frank-dutch/` or `/frank-dutch/pt-br/`. See [FD-10](docs/adr/0001-migracao-para-holandes.fd-10.md) for what’s in the preview and how to verify it. Add `--buildDrafts` to preview the [FD-12 lessons](docs/adr/0001-migracao-para-holandes.fd-12.md) on pronunciation, greetings, numbers and café orders, and the [FD-13 lessons](docs/adr/0001-migracao-para-holandes.fd-13.md) on home and neighborhood conversations. The public deployment still uses the Korean corpus described below.
+Run the bilingual Dutch pilot with `hugo server --environment pilot --baseURL http://localhost:1313/frank-dutch/`. Start at `/frank-dutch/` or `/frank-dutch/pt-br/`. See [FD-10](docs/adr/0001-migracao-para-holandes.fd-10.md) for what’s in the preview and how to verify it. Add `--buildDrafts` to preview the lessons on [pronunciation, greetings, numbers and café orders](docs/adr/0001-migracao-para-holandes.fd-12.md), [home and neighborhood conversations](docs/adr/0001-migracao-para-holandes.fd-13.md), and [finding your train platform](docs/adr/0001-migracao-para-holandes.fd-14.md). The public deployment still uses the Korean corpus described below.
 
 ## Frank Korean (legacy)
 

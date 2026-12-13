@@ -70,10 +70,22 @@
       ["De sleutel ligt op tafel.", "The key is on the table.", "sleutel", "A chave está em cima da mesa."]
     ]
   },
+  "spoor": {
+    "platform": [
+      ["Spoor drie.", "Platform three.", "Spoor", "Plataforma três."],
+      ["De trein vertrekt van spoor drie.", "The train leaves from platform three.", "spoor", "O trem sai da plataforma três."]
+    ]
+  },
   "supermarkt": {
     "supermarket": [
       ["Pardon, waar is de supermarkt?", "Excuse me, where’s the supermarket?", "supermarkt", "Com licença, onde fica o supermercado?"],
       ["De supermarkt is om de hoek.", "The supermarket is around the corner.", "supermarkt", "O supermercado fica logo ali, depois da esquina."]
+    ]
+  },
+  "trein": {
+    "train": [
+      ["Pardon, van welk spoor vertrekt de trein naar Utrecht Centraal?", "Excuse me, which platform does the train to Utrecht Centraal leave from?", "trein", "Com licença, de qual plataforma sai o trem para Utrecht Centraal?"],
+      ["Daar is de trein.", "There’s the train.", "trein", "Olha lá o trem."]
     ]
   },
   "tv-gids": {

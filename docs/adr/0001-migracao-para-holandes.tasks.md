@@ -94,9 +94,10 @@ Cada tarefa abaixo é executada **por lote aprovado** em FD-01 (ou revisão expr
   - **Aceite:** apenas slugs temáticos ainda válidos são reaproveitados; sequência, prática e navegação entre grupos refletem o escopo do lote. Revisar ou substituir banners, alt e derivações EN/pt-BR no mesmo PR. Anexar evidência de ao menos um diálogo/frase e seu recall com áudio.
   - **Entrega:** [lições, diálogos, recalls e verificação do preview](0001-migracao-para-holandes.fd-13.md).
 
-- [ ] **FD-14 — Ensinar uma situação de transporte em holandês.** Depende de FD-11 e dos pré-requisitos curriculares registrados em FD-01. Reusa `lessons/travel/`, diálogos, áudio de frase e recall.
+- [x] **FD-14 — Ensinar uma situação de transporte em holandês.** Depende de FD-11 e dos pré-requisitos curriculares registrados em FD-01. Reusa `lessons/travel/`, diálogos, áudio de frase e recall.
   - **Aceite:** aeroportos, metrô, trem ou outros temas entram só conforme o escopo. A lição resolve uma ação reconhecível (por exemplo, entender o destino ou pedir a plataforma), com termos, placas e diálogo coerentes com o local. O slug descreve o tema; se trocar, atualizar links, pt-BR gerado e inventário de URLs.
   - **Aceite:** revisar por escuta os nomes, horários, números e abreviações publicados, incluindo a frase completa. O recall usa a situação ensinada e a prática está conectada à navegação. Anexar comparação entre o texto, o clipe e o sentido nas duas interfaces.
+  - **Entrega:** [lição, inventário de URLs, comparação dos clipes e verificação do preview](0001-migracao-para-holandes.fd-14.md).
 
 - [ ] **FD-15 — Ampliar a biblioteca com contos que a trilha sustenta.** Depende de FD-11 e do lote que ensina o vocabulário usado como pré-requisito. Reusa biblioteca, cartões, diálogos e contrato de dois spreads; cria as adaptações, imagens e narrações aprovadas.
   - **Contos aprovados para depois do piloto:**

@@ -183,6 +183,22 @@
         "A chave está em cima da mesa."
       ]
     ],
+    "spoor": [
+      [
+        "Spoor drie.",
+        "Platform three.",
+        "Spoor",
+        "site",
+        "Plataforma três."
+      ],
+      [
+        "De trein vertrekt van spoor drie.",
+        "The train leaves from platform three.",
+        "spoor",
+        "site",
+        "O trem sai da plataforma três."
+      ]
+    ],
     "supermarkt": [
       [
         "Pardon, waar is de supermarkt?",
@@ -197,6 +213,22 @@
         "supermarkt",
         "site",
         "O supermercado fica logo ali, depois da esquina."
+      ]
+    ],
+    "trein": [
+      [
+        "Pardon, van welk spoor vertrekt de trein naar Utrecht Centraal?",
+        "Excuse me, which platform does the train to Utrecht Centraal leave from?",
+        "trein",
+        "site",
+        "Com licença, de qual plataforma sai o trem para Utrecht Centraal?"
+      ],
+      [
+        "Daar is de trein.",
+        "There’s the train.",
+        "trein",
+        "site",
+        "Olha lá o trem."
       ]
     ],
     "tv-gids": [
@@ -562,6 +594,29 @@
         ]
       }
     ],
+    "spoor": [
+      {
+        "match": [
+          "platform"
+        ],
+        "examples": [
+          [
+            "Spoor drie.",
+            "Platform three.",
+            "Spoor",
+            "site",
+            "Plataforma três."
+          ],
+          [
+            "De trein vertrekt van spoor drie.",
+            "The train leaves from platform three.",
+            "spoor",
+            "site",
+            "O trem sai da plataforma três."
+          ]
+        ]
+      }
+    ],
     "supermarkt": [
       {
         "match": [
@@ -581,6 +636,29 @@
             "supermarkt",
             "site",
             "O supermercado fica logo ali, depois da esquina."
+          ]
+        ]
+      }
+    ],
+    "trein": [
+      {
+        "match": [
+          "train"
+        ],
+        "examples": [
+          [
+            "Pardon, van welk spoor vertrekt de trein naar Utrecht Centraal?",
+            "Excuse me, which platform does the train to Utrecht Centraal leave from?",
+            "trein",
+            "site",
+            "Com licença, de qual plataforma sai o trem para Utrecht Centraal?"
+          ],
+          [
+            "Daar is de trein.",
+            "There’s the train.",
+            "trein",
+            "site",
+            "Olha lá o trem."
           ]
         ]
       }

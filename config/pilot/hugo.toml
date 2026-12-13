@@ -33,7 +33,7 @@ ignoreFiles = ['(^|/)scene-fixture\.md$']
     source = 'fixtures/fd-08/audio/passages'
     target = 'static/audio/passages'
   [[module.mounts]]
-    source = 'fixtures/fd-13/audio'
+    source = 'fixtures/fd-14/audio'
     target = 'static/audio'
     files = ['*.bin', 'examples/*.bin']
   [[module.mounts]]
@@ -41,6 +41,6 @@ ignoreFiles = ['(^|/)scene-fixture\.md$']
     target = 'assets/frank-study'
     files = ['*.mjs', 'site.css', 'word-examples.json', 'pt-br-glosses.json']
   [[module.mounts]]
-    source = 'fixtures/fd-13/audio'
+    source = 'fixtures/fd-14/audio'
     target = 'assets/frank-study/audio'
     files = ['index.json', 'examples/index.json']

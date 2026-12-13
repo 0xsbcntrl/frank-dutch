@@ -13,6 +13,8 @@ O popup de `sleutels` toca a forma clicada, mostra `SLEU-tels` e mantém `sleute
 
 ## Reproduzir a validação
 
+Os totais abaixo registram o fim da FD-13. A mesma suíte agora inclui a [FD-14](0001-migracao-para-holandes.fd-14.md) e verifica que o bundle mais recente preserva os clipes deste lote.
+
 Na raiz do projeto, use Hugo 0.170.1, Node 22 e uma venv com os requisitos de FD-02 e pt-BR:
 
 ```sh
