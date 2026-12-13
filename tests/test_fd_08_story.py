@@ -9,7 +9,7 @@ import unittest
 
 from test_fd_03_collection import ROOT, build, stage, word_keys
 from test_fd_05_pt_br import REFERENCE
-from test_fd_07_audio import BUNDLE, audio, ffmpeg_path, stage_preview
+from test_fd_07_audio import BUNDLE, audio, collection_catalog, ffmpeg_path, stage_preview
 from test_site import Page
 
 STORY = Path("stories/drie-biggetjes")
@@ -123,7 +123,7 @@ class DutchStory(unittest.TestCase):
             stage(work, "fixtures", "config", "data")
             result = build(work, "collection")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            plan = audio["clip_plan"](work / "out", ROOT / "static/word-examples.json", ROOT / "data/pronunciations.json")
+            plan = audio["clip_plan"](work / "out", collection_catalog(work), ROOT / "data/pronunciations.json")
             self.assertEqual(plan["words"]["Eén"], plan["words"]["één"])
             self.assertEqual(plan["words"]["biggetjes"], "biggetjes")
             self.assertEqual(audio["verify_bundle"](BUNDLE, plan, ffmpeg), 43)

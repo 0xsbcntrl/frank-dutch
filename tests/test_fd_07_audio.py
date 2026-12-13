@@ -24,6 +24,14 @@ def ffmpeg_path():
         return shutil.which("ffmpeg")
 
 
+def collection_catalog(work):
+    catalog = work / "catalog.json"
+    subprocess.run([sys.executable, str(ROOT / "scripts/build-word-examples.py"),
+                    "--site", str(work / "out"), "--output", str(catalog)],
+                   cwd=ROOT, check=True, capture_output=True, timeout=30)
+    return catalog
+
+
 class DutchAudio(unittest.TestCase):
     def test_collection_drives_exact_coverage_and_pack_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -41,7 +49,9 @@ class DutchAudio(unittest.TestCase):
                 "text": "dat wil zeggen", "reason": "Test an explicit editorial exception",
             }
             authored.write_text(audio["dump"](rows), encoding="utf-8")
-            plan = audio["clip_plan"](work / "out", ROOT / "static/word-examples.json", authored)
+            # Verify the historical bundle against the original (non-draft) collection.
+            catalog = collection_catalog(work)
+            plan = audio["clip_plan"](work / "out", catalog, authored)
             self.assertEqual(plan["words"]["d.w.z."], "dat wil zeggen")
             self.assertEqual(plan["words"]["één"], "1.")
             self.assertNotIn("e\u0301e\u0301n", plan["words"])
@@ -54,7 +64,7 @@ class DutchAudio(unittest.TestCase):
             ffmpeg = ffmpeg_path()
             if not ffmpeg:
                 self.skipTest("Install the FD-02 dependencies or FFmpeg for clip validation")
-            original_plan = audio["clip_plan"](work / "out", ROOT / "static/word-examples.json", ROOT / "data/pronunciations.json")
+            original_plan = audio["clip_plan"](work / "out", catalog, ROOT / "data/pronunciations.json")
             self.assertEqual(audio["verify_bundle"](BUNDLE, original_plan, ffmpeg), sum(map(len, original_plan.values())))
             recordings = audio["approved_clips"]()
             manifest = audio["load"](BUNDLE / "manifest.json")

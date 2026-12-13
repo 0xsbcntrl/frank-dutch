@@ -25,7 +25,7 @@ class DutchWordExamples(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp)
             stage(source, "config", "fixtures")
-            result = build(source, "collection")
+            result = build(source, "collection", "--buildDrafts")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             out = source / "out"
             file = source / "word-examples.json"

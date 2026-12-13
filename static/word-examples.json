@@ -80,6 +80,45 @@
         "Vejo três casas."
       ]
     ],
+    "koffie": [
+      [
+        "De koffie is klaar.",
+        "The coffee is ready.",
+        "koffie",
+        "site",
+        "O café está pronto."
+      ],
+      [
+        "Twee koffie, alstublieft.",
+        "Two coffees, please.",
+        "koffie",
+        "site",
+        "Dois cafés, por favor."
+      ]
+    ],
+    "kopje": [
+      [
+        "Het kopje is leeg.",
+        "The cup is empty.",
+        "kopje",
+        "site",
+        "A xícara está vazia."
+      ],
+      [
+        "Mag ik een kopje thee?",
+        "May I have a cup of tea?",
+        "kopje",
+        "site",
+        "Pode me trazer uma xícara de chá?"
+      ],
+      [
+        "Twee kopjes thee, alstublieft.",
+        "Two cups of tea, please.",
+        "kopjes",
+        "site",
+        "Duas xícaras de chá, por favor."
+      ]
+    ],
     "omblazen": [
       [
         "De wolf blaast twee huizen om.",
@@ -310,6 +349,59 @@
             "huizen",
             "site",
             "Vejo três casas."
+          ]
+        ]
+      }
+    ],
+    "koffie": [
+      {
+        "match": [
+          "coffee"
+        ],
+        "examples": [
+          [
+            "De koffie is klaar.",
+            "The coffee is ready.",
+            "koffie",
+            "site",
+            "O café está pronto."
+          ],
+          [
+            "Twee koffie, alstublieft.",
+            "Two coffees, please.",
+            "koffie",
+            "site",
+            "Dois cafés, por favor."
+          ]
+        ]
+      }
+    ],
+    "kopje": [
+      {
+        "match": [
+          "cup"
+        ],
+        "examples": [
+          [
+            "Het kopje is leeg.",
+            "The cup is empty.",
+            "kopje",
+            "site",
+            "A xícara está vazia."
+          ],
+          [
+            "Mag ik een kopje thee?",
+            "May I have a cup of tea?",
+            "kopje",
+            "site",
+            "Pode me trazer uma xícara de chá?"
+          ],
+          [
+            "Twee kopjes thee, alstublieft.",
+            "Two cups of tea, please.",
+            "kopjes",
+            "site",
+            "Duas xícaras de chá, por favor."
           ]
         ]
       }

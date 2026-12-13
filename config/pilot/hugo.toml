@@ -30,14 +30,17 @@ ignoreFiles = ['(^|/)scene-fixture\.md$']
     target = 'static'
     files = ['art/drie-biggetjes-*.svg', 'art/dutch-reader.svg', 'dutch-mark.svg']
   [[module.mounts]]
-    source = 'fixtures/fd-08/audio'
+    source = 'fixtures/fd-08/audio/passages'
+    target = 'static/audio/passages'
+  [[module.mounts]]
+    source = 'fixtures/fd-12/audio'
     target = 'static/audio'
-    files = ['*.bin', 'examples/*.bin', 'passages/*.mp3']
+    files = ['*.bin', 'examples/*.bin']
   [[module.mounts]]
     source = 'static'
     target = 'assets/frank-study'
     files = ['*.mjs', 'site.css', 'word-examples.json', 'pt-br-glosses.json']
   [[module.mounts]]
-    source = 'fixtures/fd-08/audio'
+    source = 'fixtures/fd-12/audio'
     target = 'assets/frank-study/audio'
     files = ['index.json', 'examples/index.json']

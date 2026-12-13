@@ -84,9 +84,10 @@
 
 Cada tarefa abaixo é executada **por lote aprovado** em FD-01 (ou revisão expressa do escopo); separar em PRs se houver mais de uma lição ou conto. Nenhum lote está pronto com texto EN sozinho: a inclusão precisa regenerar traduções, catálogo, dicas e áudio afetados. Os arquivos derivados devem vir juntos no PR do lote.
 
-- [ ] **FD-12 — Completar os sons e o holandês do dia a dia do escopo inicial.** Depende de FD-11. Reusa páginas, swatches, bússola, práticas e navegação das trilhas; modifica conteúdo, `compass.html` e glosas do que for publicado.
+- [x] **FD-12 — Completar os sons e o holandês do dia a dia do escopo inicial.** Depende de FD-11. Reusa páginas, swatches, bússola, práticas e navegação das trilhas; modifica conteúdo, `compass.html` e glosas do que for publicado.
   - **Aceite:** os contrastes de leitura/escuta escolhidos têm atividades e pares audíveis; cada lição do dia a dia ensina usos frequentes em frases naturais (`de`/`het`/`een`, plural, `je`/`u`, números/pedidos ou outros temas aprovados). Se cores/direções estiverem no lote, swatches e bússola produzem botões holandeses anotados com glosas pt-BR e áudio, sem conteúdo fixo coreano.
   - **Aceite:** seções publicadas terminam com práticas de recall que correspondem aos objetivos, em vez de uma quantidade herdada de cartões. Ordem e navegação levam à prática e à próxima lição publicada. Anexar a matriz tema → lição → prática e a saída limpa das validações de tradução/áudio/catálogo.
+  - **Entrega:** [matriz das lições, preview e validações](0001-migracao-para-holandes.fd-12.md).
 
 - [ ] **FD-13 — Ensinar situações reais em casa, no bairro e em outros lugares aprovados.** Depende de FD-11; depende de FD-12 se a lição usar conteúdo novo daquele lote como pré-requisito. Reusa `lessons/places/`, exemplos e recall.
   - **Aceite:** cada lição aprovada permite responder a uma situação concreta, com vocabulário de lugar, frases e usos de artigo/preposição/composto/verbo separável quando pertinentes. O lema é explicado na forma em que aparece e os exemplos do popup mantêm o sentido usado na situação.

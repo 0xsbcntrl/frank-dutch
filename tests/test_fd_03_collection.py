@@ -35,9 +35,9 @@ def stage(target, *directories):
         shutil.copyfile(ROOT / "data/passage_audio.json", target / "data/passage_audio.json")
 
 
-def build(source, environment):
+def build(source, environment, *options):
     return subprocess.run(
-        ["hugo", "--environment", environment, "--panicOnWarning", "--destination", "out"],
+        ["hugo", "--environment", environment, "--panicOnWarning", "--destination", "out", *options],
         cwd=source, capture_output=True, text=True, timeout=120,
     )
 

@@ -33,6 +33,19 @@
       ["Ik zie drie huizen.", "I see three houses.", "huizen", "Vejo três casas."]
     ]
   },
+  "koffie": {
+    "coffee": [
+      ["De koffie is klaar.", "The coffee is ready.", "koffie", "O café está pronto."],
+      ["Twee koffie, alstublieft.", "Two coffees, please.", "koffie", "Dois cafés, por favor."]
+    ]
+  },
+  "kopje": {
+    "cup": [
+      ["Het kopje is leeg.", "The cup is empty.", "kopje", "A xícara está vazia."],
+      ["Mag ik een kopje thee?", "May I have a cup of tea?", "kopje", "Pode me trazer uma xícara de chá?"],
+      ["Twee kopjes thee, alstublieft.", "Two cups of tea, please.", "kopjes", "Duas xícaras de chá, por favor."]
+    ]
+  },
   "omblazen": {
     "blow down": [
       ["De wolf blaast twee huizen om.", "The wolf blows down two houses.", "blaast", "O lobo derruba duas casas com um sopro."],

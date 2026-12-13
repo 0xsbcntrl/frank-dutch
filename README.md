@@ -1,6 +1,6 @@
 # Frank Dutch
 
-Run the bilingual Dutch pilot with `hugo server --environment pilot --baseURL http://localhost:1313/frank-dutch/`. Start at `/frank-dutch/` or `/frank-dutch/pt-br/`. See [FD-10](docs/adr/0001-migracao-para-holandes.fd-10.md) for what’s in the preview and how to verify it. The public deployment still uses the Korean corpus described below.
+Run the bilingual Dutch pilot with `hugo server --environment pilot --baseURL http://localhost:1313/frank-dutch/`. Start at `/frank-dutch/` or `/frank-dutch/pt-br/`. See [FD-10](docs/adr/0001-migracao-para-holandes.fd-10.md) for what’s in the preview and how to verify it. Add `--buildDrafts` to preview the [FD-12 lessons](docs/adr/0001-migracao-para-holandes.fd-12.md) on pronunciation, greetings, numbers and café orders. The public deployment still uses the Korean corpus described below.
 
 ## Frank Korean (legacy)
 
@@ -60,7 +60,7 @@ hugo --minify --cleanDestinationDir
 
 Use `--passages-only` after editing narration. To regenerate audio for example phrases in lessons and popups, use `--examples-only`.
 
-To rebuild the Dutch popup catalog from the collection build, follow [FD-04](docs/adr/0001-migracao-para-holandes.fd-04.md). It uses the Dutch examples and translations in `data/word-examples.json`; no dictionary download is needed.
+To rebuild the full checked-in Dutch popup catalog, build the collection with `--buildDrafts` and follow [FD-04](docs/adr/0001-migracao-para-holandes.fd-04.md). It uses the Dutch examples and translations in `data/word-examples.json`; no dictionary download is needed.
 
 </details>
 

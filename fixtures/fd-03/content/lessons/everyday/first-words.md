@@ -1,7 +1,8 @@
 ---
 title: First words
 collection_only: true
-sequence: 2
+sequence: 3
+weight: 1
 ---
 
 Start with {{< w "huis" "house" >}}. Tap {{< w "huizen" "house" "huis" >}} for the plural.
