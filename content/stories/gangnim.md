@@ -1,6 +1,6 @@
 ---
 title: "Gangnim, Messenger of the Underworld"
-korean: "강림도령"
+study_title: "강림도령"
 description: "A messenger is sent to bring the king of the dead back with him."
 age: "Ages 13–14"
 level: "Reading classics"

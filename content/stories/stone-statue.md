@@ -1,6 +1,6 @@
 ---
 title: "The Trial of the Stone Statue"
-korean: "석상 재판"
+study_title: "석상 재판"
 description: "A magistrate puts a stone statue on trial to find a thief."
 age: "Ages 8–9"
 level: "Growing readers"

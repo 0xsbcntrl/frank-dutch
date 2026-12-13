@@ -1,6 +1,6 @@
 ---
 title: "Chunhyang and the royal inspector"
-korean: "춘향전"
+study_title: "춘향전"
 description: "In Namwon, Chunhyang stands up to a governor who abuses his power."
 age: "Ages 12+"
 level: "Longer tales"

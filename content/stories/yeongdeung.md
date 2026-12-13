@@ -1,6 +1,6 @@
 ---
 title: "Grandmother Yeongdeung"
-korean: "영등할망"
+study_title: "영등할망"
 description: "A wind goddess scatters seeds over Jeju and the sea."
 age: "Ages 9–10"
 level: "Growing readers"

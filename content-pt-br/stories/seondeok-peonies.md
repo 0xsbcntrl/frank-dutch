@@ -1,6 +1,6 @@
 ---
 title: "A rainha Seondeok e as peônias"
-korean: "선덕여왕과 모란꽃"
+study_title: "선덕여왕과 모란꽃"
 description: "Uma princesa percebe que falta algo numa pintura."
 age: "De 6 a 7 anos"
 level: "First stories"

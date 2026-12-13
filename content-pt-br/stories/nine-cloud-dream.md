@@ -1,6 +1,6 @@
 ---
 title: "O sonho das nove nuvens"
-korean: "구운몽"
+study_title: "구운몽"
 description: "Um monge jovem vive outra vida em sonho."
 age: "A partir de 14 anos"
 level: "Reading classics"

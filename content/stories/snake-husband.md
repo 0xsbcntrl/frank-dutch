@@ -1,6 +1,6 @@
 ---
 title: "The Snake Husband"
-korean: "구렁덩덩 신선비"
+study_title: "구렁덩덩 신선비"
 description: "A woman follows her husband into the heavens."
 age: "Ages 13–14"
 level: "Reading classics"

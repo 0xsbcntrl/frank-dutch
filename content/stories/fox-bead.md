@@ -1,6 +1,6 @@
 ---
 title: "The Fox Bead"
-korean: "여우구슬"
+study_title: "여우구슬"
 description: "A student finds out what a fox’s bead can do."
 age: "Ages 12+"
 level: "Longer tales"

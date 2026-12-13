@@ -1,6 +1,6 @@
 ---
 title: "Oneuri’s Journey"
-korean: "오늘이"
+study_title: "오늘이"
 description: "A girl looks for her parents where the four seasons meet."
 age: "Ages 11–12"
 level: "Longer tales"

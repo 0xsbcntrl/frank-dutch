@@ -1,6 +1,6 @@
 ---
 title: "The Tale of Lady Park"
-korean: "박씨전"
+study_title: "박씨전"
 description: "Lady Park leads her neighbors through an invasion."
 age: "Ages 13–14"
 level: "Reading classics"

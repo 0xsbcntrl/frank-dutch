@@ -1,6 +1,6 @@
 ---
 title: "Three-Year Hill"
-korean: "삼년고개"
+study_title: "삼년고개"
 description: "One fall on a hill starts a very strange counting lesson."
 age: "Ages 5–6"
 level: "First stories"

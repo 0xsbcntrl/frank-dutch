@@ -1,6 +1,6 @@
 ---
 title: "Kim Alji and the Golden Chest"
-korean: "김알지 신화"
+study_title: "김알지 신화"
 description: "A rooster’s crow leads to a golden chest in the woods."
 age: "Ages 9–10"
 level: "Growing readers"

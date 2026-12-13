@@ -1,6 +1,6 @@
 ---
 title: "O cachorro, o gato e a esfera mágica"
-korean: "개와 고양이의 구슬 다툼"
+study_title: "개와 고양이의 구슬 다툼"
 description: "Um cachorro e um gato procuram uma bolinha mágica que sumiu."
 age: "De 8 a 9 anos"
 level: "Growing readers"

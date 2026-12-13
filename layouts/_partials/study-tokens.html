@@ -1,0 +1,22 @@
+{{- $tokens := slice -}}
+{{- range split . "|" -}}
+  {{- $encoded := strings.TrimSpace . -}}
+  {{- $parts := apply (split $encoded "~") "strings.TrimSpace" "." -}}
+  {{- $end := sub (len $parts) 1 -}}
+  {{- if or (not $encoded) (gt $end 3) -}}
+    {{ errorf "Invalid study token %q: use text, surface~gloss, surface~lemma~gloss or surface~lemma~gloss~english" $encoded }}
+  {{- else if not $end -}}
+    {{- $tokens = $tokens | append (dict "surface" $encoded "plain" true) -}}
+  {{- else -}}
+    {{- $surface := index $parts 0 -}}
+    {{- $focus := hasPrefix $surface "*" -}}
+    {{- $lemma := "" -}}
+    {{- if ge $end 2 }}{{ $lemma = index $parts 1 }}{{ end -}}
+    {{- $gloss := index $parts $end -}}
+    {{- $english := "" -}}
+    {{- if eq $end 3 }}{{ $english = $gloss }}{{ $gloss = index $parts 2 }}{{ end -}}
+    {{- if and (eq $end 3) (not $english) -}}{{ errorf "Missing English gloss key in study token %q" $encoded }}{{- end -}}
+    {{- $tokens = $tokens | append (dict "surface" (strings.TrimPrefix "*" $surface | strings.TrimSpace) "lemma" $lemma "gloss" $gloss "english" $english "focus" $focus) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $tokens -}}

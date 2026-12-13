@@ -1,6 +1,6 @@
 ---
 title: "The fox sister"
-korean: "여우 누이"
+study_title: "여우 누이"
 description: "A brother discovers why the animals are vanishing at night."
 age: "Ages 11–12"
 level: "Longer tales"

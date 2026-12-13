@@ -1,6 +1,6 @@
 ---
 title: "Jeon Uchi e a pintura encantada"
-korean: "전우치전"
+study_title: "전우치전"
 description: "Um mago da dinastia Joseon surge em um redemoinho de nuvens diante de um oficial atônito."
 age: "13–14 anos"
 level: "Reading classics"

@@ -1,6 +1,6 @@
 ---
 title: "Jacheongbi, the Farming Goddess"
-korean: "자청비"
+study_title: "자청비"
 description: "Jacheongbi brings seeds back from the heavens."
 age: "Ages 11–12"
 level: "Longer tales"

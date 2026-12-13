@@ -1,6 +1,6 @@
 ---
 title: "The Amazing Jar"
-korean: "요술 항아리"
+study_title: "요술 항아리"
 description: "A farmer finds a magic jar in his field."
 age: "Ages 6–7"
 level: "First stories"

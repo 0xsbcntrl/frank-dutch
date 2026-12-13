@@ -1,6 +1,6 @@
 ---
 title: "Como a avó Seolmundae criou Jeju"
-korean: "설문대할망"
+study_title: "설문대할망"
 description: "A terra escapa da saia de uma mulher gigante e muda o formato de Jeju."
 age: "De 10 a 11 anos"
 level: "Longer tales"

@@ -1,6 +1,6 @@
 ---
 title: "Os três presentes"
-korean: "세 가지 유산"
+study_title: "세 가지 유산"
 description: "Três irmãos encontram utilidade para os presentes incomuns que o pai deixou."
 age: "De 8 a 9 anos"
 level: "Growing readers"

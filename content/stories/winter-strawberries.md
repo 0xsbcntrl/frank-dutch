@@ -1,6 +1,6 @@
 ---
 title: "Winter Strawberries"
-korean: "겨울 딸기"
+study_title: "겨울 딸기"
 description: "A boy answers an impossible request with one of his own."
 age: "Ages 8–9"
 level: "Growing readers"

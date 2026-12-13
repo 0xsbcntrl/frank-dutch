@@ -1,6 +1,6 @@
 ---
 title: "The story of Simcheong"
-korean: "심청전"
+study_title: "심청전"
 description: "A promise at a temple sends Simcheong to sea. A feast brings her home again."
 age: "Ages 10–11"
 level: "Longer tales"

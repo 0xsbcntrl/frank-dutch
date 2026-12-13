@@ -1,6 +1,6 @@
 ---
 title: "The Two Star Kings"
-korean: "대별왕과 소별왕"
+study_title: "대별왕과 소별왕"
 description: "Two brothers grow flowers to decide who will rule the living."
 age: "Ages 13–14"
 level: "Reading classics"

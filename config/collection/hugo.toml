@@ -1,0 +1,21 @@
+# HTML input for the Dutch data generators, never a Pages artifact.
+baseURL = 'https://example.invalid/'
+title = 'Frank Dutch · Collection'
+
+[params]
+  study_language = 'nl'
+  description = ''
+
+[languages.en]
+  contentDir = 'fixtures/fd-03/content'
+
+[languages.pt-br]
+  contentDir = 'fixtures/fd-03/content-pt-br'
+
+[languages.pt-br.params]
+  description = ''
+
+[module]
+  [[module.mounts]]
+    source = 'fixtures/fd-03/static'
+    target = 'static'

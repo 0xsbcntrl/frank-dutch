@@ -1,6 +1,6 @@
 ---
 title: "Sister Sun and Brother Moon"
-korean: "해와 달이 된 오누이"
+study_title: "해와 달이 된 오누이"
 description: "A brother and sister have to think quickly when a tiger comes to the door."
 age: "Ages 6–7"
 level: "First stories"

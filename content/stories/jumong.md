@@ -1,6 +1,6 @@
 ---
 title: "Jumong crosses the river"
-korean: "주몽 신화"
+study_title: "주몽 신화"
 description: "An archer escapes pursuit and establishes Goguryeo."
 age: "Ages 11–12"
 level: "Longer tales"

@@ -1,6 +1,6 @@
 ---
 title: "vovó Yeongdeung"
-korean: "영등할망"
+study_title: "영등할망"
 description: "Uma deusa do vento espalha sementes sobre Jeju e o mar."
 age: "De 9 a 10 anos"
 level: "Growing readers"

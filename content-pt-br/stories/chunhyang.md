@@ -1,6 +1,6 @@
 ---
 title: "Chunhyang e o inspetor real"
-korean: "춘향전"
+study_title: "춘향전"
 description: "Em Namwon, Chunhyang se levanta contra um governador que abusa do poder."
 age: "A partir de 12 anos"
 level: "Longer tales"

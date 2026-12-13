@@ -1,6 +1,6 @@
 ---
 title: "O bastão mágico do dokkaebi"
-korean: "도깨비 방망이"
+study_title: "도깨비 방망이"
 description: "Uma noite numa casa vazia reserva uma surpresa para dois irmãos."
 age: "De 8 a 9 anos"
 level: "Growing readers"

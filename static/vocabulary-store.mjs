@@ -1,8 +1,7 @@
-export const storageKey = 'frank-korean.words.v1';
+import { normalizeStudyText as wordKey } from './study-key.mjs';
 
-export function wordKey(word) {
-  return word.normalize('NFC').trim().replace(/\s+/gu, ' ');
-}
+export const storageKey = 'frank-korean.words.v1';
+export { wordKey };
 
 export function decode(raw) {
   try {

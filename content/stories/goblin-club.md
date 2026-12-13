@@ -1,6 +1,6 @@
 ---
 title: "The Goblin’s Magic Club"
-korean: "도깨비 방망이"
+study_title: "도깨비 방망이"
 description: "A night in an empty house brings a surprise for two brothers."
 age: "Ages 8–9"
 level: "Growing readers"

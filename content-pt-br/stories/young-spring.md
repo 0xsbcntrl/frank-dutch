@@ -1,6 +1,6 @@
 ---
 title: "A fonte da juventude"
-korean: "젊어지는 샘물"
+study_title: "젊어지는 샘물"
 description: "Um casal de idosos acha uma nascente que devolve a juventude."
 age: "De 5 a 6 anos"
 level: "First stories"

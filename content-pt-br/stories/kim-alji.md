@@ -1,6 +1,6 @@
 ---
 title: "Kim Alji e o baú de ouro"
-korean: "김알지 신화"
+study_title: "김알지 신화"
 description: "O canto de um galo leva a um baú dourado na floresta."
 age: "De 9 a 10 anos"
 level: "Growing readers"

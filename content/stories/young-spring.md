@@ -1,6 +1,6 @@
 ---
 title: "The Spring That Makes You Young"
-korean: "젊어지는 샘물"
+study_title: "젊어지는 샘물"
 description: "An old couple finds a spring that gives back their youth."
 age: "Ages 5–6"
 level: "First stories"

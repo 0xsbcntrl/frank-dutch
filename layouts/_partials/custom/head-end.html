@@ -1,3 +1,5 @@
+{{- if ne hugo.Environment "collection" -}}
+{{- if .Params.collection_only -}}{{ errorf "Collection-only page cannot be published: %s" .Path }}{{- end -}}
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7CS7PFM"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -6,24 +8,27 @@
 </script>
 <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
 {{- /* Pin the reader bundle and its fetched data to the same build as the HTML. */ -}}
-{{- $css := resources.Get "frank-korean/site.css" | resources.Copy "site.css" | fingerprint }}
+{{- $css := resources.Get "frank-study/site.css" | resources.Copy "site.css" | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{- $scriptOptions := dict "format" "esm" "minify" true "charset" "utf8" }}
-{{- $vocabulary := resources.Get "frank-korean/vocabulary.mjs" | js.Build (merge $scriptOptions (dict "targetPath" "vocabulary.mjs")) | fingerprint }}
-{{- $audio := resources.Get "frank-korean/audio/index.json" | resources.Copy "audio/index.json" | fingerprint }}
-{{- $phraseAudio := resources.Get "frank-korean/audio/examples/index.json" | resources.Copy "audio/examples/index.json" | fingerprint }}
-{{- $examples := resources.Get "frank-korean/word-examples.json" | resources.Copy "word-examples.json" | fingerprint }}
-{{- $glosses := resources.Get "frank-korean/pt-br-glosses.json" | resources.Copy "pt-br-glosses.json" | fingerprint }}
+{{- $vocabulary := resources.Get "frank-study/vocabulary.mjs" | js.Build (merge $scriptOptions (dict "targetPath" "vocabulary.mjs")) | fingerprint }}
+{{- $audio := partialCached "reader-data.html" "audio/index.json" "audio/index.json" -}}
+{{- $phraseAudio := partialCached "reader-data.html" "audio/examples/index.json" "audio/examples/index.json" -}}
+{{- $examples := partialCached "reader-data.html" "word-examples.json" "word-examples.json" -}}
+{{- $glosses := partialCached "reader-data.html" "pt-br-glosses.json" "pt-br-glosses.json" -}}
 <script type="module" id="frank-vocabulary" src="{{ $vocabulary.RelPermalink }}"
   data-audio-index="{{ $audio.RelPermalink }}" data-phrase-audio-index="{{ $phraseAudio.RelPermalink }}"
   data-examples="{{ $examples.RelPermalink }}" data-glosses="{{ $glosses.RelPermalink }}"></script>
 {{- range slice "references.mjs" "browse.mjs" }}
-  {{- $script := resources.Get (printf "frank-korean/%s" .) | js.Build (merge $scriptOptions (dict "targetPath" .)) | fingerprint }}
+  {{- $script := resources.Get (printf "frank-study/%s" .) | js.Build (merge $scriptOptions (dict "targetPath" .)) | fingerprint }}
 <script type="module" src="{{ $script.RelPermalink }}"></script>
 {{- end }}
 {{- if .IsHome }}
-  {{- $featured := resources.Get "frank-korean/featured-story.mjs" | js.Build (merge $scriptOptions (dict "targetPath" "featured-story.mjs")) | fingerprint }}
+  {{- $featured := resources.Get "frank-study/featured-story.mjs" | js.Build (merge $scriptOptions (dict "targetPath" "featured-story.mjs")) | fingerprint }}
 <script type="module" src="{{ $featured.RelPermalink }}"></script>
+{{- end }}
+{{- else }}
+<meta name="robots" content="noindex, nofollow">
 {{- end }}
 {{ if .IsTranslated }}
   {{ range .AllTranslations }}

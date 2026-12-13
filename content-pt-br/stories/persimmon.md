@@ -1,6 +1,6 @@
 ---
 title: "O tigre e o caqui seco"
-korean: "호랑이와 곶감"
+study_title: "호랑이와 곶감"
 description: "Um tigre escuta uma palavra e entende tudo errado."
 age: "De 5 a 6 anos"
 level: "First stories"

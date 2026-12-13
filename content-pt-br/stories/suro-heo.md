@@ -1,6 +1,6 @@
 ---
 title: "O rei Suro e Heo Hwang-ok"
-korean: "김수로왕과 허황옥"
+study_title: "김수로왕과 허황옥"
 description: "Uma princesa navega até Gaya levando pedras no navio."
 age: "De 11 a 12 anos"
 level: "Longer tales"

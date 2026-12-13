@@ -1,0 +1,4 @@
+{{- range $i, $token := . -}}
+  {{- if $i }}{{ " " }}{{ end -}}
+  {{- if $token.plain -}}{{ $token.surface }}{{- else -}}{{ partial "word.html" $token }}{{- end -}}
+{{- end -}}

@@ -1,6 +1,6 @@
 ---
 title: "O rapaz que comprou a sombra de uma árvore"
-korean: "나무 그늘을 산 총각"
+study_title: "나무 그늘을 산 총각"
 description: "Um rapaz compra a sombra de uma árvore e vai atrás dela."
 age: "De 7 a 8 anos"
 level: "Growing readers"

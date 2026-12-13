@@ -1,6 +1,6 @@
 ---
 title: "Bak Hyeokgeose, Founder of Silla"
-korean: "박혁거세 신화"
+study_title: "박혁거세 신화"
 description: "Village elders find a large egg beside a white horse."
 age: "Ages 9–10"
 level: "Growing readers"

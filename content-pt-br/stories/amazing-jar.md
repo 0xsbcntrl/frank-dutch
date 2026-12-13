@@ -1,6 +1,6 @@
 ---
 title: "O pote encantado"
-korean: "요술 항아리"
+study_title: "요술 항아리"
 description: "Um agricultor encontra um pote mágico no seu campo."
 age: "De 6 a 7 anos"
 level: "First stories"

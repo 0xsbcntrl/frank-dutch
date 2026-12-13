@@ -1,6 +1,6 @@
 ---
 title: "The Rabbit’s Judgment"
-korean: "토끼의 재판"
+study_title: "토끼의 재판"
 description: "A rabbit has a question for a tiger and a traveler."
 age: "Ages 7–8"
 level: "Growing readers"

@@ -1,6 +1,6 @@
 ---
 title: "Uturi, o pequeno general"
-korean: "아기장수 우투리"
+study_title: "아기장수 우투리"
 description: "Um menino de força extraordinária se esconde dos funcionários que o temem."
 age: "A partir de 14 anos"
 level: "Reading classics"

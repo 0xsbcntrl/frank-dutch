@@ -1,6 +1,6 @@
 ---
 title: "The Three Gifts"
-korean: "세 가지 유산"
+study_title: "세 가지 유산"
 description: "Three brothers put their father’s unusual gifts to work."
 age: "Ages 8–9"
 level: "Growing readers"

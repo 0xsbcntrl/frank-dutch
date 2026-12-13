@@ -1,6 +1,6 @@
 ---
 title: "O chapéu de duende"
-korean: "도깨비 감투"
+study_title: "도깨비 감투"
 description: "Um chapéu torna seu dono invisível até ele remendar um buraco."
 age: "De 8 a 9 anos"
 level: "Growing readers"

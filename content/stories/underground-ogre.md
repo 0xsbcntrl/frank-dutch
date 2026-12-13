@@ -1,6 +1,6 @@
 ---
 title: "The Ogre Beneath the Earth"
-korean: "지하국대적퇴치설화"
+study_title: "지하국대적퇴치설화"
 description: "A young man descends on a rope to look for missing people."
 age: "Ages 13–14"
 level: "Reading classics"

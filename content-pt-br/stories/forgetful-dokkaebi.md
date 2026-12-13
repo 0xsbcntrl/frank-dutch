@@ -1,6 +1,6 @@
 ---
 title: "O dokkaebi esquecido"
-korean: "잊어버리는 도깨비"
+study_title: "잊어버리는 도깨비"
 description: "Um garoto encontra um dokkaebi no mercado."
 age: "De 6 a 7 anos"
 level: "First stories"

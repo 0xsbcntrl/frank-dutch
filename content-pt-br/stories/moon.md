@@ -1,6 +1,6 @@
 ---
 title: "Irmã Sol e Irmão Lua"
-korean: "해와 달이 된 오누이"
+study_title: "해와 달이 된 오누이"
 description: "Um irmão e uma irmã precisam pensar rápido quando um tigre aparece na porta."
 age: "De 6 a 7 anos"
 level: "First stories"

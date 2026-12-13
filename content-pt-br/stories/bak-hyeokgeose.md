@@ -1,6 +1,6 @@
 ---
 title: "Bak Hyeokgeose, fundador de Silla"
-korean: "박혁거세 신화"
+study_title: "박혁거세 신화"
 description: "Anciãos de uma aldeia acham um ovo grande ao lado de um cavalo branco."
 age: "De 9 a 10 anos"
 level: "Growing readers"

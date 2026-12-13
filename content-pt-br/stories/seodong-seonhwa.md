@@ -1,6 +1,6 @@
 ---
 title: "Seodong e a princesa Seonhwa"
-korean: "서동과 선화공주"
+study_title: "서동과 선화공주"
 description: "A canção de um vendedor de inhame muda a vida de uma princesa."
 age: "De 11 a 12 anos"
 level: "Longer tales"

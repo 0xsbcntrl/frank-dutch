@@ -1,6 +1,6 @@
 ---
 title: "Queen Seondeok and the Peonies"
-korean: "선덕여왕과 모란꽃"
+study_title: "선덕여왕과 모란꽃"
 description: "A princess notices something missing from a painting."
 age: "Ages 6–7"
 level: "First stories"

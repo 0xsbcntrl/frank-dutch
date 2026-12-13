@@ -1,6 +1,6 @@
 ---
 title: "Cheoyong and the Smallpox Spirit"
-korean: "처용 설화"
+study_title: "처용 설화"
 description: "A young man meets a sea dragon on the Silla shore."
 age: "Ages 11–12"
 level: "Longer tales"

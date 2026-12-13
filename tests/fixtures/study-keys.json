@@ -1,0 +1,9 @@
+[
+  ["één", "één"],
+  ["e\u0301e\u0301n", "één"],
+  ["  Ee\u0301n\t huis\u00a0blijft\n staan.  ", "Eén huis blijft staan."],
+  ["\ufeffIk lees\u202f’s   avonds.\u2003", "Ik lees ’s avonds."],
+  ["een", "een"],
+  ["IJ", "IJ"],
+  ["“tv-gids,” d.w.z.", "“tv-gids,” d.w.z."]
+]

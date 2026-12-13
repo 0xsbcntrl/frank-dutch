@@ -1,6 +1,6 @@
 ---
 title: "The King’s Donkey Ears"
-korean: "임금님 귀는 당나귀 귀"
+study_title: "임금님 귀는 당나귀 귀"
 description: "A Silla king hides a secret under his tall hat."
 age: "Ages 5–6"
 level: "First stories"

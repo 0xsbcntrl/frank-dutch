@@ -1,6 +1,6 @@
 ---
 title: "Cheoyong e o espírito da varíola"
-korean: "처용 설화"
+study_title: "처용 설화"
 description: "Um jovem encontra um dragão do mar na costa de Silla."
 age: "De 11 a 12 anos"
 level: "Longer tales"

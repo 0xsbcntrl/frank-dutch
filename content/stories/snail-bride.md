@@ -1,6 +1,6 @@
 ---
 title: "The snail bride"
-korean: "우렁각시"
+study_title: "우렁각시"
 description: "A farmer comes home to a hot dinner and wonders who made it."
 age: "Ages 8–9"
 level: "Growing readers"

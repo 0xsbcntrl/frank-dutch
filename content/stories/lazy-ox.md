@@ -1,6 +1,6 @@
 ---
 title: "The Boy Who Became an Ox"
-korean: "소가 된 게으름뱅이"
+study_title: "소가 된 게으름뱅이"
 description: "A sleepy boy takes an ox mask from an old man."
 age: "Ages 6–7"
 level: "First stories"

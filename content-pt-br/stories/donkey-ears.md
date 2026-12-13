@@ -1,6 +1,6 @@
 ---
 title: "As orelhas de burro do rei"
-korean: "임금님 귀는 당나귀 귀"
+study_title: "임금님 귀는 당나귀 귀"
 description: "Um rei de Silla esconde um segredo debaixo de um chapéu alto."
 age: "De 5 a 6 anos"
 level: "First stories"

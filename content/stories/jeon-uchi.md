@@ -1,6 +1,6 @@
 ---
 title: "Jeon Uchi and the Magic Painting"
-korean: "전우치전"
+study_title: "전우치전"
 description: "A Joseon magician appears in a swirl of clouds before a startled official."
 age: "Ages 13–14"
 level: "Reading classics"

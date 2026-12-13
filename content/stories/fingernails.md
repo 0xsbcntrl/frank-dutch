@@ -1,6 +1,6 @@
 ---
 title: "The mouse that ate fingernails"
-korean: "손톱을 먹은 쥐"
+study_title: "손톱을 먹은 쥐"
 description: "A mouse eats a boy’s fingernail clippings and takes his shape."
 age: "Ages 6–7"
 level: "First stories"

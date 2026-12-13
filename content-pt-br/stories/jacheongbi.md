@@ -1,6 +1,6 @@
 ---
 title: "Jacheongbi, a deusa da agricultura"
-korean: "자청비"
+study_title: "자청비"
 description: "Jacheongbi traz sementes do céu."
 age: "De 11 a 12 anos"
 level: "Longer tales"

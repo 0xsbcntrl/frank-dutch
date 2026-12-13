@@ -1,6 +1,6 @@
 ---
 title: "The old man and the goblins"
-korean: "혹부리 영감"
+study_title: "혹부리 영감"
 description: "A night of singing gives two neighbors very different results."
 age: "Ages 7–8"
 level: "Growing readers"

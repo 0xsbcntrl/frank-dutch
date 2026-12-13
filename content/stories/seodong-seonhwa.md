@@ -1,6 +1,6 @@
 ---
 title: "Seodong and Princess Seonhwa"
-korean: "서동과 선화공주"
+study_title: "서동과 선화공주"
 description: "A yam seller’s song changes a princess’s life."
 age: "Ages 11–12"
 level: "Longer tales"

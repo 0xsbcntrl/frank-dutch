@@ -1,6 +1,6 @@
 ---
 title: "A viagem de Oneuri"
-korean: "오늘이"
+study_title: "오늘이"
 description: "Uma menina procura os pais onde as quatro estações se encontram."
 age: "De 11 a 12 anos"
 level: "Longer tales"

@@ -1,6 +1,6 @@
 ---
 title: "Heungbu and Nolbu"
-korean: "흥부와 놀부"
+study_title: "흥부와 놀부"
 description: "A swallow leaves two brothers very different gifts."
 age: "Ages 6–7"
 level: "First stories"

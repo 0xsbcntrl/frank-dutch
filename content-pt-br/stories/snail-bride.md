@@ -1,6 +1,6 @@
 ---
 title: "A noiva caracol"
-korean: "우렁각시"
+study_title: "우렁각시"
 description: "Um agricultor chega em casa, encontra o jantar pronto e quer saber quem o preparou."
 age: "De 8 a 9 anos"
 level: "Growing readers"

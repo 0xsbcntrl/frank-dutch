@@ -1,6 +1,6 @@
 ---
 title: "O sapo verde"
-korean: "청개구리"
+study_title: "청개구리"
 description: "Um sapinho faz o contrário do que a mãe pede."
 age: "De 5 a 6 anos"
 level: "First stories"

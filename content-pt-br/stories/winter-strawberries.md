@@ -1,6 +1,6 @@
 ---
 title: "Morangos no inverno"
-korean: "겨울 딸기"
+study_title: "겨울 딸기"
 description: "Um menino responde a um pedido impossível com outro."
 age: "De 8 a 9 anos"
 level: "Growing readers"

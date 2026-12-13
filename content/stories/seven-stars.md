@@ -1,6 +1,6 @@
 ---
 title: "The Seven Stars"
-korean: "칠성 이야기"
+study_title: "칠성 이야기"
 description: "Seven brothers build a bridge for their mother."
 age: "Ages 9–10"
 level: "Growing readers"

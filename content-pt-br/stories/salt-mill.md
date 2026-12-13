@@ -1,6 +1,6 @@
 ---
 title: "Por que o mar é salgado"
-korean: "바닷물이 짠 이유"
+study_title: "바닷물이 짠 이유"
 description: "Um ladrão sabe como acionar um moinho de pedra mágico, mas ainda falta aprender uma coisa importante."
 age: "De 7 a 8 anos"
 level: "Growing readers"

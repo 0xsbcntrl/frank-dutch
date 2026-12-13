@@ -1,6 +1,6 @@
 ---
 title: "The tiger brother"
-korean: "호랑이 형님"
+study_title: "호랑이 형님"
 description: "A quick-thinking woodcutter calls a tiger his brother."
 age: "Ages 6–7"
 level: "First stories"

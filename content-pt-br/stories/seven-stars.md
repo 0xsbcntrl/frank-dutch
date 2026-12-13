@@ -1,6 +1,6 @@
 ---
 title: "As sete estrelas"
-korean: "칠성 이야기"
+study_title: "칠성 이야기"
 description: "Sete irmãos constroem uma ponte para a mãe."
 age: "De 9 a 10 anos"
 level: "Growing readers"

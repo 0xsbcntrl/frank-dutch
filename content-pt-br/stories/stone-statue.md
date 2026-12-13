@@ -1,6 +1,6 @@
 ---
 title: "O julgamento da estátua de pedra"
-korean: "석상 재판"
+study_title: "석상 재판"
 description: "Um magistrado leva uma estátua a julgamento para achar um ladrão."
 age: "De 8 a 9 anos"
 level: "Growing readers"

@@ -1,6 +1,6 @@
 ---
 title: "The Cloud Dream of the Nine"
-korean: "구운몽"
+study_title: "구운몽"
 description: "A young monk lives another life in a dream."
 age: "Ages 14+"
 level: "Reading classics"

@@ -1,6 +1,6 @@
 ---
 title: "The Cowherd and the Weaver Girl"
-korean: "견우와 직녀"
+study_title: "견우와 직녀"
 description: "A cowherd and a weaver must find a way across the Milky Way."
 age: "Ages 8–9"
 level: "Growing readers"

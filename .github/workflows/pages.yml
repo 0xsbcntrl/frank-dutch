@@ -30,7 +30,7 @@ jobs:
       - name: Test and build
         run: |
           node --test
-          hugo --minify --panicOnWarning
+          hugo --environment production --minify --panicOnWarning
           python3 -m unittest discover -s tests
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

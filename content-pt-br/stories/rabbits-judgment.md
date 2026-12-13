@@ -1,6 +1,6 @@
 ---
 title: "O julgamento do coelho"
-korean: "토끼의 재판"
+study_title: "토끼의 재판"
 description: "Um coelho tem uma pergunta para um tigre e um viajante."
 age: "De 7 a 8 anos"
 level: "Growing readers"

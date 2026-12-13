@@ -10,13 +10,14 @@ enableRobotsTXT = true
     path = 'github.com/imfing/hextra'
   [[module.mounts]]
     source = 'static'
-    target = 'assets/frank-korean'
+    target = 'assets/frank-study'
     files = ['*.mjs', 'site.css', 'audio/index.json', 'audio/examples/index.json', 'word-examples.json', 'pt-br-glosses.json']
 
 [outputs]
   home = ['HTML']
 
 [params]
+  study_language = 'ko'
   description = 'A quiet place to learn to read Korean.'
   navbar.displayTitle = false
   search.enable = false

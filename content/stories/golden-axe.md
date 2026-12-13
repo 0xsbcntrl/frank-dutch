@@ -1,6 +1,6 @@
 ---
 title: "The gold axe and the silver axe"
-korean: "금도끼 은도끼"
+study_title: "금도끼 은도끼"
 description: "A woodcutter loses his axe and is offered two others."
 age: "Ages 6–7"
 level: "First stories"

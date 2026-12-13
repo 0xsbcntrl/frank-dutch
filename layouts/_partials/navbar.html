@@ -1,6 +1,6 @@
 <header class="masthead">
   <div class="masthead-inner">
-    <a class="brand" href="{{ site.Home.RelPermalink }}"><span class="brand-mark" lang="ko">한</span><span>Frank <strong>Korean</strong></span></a>
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ if eq hugo.Environment "collection" }}Frank Dutch{{ else }}<span class="brand-mark" lang="ko">한</span><span>Frank <strong>Korean</strong></span>{{ end }}</a>
     {{ range .Translations }}
     <a class="language-switch" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
     {{ end }}

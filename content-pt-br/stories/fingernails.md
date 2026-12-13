@@ -1,6 +1,6 @@
 ---
 title: "O rato que comeu as unhas"
-korean: "손톱을 먹은 쥐"
+study_title: "손톱을 먹은 쥐"
 description: "Um rato come as unhas cortadas de um menino e assume a forma dele."
 age: "De 6 a 7 anos"
 level: "First stories"

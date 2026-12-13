@@ -1,6 +1,6 @@
 ---
 title: "The grateful magpie"
-korean: "은혜 갚은 까치"
+study_title: "은혜 갚은 까치"
 description: "A bird remembers the traveler who helped it."
 age: "Ages 5–6"
 level: "First stories"

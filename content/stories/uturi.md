@@ -1,6 +1,6 @@
 ---
 title: "The Baby General Uturi"
-korean: "아기장수 우투리"
+study_title: "아기장수 우투리"
 description: "A boy with extraordinary strength hides from the officials who fear him."
 age: "Ages 14+"
 level: "Reading classics"

@@ -1,6 +1,6 @@
 ---
 title: "Os bons irmãos"
-korean: "의좋은 형제"
+study_title: "의좋은 형제"
 description: "Dois agricultores têm a mesma ideia para um presente surpresa."
 age: "De 5 a 6 anos"
 level: "First stories"

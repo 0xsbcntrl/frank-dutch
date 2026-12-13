@@ -1,6 +1,6 @@
 ---
 title: "O coelho e o Rei Dragão"
-korean: "토끼와 용왕"
+study_title: "토끼와 용왕"
 description: "Um coelho esperto usa a lábia para escapar de um palácio no fundo do mar."
 age: "De 7 a 8 anos"
 level: "Growing readers"

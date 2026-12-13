@@ -1,6 +1,6 @@
 ---
 title: "A donzela celestial e o lenhador"
-korean: "선녀와 나무꾼"
+study_title: "선녀와 나무꾼"
 description: "Um lenhador esconde uma veste que tem o poder de levar seu dono para casa."
 age: "De 8 a 9 anos"
 level: "Growing readers"

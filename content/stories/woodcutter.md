@@ -1,6 +1,6 @@
 ---
 title: "The heavenly maiden and the woodcutter"
-korean: "선녀와 나무꾼"
+study_title: "선녀와 나무꾼"
 description: "A woodcutter hides a robe with the power to carry its owner home."
 age: "Ages 8–9"
 level: "Growing readers"

@@ -1,6 +1,6 @@
 ---
 title: "The tale of Hong Gildong"
-korean: "홍길동전"
+study_title: "홍길동전"
 description: "A gifted young man challenges the rules of Joseon society."
 age: "Ages 12+"
 level: "Longer tales"

@@ -1,6 +1,6 @@
 ---
 title: "The Dog, the Cat, and the Magic Marble"
-korean: "개와 고양이의 구슬 다툼"
+study_title: "개와 고양이의 구슬 다툼"
 description: "A dog and a cat search for a missing magic bead."
 age: "Ages 8–9"
 level: "Growing readers"

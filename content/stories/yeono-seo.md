@@ -1,6 +1,6 @@
 ---
 title: "Yeonorang and Seonyeo"
-korean: "연오랑 세오녀"
+study_title: "연오랑 세오녀"
 description: "The sun and moon go dark when a couple leaves Silla."
 age: "Ages 9–10"
 level: "Growing readers"

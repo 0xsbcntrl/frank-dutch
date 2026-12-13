@@ -1,6 +1,6 @@
 ---
 title: "O conto da senhora Park"
-korean: "박씨전"
+study_title: "박씨전"
 description: "A senhora Park protege seus vizinhos durante uma invasão."
 age: "13–14 anos"
 level: "Reading classics"

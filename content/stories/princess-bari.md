@@ -1,6 +1,6 @@
 ---
 title: "Princess Bari and the water of life"
-korean: "바리공주"
+study_title: "바리공주"
 description: "A princess makes a long journey to bring back healing water."
 age: "Ages 12+"
 level: "Longer tales"

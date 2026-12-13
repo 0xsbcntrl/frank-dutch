@@ -1,6 +1,6 @@
 ---
 title: "King Suro and Heo Hwang-ok"
-korean: "김수로왕과 허황옥"
+study_title: "김수로왕과 허황옥"
 description: "A princess sails to Gaya with stones aboard her ship."
 age: "Ages 11–12"
 level: "Longer tales"

@@ -1,6 +1,6 @@
 ---
 title: "A colina dos três anos"
-korean: "삼년고개"
+study_title: "삼년고개"
 description: "Uma queda na colina dá início a uma aula de contagem bem estranha."
 age: "De 5 a 6 anos"
 level: "First stories"

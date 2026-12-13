@@ -1,6 +1,6 @@
 ---
 title: "Ondal e a princesa Pyeonggang"
-korean: "온달과 평강 공주"
+study_title: "온달과 평강 공주"
 description: "Uma princesa mantém sua palavra e escolhe um homem gentil de quem os outros zombam."
 age: "De 10 a 11 anos"
 level: "Longer tales"

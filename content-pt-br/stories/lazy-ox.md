@@ -1,6 +1,6 @@
 ---
 title: "O menino que virou boi"
-korean: "소가 된 게으름뱅이"
+study_title: "소가 된 게으름뱅이"
 description: "Um menino sonolento pega uma máscara de boi de um velho."
 age: "De 6 a 7 anos"
 level: "First stories"

@@ -1,6 +1,6 @@
 ---
 title: "Kongjwi and the missing shoe"
-korean: "콩쥐팥쥐"
+study_title: "콩쥐팥쥐"
 description: "With help from unlikely friends, Kongjwi finishes her chores and goes to a feast."
 age: "Ages 8–9"
 level: "Growing readers"

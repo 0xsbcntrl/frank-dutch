@@ -1,6 +1,6 @@
 ---
 title: "O irmão tigre"
-korean: "호랑이 형님"
+study_title: "호랑이 형님"
 description: "Um lenhador pensa rápido e chama um tigre de irmão."
 age: "De 6 a 7 anos"
 level: "First stories"

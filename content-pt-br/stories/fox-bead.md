@@ -1,6 +1,6 @@
 ---
 title: "A pérola da raposa"
-korean: "여우구슬"
+study_title: "여우구슬"
 description: "Um estudante descobre o que a bolinha de uma raposa pode fazer."
 age: "A partir de 12 anos"
 level: "Longer tales"

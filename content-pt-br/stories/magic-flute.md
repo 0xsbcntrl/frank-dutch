@@ -1,6 +1,6 @@
 ---
 title: "A flauta que acalmou as ondas"
-korean: "만파식적"
+study_title: "만파식적"
 description: "Um dragão do mar traz a Silla um presente feito de bambu."
 age: "De 9 a 10 anos"
 level: "Growing readers"

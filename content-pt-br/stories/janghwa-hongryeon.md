@@ -1,6 +1,6 @@
 ---
 title: "Janghwa e Hongryeon"
-korean: "장화홍련전"
+study_title: "장화홍련전"
 description: "Duas irmãs contam sua história a um magistrado disposto a ouvi-las."
 age: "13–14 anos"
 level: "Reading classics"

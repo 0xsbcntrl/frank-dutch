@@ -1,6 +1,6 @@
 ---
 title: "O marido serpente"
-korean: "구렁덩덩 신선비"
+study_title: "구렁덩덩 신선비"
 description: "Uma mulher segue o marido até o céu."
 age: "13–14 anos"
 level: "Reading classics"

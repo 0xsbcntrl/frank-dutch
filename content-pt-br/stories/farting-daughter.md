@@ -1,6 +1,6 @@
 ---
 title: "A nora peidorrenta"
-korean: "방귀쟁이 며느리"
+study_title: "방귀쟁이 며느리"
 description: "Uma nora tem um talento que faz tigelas voarem."
 age: "De 6 a 7 anos"
 level: "First stories"

@@ -1,6 +1,6 @@
 ---
 title: "The flute that calmed the waves"
-korean: "만파식적"
+study_title: "만파식적"
 description: "A bamboo stalk and a sea dragon bring a gift to Silla."
 age: "Ages 9–10"
 level: "Growing readers"

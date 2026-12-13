@@ -1,14 +1,20 @@
-{{- $surface := .surface -}}
-{{- $english := .english | default .gloss -}}
-{{- $gloss := .gloss -}}
-{{- if and (eq site.Language.Lang "pt-br") (not .english) -}}
+{{- $surface := strings.TrimSpace (.surface | default "") -}}
+{{- $gloss := strings.TrimSpace (.gloss | default "") -}}
+{{- $english := strings.TrimSpace (.english | default "") -}}
+{{- $hasEnglish := ne $english "" -}}
+{{- $english = $english | default $gloss -}}
+{{- if and (eq site.Language.Lang "pt-br") (not $hasEnglish) (ne hugo.Environment "collection") -}}
   {{- $gloss = index (index hugo.Data "pt-br-copy") $english | default $gloss -}}
 {{- end -}}
-{{- $lemma := .lemma | default $surface -}}
-{{- if or (not $surface) (not .gloss) -}}{{ errorf "A word needs Korean text and an English gloss: %v" . }}{{- end -}}
-{{- $word := replaceRE "[.,!?…:;‘’“”·。？！]+$" "" $surface -}}
-{{- $word = replaceRE "^[‘“]+" "" $word -}}
-{{- $prefix := replaceRE "^([‘“]*).*" "$1" $surface -}}
-{{- $suffix := replaceRE "^.*?([.,!?…:;’”·。？！]*)$" "$1" $surface -}}
-{{- if eq $lemma $surface }}{{ $lemma = $word }}{{ end -}}
-{{- $prefix -}}<button type="button" class="word{{ if .focus }} is-focus{{ end }}" lang="ko" data-word="{{ $lemma }}" data-gloss="{{ $gloss }}" data-gloss-key="{{ $english }}" aria-haspopup="dialog">{{ $word }}</button>{{- $suffix -}}
+{{- /* A leading ’ can be part of a Dutch word (’s, ’t). Keep the last dot
+       of initial-based abbreviations, even before external punctuation. */ -}}
+{{- $prefix := replaceRE `^([‘“"]*)[\s\S]*$` "$1" $surface -}}
+{{- $unquoted := strings.TrimPrefix $prefix $surface -}}
+{{- $word := replaceRE `[.,!?…:;’”"·。？！]+$` "" $unquoted -}}
+{{- with findRE `(?:^|[^\p{L}])(?:\p{L}\.){2,}[.,!?…:;’”"·。？！]*$` $unquoted -}}
+  {{- $word = printf "%s." $word -}}
+{{- end -}}
+{{- $suffix := strings.TrimPrefix $word $unquoted -}}
+{{- $lemma := strings.TrimSpace (.lemma | default "") | default $word -}}
+{{- if or (not $word) (not $gloss) (not $english) -}}{{ errorf "A study word needs a surface and a gloss: %v" . }}{{- end -}}
+{{- $prefix -}}<button type="button" class="word{{ if .focus }} is-focus{{ end }}" lang="{{ site.Params.study_language }}" data-word="{{ $lemma }}" data-gloss="{{ $gloss }}" data-gloss-key="{{ $english }}" aria-haspopup="dialog">{{ $word }}</button>{{- $suffix -}}

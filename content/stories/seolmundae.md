@@ -1,6 +1,6 @@
 ---
 title: "Grandmother Seolmundae makes Jeju"
-korean: "설문대할망"
+study_title: "설문대할망"
 description: "Earth slips from a giant woman’s skirt and changes the shape of Jeju."
 age: "Ages 10–11"
 level: "Longer tales"

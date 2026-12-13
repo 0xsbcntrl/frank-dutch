@@ -1,6 +1,6 @@
 ---
 title: "Yeonorang e Seonyeo"
-korean: "연오랑 세오녀"
+study_title: "연오랑 세오녀"
 description: "O Sol e a Lua escurecem quando um casal sai de Silla."
 age: "De 9 a 10 anos"
 level: "Growing readers"

@@ -1,6 +1,6 @@
 ---
 title: "O machado de ouro e o machado de prata"
-korean: "금도끼 은도끼"
+study_title: "금도끼 은도끼"
 description: "Um lenhador perde o machado e recebe a oferta de outros dois."
 age: "De 6 a 7 anos"
 level: "First stories"

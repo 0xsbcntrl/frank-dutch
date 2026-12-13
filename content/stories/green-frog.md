@@ -1,6 +1,6 @@
 ---
 title: "The green frog"
-korean: "청개구리"
+study_title: "청개구리"
 description: "A little frog does the opposite of what his mother asks."
 age: "Ages 5–6"
 level: "First stories"

@@ -1,6 +1,6 @@
 ---
 title: "O mingau de feijão vermelho da avó"
-korean: "팥죽 할머니와 호랑이"
+study_title: "팥죽 할머니와 호랑이"
 description: "Um tigre faminto volta para a cozinha onde ajudantes inesperados estão esperando."
 age: "De 9 a 10 anos"
 level: "Growing readers"

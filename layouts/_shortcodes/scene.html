@@ -1,11 +1,14 @@
-{{- $parts := split (strings.TrimSpace .Inner) "\n---\n" -}}
-{{- if ne (len $parts) 2 -}}
-  {{- errorf "A story scene at %s needs Korean and English separated by a line containing ---" .Position -}}
+{{- $parts := split (replace .Inner "\r\n" "\n") "\n---\n" -}}
+{{- if or (ne (len $parts) 2) (not (strings.TrimSpace (index $parts 0))) (not (strings.TrimSpace (index $parts 1))) -}}
+  {{- errorf "A story scene at %s needs study text and translation separated by a line containing ---" .Position -}}
 {{- else -}}
+  {{- $image := strings.TrimSpace (.Get 0 | default "") -}}
+  {{- $alt := strings.TrimSpace (.Get 1 | default "") -}}
+  {{- if or (not $image) (not $alt) -}}{{ errorf "A story scene at %s needs an image and alt text" .Position }}{{- end -}}
   {{- $paragraphs := slice -}}
   {{- range split (strings.TrimSpace (index $parts 0)) "\n" -}}
     {{- with strings.TrimSpace . -}}
-      {{- $tokens := partial "korean-tokens.html" . -}}
+      {{- $tokens := partial "study-tokens.html" . -}}
       {{- $spoken := delimit (apply $tokens "index" "." "surface") " " -}}
       {{- $paragraphs = $paragraphs | append (dict "tokens" $tokens "spoken" $spoken) -}}
     {{- end -}}
@@ -13,14 +16,14 @@
   {{- $script := delimit (apply $paragraphs "index" "." "spoken") "\n" -}}
   {{- $audio := printf "audio/passages/%s.mp3" (substr (sha256 $script) 0 20) -}}
   <section class="spread">
-    <figure class="spread-art"><img src="{{ .Get 0 | relURL }}" alt="{{ .Get 1 }}" loading="lazy"></figure>
+    <figure class="spread-art"><img src="{{ $image | relURL }}" alt="{{ $alt }}" loading="lazy"></figure>
     <div class="spread-text">
       <div class="passage-audio">
         <p>{{ T "frank-listen-passage" }}</p>
-        <audio controls preload="none" src="{{ $audio | relURL }}" aria-label="{{ T "frank-listen-passage" }}" data-passage="{{ $script }}"></audio>
+        <audio controls preload="none"{{ if ne hugo.Environment "collection" }} src="{{ $audio | relURL }}"{{ end }} aria-label="{{ T "frank-listen-passage" }}" data-passage="{{ $script }}"></audio>
       </div>
       {{ range $paragraphs }}
-        <p class="korean-line" lang="ko">{{ partial "korean-line.html" .tokens }}</p>
+        <p class="korean-line" lang="{{ site.Params.study_language }}">{{ partial "study-line.html" .tokens }}</p>
         <p class="pronunciation-hint story-pronunciation-hint" data-story-pronunciation="{{ .spoken }}" hidden></p>
       {{ end }}
       <details><summary>{{ T "frank-translation" }}</summary>

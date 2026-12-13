@@ -1,6 +1,6 @@
 ---
 title: "O conto de Hong Gildong"
-korean: "홍길동전"
+study_title: "홍길동전"
 description: "Um jovem talentoso desafia as regras da sociedade de Joseon."
 age: "A partir de 12 anos"
 level: "Longer tales"

@@ -1,6 +1,6 @@
 ---
 title: "The tiger and the dried persimmon"
-korean: "호랑이와 곶감"
+study_title: "호랑이와 곶감"
 description: "A tiger overhears one word and gets the wrong idea."
 age: "Ages 5–6"
 level: "First stories"

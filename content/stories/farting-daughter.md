@@ -1,6 +1,6 @@
 ---
 title: "The Farting Daughter-in-Law"
-korean: "방귀쟁이 며느리"
+study_title: "방귀쟁이 며느리"
 description: "A daughter-in-law has a talent that sends bowls flying."
 age: "Ages 6–7"
 level: "First stories"

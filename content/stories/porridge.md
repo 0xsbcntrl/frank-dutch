@@ -1,6 +1,6 @@
 ---
 title: "Grandmother’s red bean porridge"
-korean: "팥죽 할머니와 호랑이"
+study_title: "팥죽 할머니와 호랑이"
 description: "A hungry tiger returns to a kitchen where unexpected helpers are waiting."
 age: "Ages 9–10"
 level: "Growing readers"

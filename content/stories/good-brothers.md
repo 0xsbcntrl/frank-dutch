@@ -1,6 +1,6 @@
 ---
 title: "The good brothers"
-korean: "의좋은 형제"
+study_title: "의좋은 형제"
 description: "Two farmers come up with the same secret gift."
 age: "Ages 5–6"
 level: "First stories"

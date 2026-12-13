@@ -1,0 +1,19 @@
+{{- $path := . -}}
+{{- $asset := resources.Get (printf "frank-study/%s" $path) -}}
+{{- with $asset -}}
+  {{- $data := . | transform.Unmarshal -}}
+  {{- $valid := false -}}
+  {{- if reflect.IsMap $data -}}
+    {{- if hasPrefix $path "audio/" -}}
+      {{- $valid = and (reflect.IsSlice $data.packs) $data.packs (reflect.IsMap $data.clips) $data.clips -}}
+    {{- else if eq $path "word-examples.json" -}}
+      {{- $valid = and (reflect.IsMap $data.words) $data.words -}}
+    {{- else -}}
+      {{- $valid = $data -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $valid -}}{{ errorf "Empty or incomplete reader data: %s" $path }}{{- end -}}
+{{- else -}}
+  {{- errorf "Missing reader data: %s" $path -}}
+{{- end -}}
+{{- return ($asset | resources.Copy $path | fingerprint) -}}

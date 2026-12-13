@@ -1,6 +1,6 @@
 ---
 title: "O velho e os duendes"
-korean: "혹부리 영감"
+study_title: "혹부리 영감"
 description: "Uma noite de canto dá resultados muito diferentes para dois vizinhos."
 age: "De 7 a 8 anos"
 level: "Growing readers"

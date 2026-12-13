@@ -1,5 +1,6 @@
 import { ui } from './ui-language.mjs';
 import { assetURL } from './asset-url.mjs';
+import { normalizeStudyText } from './study-key.mjs';
 
 const wordIndex = assetURL('audioIndex', './audio/index.json');
 const phraseIndex = assetURL('phraseAudioIndex', './audio/examples/index.json');
@@ -57,7 +58,7 @@ export async function playKorean(text, status, library) {
   const request = { controller, status };
   currentRequest = request;
   const indexURL = library === 'examples' ? phraseIndex : wordIndex;
-  const written = text.normalize('NFC').trim().replace(/\s+/gu, ' ');
+  const written = normalizeStudyText(text);
   try {
     audioContext ??= new AudioContext();
     // Resume while the Listen click still grants playback permission on mobile.

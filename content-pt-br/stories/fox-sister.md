@@ -1,6 +1,6 @@
 ---
 title: "A irmã raposa"
-korean: "여우 누이"
+study_title: "여우 누이"
 description: "Um irmão descobre por que os animais estão desaparecendo à noite."
 age: "De 11 a 12 anos"
 level: "Longer tales"

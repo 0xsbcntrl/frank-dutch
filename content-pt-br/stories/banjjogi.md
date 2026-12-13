@@ -1,6 +1,6 @@
 ---
 title: "Banjjogi"
-korean: "반쪽이"
+study_title: "반쪽이"
 description: "Um menino chamado Banjjogi está numa trilha da floresta encarando um tigre."
 age: "De 8 a 9 anos"
 level: "Growing readers"

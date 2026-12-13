@@ -1,6 +1,6 @@
 ---
 title: "Os dois reis das estrelas"
-korean: "대별왕과 소별왕"
+study_title: "대별왕과 소별왕"
 description: "Dois irmãos cultivam flores para decidir quem vai governar os vivos."
 age: "13–14 anos"
 level: "Reading classics"

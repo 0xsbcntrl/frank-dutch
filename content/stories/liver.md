@@ -1,6 +1,6 @@
 ---
 title: "The rabbit and the Dragon King"
-korean: "토끼와 용왕"
+study_title: "토끼와 용왕"
 description: "A quick-thinking rabbit talks its way out of an underwater palace."
 age: "Ages 7–8"
 level: "Growing readers"

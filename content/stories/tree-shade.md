@@ -1,6 +1,6 @@
 ---
 title: "The Young Man Who Bought a Tree’s Shade"
-korean: "나무 그늘을 산 총각"
+study_title: "나무 그늘을 산 총각"
 description: "A young man buys a tree’s shade and follows it."
 age: "Ages 7–8"
 level: "Growing readers"

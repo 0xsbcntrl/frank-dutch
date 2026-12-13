@@ -1,6 +1,6 @@
 ---
 title: "Gangnim, mensageiro do mundo dos mortos"
-korean: "강림도령"
+study_title: "강림도령"
 description: "Um mensageiro recebe a missão de trazer consigo o rei dos mortos."
 age: "13–14 anos"
 level: "Reading classics"

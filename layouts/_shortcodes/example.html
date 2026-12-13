@@ -1,7 +1,9 @@
-{{- $tokens := partial "korean-tokens.html" (.Get 0) -}}
+{{- $tokens := partial "study-tokens.html" (.Get 0 | default "") -}}
+{{- $meaning := strings.TrimSpace (.Get 1 | default "") -}}
+{{- if not $meaning -}}{{ errorf "An example needs a translation at %s" .Position }}{{- end -}}
 {{- $phrase := delimit (apply $tokens "index" "." "surface") " " -}}
 <div class="example">
-  <p class="korean-line" lang="ko">{{ partial "korean-line.html" $tokens }}</p>
-  <p class="gloss-line">{{ .Get 1 }}</p>
+  <p class="korean-line" lang="{{ site.Params.study_language }}">{{ partial "study-line.html" $tokens }}</p>
+  <p class="gloss-line">{{ $meaning }}</p>
   {{ partial "phrase-reading.html" $phrase }}
 </div>

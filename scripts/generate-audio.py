@@ -11,6 +11,7 @@ import numpy as np
 import sherpa_onnx
 
 from audio_mp3 import make_mp3
+from study_key import normalize_study_text
 
 
 SPEAKING_SPEED = 0.70
@@ -26,6 +27,7 @@ class ExerciseAudio(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "button" and (phrase := attrs.get("data-say")):
+            phrase = normalize_study_text(phrase)
             if attrs.get("data-audio-library") == "examples":
                 self.examples.add(phrase)
             else:
@@ -108,7 +110,7 @@ def example_terms(site, exercises):
     readings = word_readings(site)
     return [
         (phrase, readings.get(phrase, phrase))
-        for phrase in sorted({" ".join(phrase.split()) for phrase in phrases})
+        for phrase in sorted({normalize_study_text(phrase) for phrase in phrases})
     ]
 
 

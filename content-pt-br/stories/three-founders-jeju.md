@@ -1,6 +1,6 @@
 ---
 title: "Os três fundadores de Jeju"
-korean: "삼성신화"
+study_title: "삼성신화"
 description: "Três homens saem da terra na lenda de origem de Jeju."
 age: "De 9 a 10 anos"
 level: "Growing readers"

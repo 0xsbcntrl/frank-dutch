@@ -1,6 +1,6 @@
 ---
 title: "Dangun e a fundação de Gojoseon"
-korean: "단군 신화"
+study_title: "단군 신화"
 description: "Um urso e um tigre buscam virar humanos num mito sobre o primeiro reino da Coreia."
 age: "De 11 a 12 anos"
 level: "Longer tales"

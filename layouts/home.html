@@ -1,5 +1,10 @@
 {{ define "main" }}
 <main id="content" class="shell">
+  {{ if eq hugo.Environment "collection" }}
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <ul>{{ range site.Sections }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{ else }}
   <section class="hero" aria-labelledby="home-title">
     <div class="hero-copy">
       <p class="eyebrow"><span lang="ko">한글</span> / {{ T "frank-reading-room" }}</p>
@@ -27,6 +32,7 @@
     {{ else }}
       {{ errorf "Featured story %q is missing in %s" $slug site.Language.Lang }}
     {{ end }}
+  {{ end }}
   {{ end }}
 </main>
 {{ end }}

@@ -1,6 +1,6 @@
 ---
 title: "O boiadeiro e a tecelã"
-korean: "견우와 직녀"
+study_title: "견우와 직녀"
 description: "Um boiadeiro e uma tecelã precisam achar um jeito de atravessar a Via Láctea."
 age: "De 8 a 9 anos"
 level: "Growing readers"
