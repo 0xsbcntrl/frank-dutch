@@ -1,419 +1,327 @@
+"""Verify what the production Hugo build actually ships, at root and at its project URL."""
+
 from hashlib import sha256
 from html.parser import HTMLParser
-from pathlib import Path
-from urllib.parse import unquote, urlsplit
 import json
+import os
+from pathlib import Path
+import posixpath
 import re
-import tomllib
+import subprocess
+import sys
+import tempfile
 import unittest
+from urllib.parse import unquote, urljoin, urlsplit
+import xml.etree.ElementTree as ET
 
-PUBLIC = Path("public")
-SITE_URL = urlsplit(tomllib.loads(Path("hugo.toml").read_text(encoding="utf-8"))["baseURL"])
-BASE = SITE_URL.path
-HANGUL = re.compile(r"[가-힣]")
+ROOT = Path(__file__).resolve().parents[1]
+# Release policy from FD-16, independent of the Hugo config under test.
+PROJECT = "https://0xsbcntrl.github.io/frank-dutch/"
+ROOT_BASE = "https://example.invalid/"
+START = "lessons/pronunciation/sounds/"
+WORDS = "lessons/everyday/first-words/"
+LOCALES = {"en": "", "pt-BR": "pt-br/"}
+FINGERPRINT = re.compile(r"\.[0-9a-f]{64}(?=\.[^.]+$)")
+
+
+def clean(text):
+    return " ".join(text.split())
 
 
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.tags = []
-        self.words = []
-        self.lines = []
-        self.full_lines = []
-        self.answers = []
-        self.word = None
-        self.line = None
-        self.answer = None
+        self.active = []
+        self.text = {}
         self.feed(path.read_text(encoding="utf-8"))
+        self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
-        if tag == "p" and "study-line" in attrs.get("class", "").split():
-            self.line = ""
-            self.full_line = ""
-        if tag == "p" and attrs.get("class") == "recall-answer":
-            self.answer = ""
-        if tag == "button" and "data-word" in attrs:
-            self.word = attrs
-            self.words.append(attrs)
-            attrs["surface"] = ""
-
-    def handle_data(self, data):
-        if self.answer is not None:
-            self.answer += data
-        if self.word is not None:
-            self.word["surface"] += data
-        if self.line is not None:
-            self.full_line += data
-            if self.word is None:
-                self.line += data
+        if tag in ("p", "button", "summary"):
+            self.active.append((tag, id(attrs)))
+            self.text[id(attrs)] = ""
 
     def handle_endtag(self, tag):
-        if tag == "p" and self.answer is not None:
-            self.answers.append(self.answer)
-            self.answer = None
-        if tag == "p" and self.line is not None:
-            self.lines.append(self.line)
-            self.full_lines.append(self.full_line)
-            self.line = None
-        if tag == "button":
-            self.word = None
+        if self.active and self.active[-1][0] == tag:
+            self.active.pop()
 
-    def select(self, tag, *, attr=None, value=None):
-        return [
-            attrs for name, attrs in self.tags
-            if tag == name and (attr is None or attrs.get(attr) == value)
-        ]
+    def handle_data(self, data):
+        for _, key in self.active:
+            self.text[key] += data
+
+    def select(self, tag, *, attr=None, value=None, **attrs):
+        # The content-slice tests also use this parser for their isolated builds.
+        if attr is not None:
+            attrs[attr] = value
+        return [row for name, row in self.tags if name == tag and
+                all(row.get(key) == value for key, value in attrs.items())]
+
+    @property
+    def words(self):
+        return [dict(row, surface=self.content(row)) for row in self.select("button") if "data-word" in row]
+
+    @property
+    def full_lines(self):
+        return [self.content(row) for row in self.classes("p", "study-line")]
+
+    @property
+    def answers(self):
+        return [self.content(row) for row in self.classes("p", "recall-answer")]
+
+    def classes(self, tag, name):
+        return [row for row in self.select(tag) if name in row.get("class", "").split()]
+
+    def attr(self, tag, attr):
+        return [row[attr] for row in self.select(tag) if attr in row]
+
+    def content(self, attrs):
+        return clean(self.text[id(attrs)])
+
+
+def route(path):
+    return path.removesuffix("index.html")
+
+
+def locations(path):
+    return [node.text for node in ET.parse(path).findall(".//{*}loc")]
 
 
 class PublishedSite(unittest.TestCase):
-    def test_reader_assets_use_content_fingerprints_in_both_languages(self):
-        for locale in ("", "pt-br"):
-            page = Page(PUBLIC / locale / "lessons/everyday/numbers/index.html")
-            [vocabulary] = page.select("script", attr="id", value="frank-vocabulary")
-            [stylesheet] = [
-                link["href"] for link in page.select("link", attr="rel", value="stylesheet")
-                if link["href"].startswith(BASE + "site.")
-            ]
-            assets = {
-                "vocabulary.mjs": vocabulary["src"],
-                "site.css": stylesheet,
-                "audio/index.json": vocabulary["data-audio-index"],
-                "audio/examples/index.json": vocabulary["data-phrase-audio-index"],
-                "word-examples.json": vocabulary["data-examples"],
-                "pt-br-glosses.json": vocabulary["data-glosses"],
-            }
-            for name, url in assets.items():
-                with self.subTest(asset=name, locale=locale):
-                    self.assertTrue(url.startswith(BASE))
-                    versioned = PUBLIC / url.removeprefix(BASE)
-                    content = versioned.read_bytes()
-                    source = Path(name)
-                    self.assertEqual(versioned.relative_to(PUBLIC), source.with_name(
-                        f"{source.stem}.{sha256(content).hexdigest()}{source.suffix}"
-                    ))
-                    if name == "vocabulary.mjs":
-                        self.assertNotIn(b"from \"./", content)
-                    else:
-                        self.assertEqual(content, (PUBLIC / name).read_bytes())
+    @classmethod
+    def setUpClass(cls):
+        work = Path(cls.enterClassContext(tempfile.TemporaryDirectory(prefix="frank-dutch-site-")))
+        cls.sites = {}
+        for base, name in ((ROOT_BASE, "root"), (PROJECT, "project")):
+            supplied = os.environ.get("FD18_CANDIDATE") if base == PROJECT else None
+            output = Path(supplied).resolve() if supplied else work / name
+            if not supplied:
+                command = ["hugo", "--environment", "production", "--minify", "--panicOnWarning",
+                           "--destination", str(output)]
+                if base == ROOT_BASE:
+                    command.extend(["--baseURL", base])
+                subprocess.run(command, cwd=ROOT, check=True, timeout=120)
+            cls.sites[base] = (output, {
+                route(path.relative_to(output).as_posix()): Page(path) for path in output.rglob("*.html")
+            })
 
-    def test_internal_navigation_and_assets_use_the_project_prefix(self):
-        for path in PUBLIC.rglob("index.html"):
-            if "/page/" in str(path):
-                continue
-            for tag, attrs in Page(path).tags:
-                if tag not in ("a", "img", "link", "script"):
+    def local_file(self, url, base, output, page=""):
+        resolved = urlsplit(urljoin(base + page, url))
+        site = urlsplit(base)
+        self.assertEqual((resolved.scheme, resolved.netloc), (site.scheme, site.netloc), url)
+        path = unquote(resolved.path)
+        self.assertEqual(posixpath.normpath(path) + ("/" if path.endswith("/") and path != "/" else ""), path, url)
+        self.assertTrue(path.startswith(site.path), (page, url))
+        target = output / path.removeprefix(site.path)
+        if path.endswith("/"):
+            target /= "index.html"
+        self.assertTrue(target.is_file(), (page, url))
+        return target
+
+    def test_inventory_and_all_linked_assets(self):
+        for base, (output, pages) in self.sites.items():
+            subprocess.run([sys.executable, str(ROOT / "scripts/check-release.py"), str(output)], check=True)
+            references = set()
+            for path, page in pages.items():
+                for tag, row in page.tags:
+                    for attr in ("href", "src", "data-audio-index", "data-phrase-audio-index", "data-examples", "data-glosses"):
+                        if not (url := row.get(attr)):
+                            continue
+                        address = urlsplit(urljoin(base + path, url))
+                        if address.netloc == urlsplit(base).netloc:
+                            self.local_file(url, base, output, path)
+                        else:
+                            self.assertEqual((tag, attr, address.scheme), ("a", "href", "https"), (path, url))
+                            self.assertEqual(row.get("aria-haspopup"), "dialog", (path, url))
+                            self.assertNotEqual(row.get("target"), "_blank", (path, url))
+                            self.assertTrue(all(row.get(field) for field in ("data-reference", "data-publisher", "data-reference-note")))
+                            [frame] = page.select("iframe", id="reference-frame")
+                            self.assertIn("sandbox", frame)
+                            self.assertNotIn("src", frame)
+                            references.add(url)
+            self.assertTrue(references)
+
+    def test_routes_alternates_and_indexing(self):
+        for base, (output, pages) in self.sites.items():
+            self.assertCountEqual(locations(output / "sitemap.xml"),
+                                  [base + part for part in ("en/sitemap.xml", "pt-br/sitemap.xml")])
+            en = {path for path in pages if not path.startswith(("pt-br/", "en/"))}
+            br = {path.removeprefix("pt-br/") for path in pages if path.startswith("pt-br/")}
+            self.assertEqual(en, br)
+            alias = pages["en/"]
+            self.assertEqual(alias.select("link", rel="canonical")[0]["href"], base)
+            self.assertEqual(alias.select("meta", **{"http-equiv": "refresh"})[0]["content"], "0; url=" + base)
+            for locale, mount in LOCALES.items():
+                sitemap = output / locale.lower() / "sitemap.xml"
+                self.assertCountEqual(locations(sitemap), [base + mount + path for path in en - {"404.html"}])
+                for path in en:
+                    with self.subTest(base=base, path=mount + path):
+                        page = pages[mount + path]
+                        [html] = page.select("html")
+                        self.assertEqual(html["lang"].lower(), locale.lower())
+                        self.assertEqual([link["href"] for link in page.select("link", rel="canonical")], [base + mount + path])
+                        self.assertCountEqual([(link["hreflang"], link["href"]) for link in page.select("link", rel="alternate")],
+                                              [(lang, base + part + path) for lang, part in LOCALES.items()])
+                        other, directory = next((lang, part) for lang, part in LOCALES.items() if lang != locale)
+                        [switch] = page.classes("a", "language-switch")
+                        self.assertEqual((switch["hreflang"], urljoin(base, switch["href"])), (other, base + directory + path))
+                        self.assertNotRegex(" ".join(row["content"] for row in page.select("meta", name="robots")), r"\bnoindex\b")
+            rules = [line.strip() for line in (output / "robots.txt").read_text().splitlines() if line.strip()]
+            self.assertIn("User-agent: *", rules)
+            self.assertFalse(any(re.match(r"(?i)disallow\s*:\s*\S", line) for line in rules), rules)
+
+    def reader_assets(self, base, output, page):
+        [entry] = page.select("script", id="frank-vocabulary")
+        self.assertEqual(entry["data-study-language"], "nl")
+        self.assertEqual(entry["type"], "module")
+        urls = {"vocabulary.mjs": entry["src"]}
+        for attr, name in (("audio-index", "audio/index.json"), ("phrase-audio-index", "audio/examples/index.json"),
+                           ("examples", "word-examples.json"), ("glosses", "pt-br-glosses.json")):
+            urls[name] = entry[f"data-{attr}"]
+        for name in ("site.css", "browse.mjs", "references.mjs"):
+            candidates = page.attr("link", "href") if name.endswith(".css") else page.attr("script", "src")
+            [urls[name]] = [url for url in candidates if FINGERPRINT.sub("", urlsplit(url).path) == urlsplit(base).path + name]
+        if page.classes("section", "home-story"):
+            [urls["featured-story.mjs"]] = [url for url in page.attr("script", "src") if "/featured-story." in url]
+        for name, url in urls.items():
+            file = self.local_file(url, base, output)
+            stem, ext = name.rsplit(".", 1)
+            self.assertEqual(file.relative_to(output).as_posix(), f"{stem}.{sha256(file.read_bytes()).hexdigest()}.{ext}")
+            if name == "site.css":
+                for font in re.findall(r'url\(["\']?([^"\')]+)', file.read_text()):
+                    self.local_file(font, base, output, file.name)
+        return urls
+
+    def test_reader_assets_are_fingerprinted_on_every_page(self):
+        for base, (output, pages) in self.sites.items():
+            for path, page in pages.items():
+                if path == "en/":  # Hugo's language redirect has no reader UI.
                     continue
-                url = attrs.get("href") or attrs.get("src") or ""
-                link = urlsplit(url)
-                if link.scheme or link.netloc or not link.path:
+                with self.subTest(base=base, path=path):
+                    self.reader_assets(base, output, page)
+
+    def test_study_parity_and_complete_audio(self):
+        manifest = json.loads((ROOT / "release-data/audio/manifest.json").read_text())["clips"]
+        for base, (output, pages) in self.sites.items():
+            assets = self.reader_assets(base, output, pages[""])
+            def load(name):
+                return json.loads(self.local_file(assets[name], base, output).read_text())
+
+            glosses = load("pt-br-glosses.json")
+            examples = load("word-examples.json")["senses"]
+            words, phrases, senses, used_passages = set(), set(), set(), set()
+            for path, en in pages.items():
+                if path.startswith(("en/", "pt-br/")):
                     continue
-                with self.subTest(page=path, link=url):
-                    self.assertTrue(link.path.startswith(BASE))
-                    target = PUBLIC / unquote(link.path[len(BASE):])
-                    self.assertTrue(target.is_file() or (target / "index.html").is_file())
+                br = pages["pt-br/" + path]
+                with self.subTest(base=base, path=path):
+                    self.assertEqual(en.full_lines, br.full_lines)
+                    self.assertEqual(en.answers, br.answers)
+                    for tag, attr in (("button", "data-say"), ("span", "data-sound-pronunciation"),
+                                      ("p", "data-phrase-pronunciation"), ("p", "data-story-pronunciation"),
+                                      ("audio", "data-passage"), ("audio", "src")):
+                        self.assertEqual(en.attr(tag, attr), br.attr(tag, attr))
+                    en_words, br_words = ([row for row in page.select("button") if "data-word" in row] for page in (en, br))
+                    self.assertEqual(len(en_words), len(br_words))
+                    for a, b in zip(en_words, br_words):
+                        self.assertEqual((en.content(a), a["data-word"], a["data-gloss-key"], a["class"]),
+                                         (br.content(b), b["data-word"], b["data-gloss-key"], b["class"]))
+                        self.assertEqual((a["lang"], b["lang"]), ("nl", "nl"))
+                        self.assertEqual(a["data-gloss"], a["data-gloss-key"])
+                        self.assertEqual(b["data-gloss"], glosses[a["data-gloss-key"]])
+                        words.update([en.content(a), a["data-word"]])
+                        senses.add((a["data-word"], a["data-gloss-key"]))
+                    lines, answers = en.full_lines, en.answers
+                    for page in (en, br):
+                        cards = page.classes("details", "recall")
+                        self.assertEqual(len(cards), len(answers))
+                        self.assertTrue(all("open" not in card for card in cards))
+                    lesson_clips = en.attr("button", "data-say")
+                    example_clips = en.select("button", **{"data-audio-library": "examples"})
+                    example_text = [row["data-say"] for row in example_clips]
+                    self.assertEqual(example_text, en.attr("p", "data-phrase-pronunciation"))
+                    if path.startswith("lessons/"):
+                        self.assertEqual(example_text, lines + answers)
+                    phrases.update(example_text)
+                    words.update(set(lesson_clips) - set(example_text))
+                    spreads = en.classes("section", "spread")
+                    passages = en.select("audio")
+                    self.assertEqual(len(passages), len(spreads))
+                    if spreads:
+                        self.assertEqual([line for row in passages for line in row["data-passage"].splitlines()], lines)
+                        self.assertEqual(en.attr("p", "data-story-pronunciation"), lines)
+                        for row in passages:
+                            self.assertIn("controls", row)
+                            self.assertEqual(row["preload"], "none")
+                            digest = sha256(f'{row["data-passage-revision"]}\n{row["data-passage"]}'.encode()).hexdigest()[:20]
+                            clip = self.local_file(row["src"], base, output)
+                            self.assertEqual(clip.name, digest + ".mp3")
+                            approved = ROOT / "fixtures/fd-08/audio/passages" / clip.name
+                            self.assertEqual(sha256(clip.read_bytes()).digest(), sha256(approved.read_bytes()).digest())
+                            used_passages.add(clip)
 
-    def test_all_external_references_preview_in_the_same_page(self):
-        reference_count = 0
-        for path in PUBLIC.rglob("*.html"):
-            page = Page(path)
-            for link in page.select("a"):
-                self.assertNotEqual(link.get("target"), "_blank", f"New-window link in {path}")
-                target = urlsplit(link.get("href", ""))
-                if target.scheme not in {"http", "https"} or target.netloc == SITE_URL.netloc:
-                    continue
-                self.assertEqual(link.get("aria-haspopup"), "dialog", f"External link in {path}")
-                for field in ("data-reference", "data-publisher", "data-reference-note"):
-                    self.assertTrue(link.get(field), f"Missing {field} for {target.geturl()}")
-                self.assertEqual(len(page.select("dialog", attr="id", value="reference-dialog")), 1)
-                reference_count += 1
-        self.assertGreaterEqual(reference_count, 14)
+            self.assertEqual(used_passages, set((output / "audio/passages").glob("*.mp3")))
+            self.assertTrue(senses)
+            for lemma, gloss in senses:
+                [sense] = [row for row in examples[lemma] if gloss in row["match"]]
+                self.assertIn(len(sense["examples"]), (2, 3))
+                self.assertEqual(len({row[0] for row in sense["examples"]}), len(sense["examples"]))
+                for dutch, en, target, _source, br in sense["examples"]:
+                    self.assertTrue(en.strip() and br.strip() and target)
+                    self.assertRegex(dutch, rf"(?i)(?<!\w){re.escape(target)}(?!\w)")
+                    phrases.add(dutch)
+            self.assertEqual({(lemma, gloss) for lemma, rows in examples.items() for row in rows for gloss in row["match"]}, senses)
+            for name, required in (("audio/index.json", words), ("audio/examples/index.json", phrases)):
+                index = load(name)
+                self.assertEqual(set(index["clips"]), required)
+                packs = [self.local_file(pack, base, output, name).read_bytes() for pack in index["packs"]]
+                for text, (pack, start, size) in index["clips"].items():
+                    self.assertTrue(0 <= pack < len(packs) and start >= 0 and size > 100, text)
+                    clip = packs[pack][start:start + size]
+                    self.assertEqual(len(clip), size, text)
+                    self.assertEqual(sha256(clip).hexdigest(), manifest[text]["sha256"], text)
 
-    def test_home_links_to_first_words_hangul_and_stories(self):
-        home = Page(PUBLIC / "index.html")
-        links = {a["href"] for a in home.select("a") if "href" in a}
-        self.assertTrue({
-            BASE + "lessons/everyday/first-words/",
-            BASE + "lessons/hangul/",
-            BASE + "stories/",
-            BASE + "vocabulary/",
-        }.issubset(links))
+    def test_curriculum_and_story_discovery(self):
+        for base, (_, pages) in self.sites.items():
+            for mount in LOCALES.values():
+                def hrefs(page, cls):
+                    return [urljoin(base, row["href"]) for row in pages[mount + page].classes("a", cls)]
 
-    def test_home_has_one_fallback_card_and_a_shared_pool_of_localized_stories(self):
-        pools = []
-        for locale in ("", "pt-br"):
-            home = Page(PUBLIC / locale / "index.html")
-            [card] = home.select("section", attr="class", value="home-story")
-            self.assertIn("data-home-story", card)
-            choices = [tags["data-home-story-choice"] for tags in home.select("template")]
-            self.assertGreaterEqual(len(set(choices)), 6)
-            self.assertEqual(len(choices), len(set(choices)))
-            pools.append(choices)
-            for slug in choices:
-                self.assertTrue((PUBLIC / locale / "stories" / slug / "index.html").is_file())
-            [entry] = [attrs for attrs in home.select("script")
-                       if attrs.get("src", "").startswith(BASE + "featured-story.")]
-            self.assertEqual(entry["type"], "module")
-        self.assertEqual(*pools)
-
-    def test_browse_lists_every_reader_page_and_story_group(self):
-        directories = ("lessons", "stories")
-        expected = {BASE, BASE + "vocabulary/"}
-        for directory in directories:
-            expected.update(BASE + path.parent.relative_to(PUBLIC).as_posix() + "/"
-                            for path in (PUBLIC / directory).rglob("index.html"))
-        for page_path in ["index.html", "lessons/hangul/alphabet/index.html", "stories/persimmon/index.html"]:
-            with self.subTest(page=page_path):
-                page = Page(PUBLIC / page_path)
-                [menu] = page.select("details", attr="class", value="browse-menu")
-                self.assertNotIn("open", menu)
-                links = [link for link in page.select("a") if "data-browse-page" in link]
-                self.assertEqual({urlsplit(link["href"]).path for link in links}, expected)
-                self.assertEqual(len([link for link in links if link.get("aria-current") == "page"]), 1)
-                story_groups = {link["href"].split("#", 1)[1] for link in links if "#" in link["href"]}
-                story_index = Page(PUBLIC / "stories/index.html")
-                self.assertEqual(story_groups, {group["id"] for group in story_index.select(
-                    "section", attr="class", value="story-group")})
-
-    def test_story_reference_dialogs_offer_credited_embeds_or_explain_unavailability(self):
-        for path in (PUBLIC / "stories").glob("*/index.html"):
-            with self.subTest(story=path.parent.name):
-                page = Page(path)
-                [link] = [attrs for attrs in page.select("a") if attrs.get("data-reference")]
-                embed = urlsplit(link.get("data-reference-embed", ""))
-                if embed.netloc:
-                    self.assertEqual(embed.scheme, "https")
-                    self.assertTrue(link["data-embed-publisher"])
-                else:
-                    self.assertTrue(link["data-embed-note"])
-                [frame] = page.select("iframe", attr="id", value="reference-frame")
-                self.assertNotIn("src", frame)
-                self.assertIn("sandbox", frame)
-
-    def test_each_story_ends_with_a_localized_context_card_and_source(self):
-        for locale, title in (("", "Behind the story"), ("pt-br", "Por trás da história")):
-            for path in (PUBLIC / locale / "stories").glob("*/index.html"):
-                with self.subTest(story=path):
-                    page = Page(path)
-                    [card] = page.select("section", attr="id", value="behind-the-story")
-                    [heading] = page.select("h2", attr="id", value=card["aria-labelledby"])
-                    self.assertIn(title, path.read_text(encoding="utf-8"))
-                    after_spread = max(i for i, (tag, attrs) in enumerate(page.tags)
-                                       if tag == "section" and attrs.get("class") == "spread")
-                    card_start = page.tags.index(("section", card))
-                    next_nav = next(i for i, (tag, attrs) in enumerate(page.tags)
-                                    if tag == "nav" and attrs.get("class") == "series-nav")
-                    self.assertLess(after_spread, card_start)
-                    self.assertGreater(page.tags.index(("h2", heading)), card_start)
-                    card_content = page.tags[card_start:next_nav]
-                    self.assertGreaterEqual(sum(tag == "p" for tag, _ in card_content), 3)
-                    [source] = [attrs for tag, attrs in card_content if tag == "a" and "data-reference" in attrs]
-                    self.assertEqual(urlsplit(source["href"]).scheme, "https")
-                    self.assertTrue(source.get("data-reference-embed") or source.get("data-embed-note"))
-
-    def test_each_story_audio_player_covers_the_complete_passage(self):
-        for path in (PUBLIC / "stories").glob("*/index.html"):
-            page = Page(path)
-            players = page.select("audio")
-            self.assertEqual(len(players), 2)
-            spoken = []
-            for player in players:
-                script = player["data-passage"]
-                spoken.extend(script.splitlines())
-                self.assertIn("controls", player)
-                self.assertEqual(player["preload"], "none")
-                name = sha256(script.encode()).hexdigest()[:20] + ".mp3"
-                self.assertEqual(player["src"], BASE + "audio/passages/" + name)
-                clip = (PUBLIC / "audio" / "passages" / name).read_bytes()
-                self.assertGreater(len(clip), 15_000)
-                self.assertEqual(clip[0], 0xFF)
-                self.assertEqual(clip[1] & 0xE0, 0xE0)
-            self.assertEqual(spoken, page.full_lines)
-
-    def test_story_pronunciation_is_optional_and_covers_every_korean_line(self):
-        for root in (PUBLIC, PUBLIC / "pt-br"):
-            for path in (root / "stories").glob("*/index.html"):
-                with self.subTest(story=path):
-                    page = Page(path)
-                    [toggle] = [attrs for attrs in page.select("input") if "data-show-story-pronunciation" in attrs]
-                    self.assertEqual(toggle["type"], "checkbox")
-                    self.assertNotIn("checked", toggle)
-                    [label] = page.select("label", attr="class", value="story-pronunciation-toggle")
-                    self.assertIn("hidden", label)
-                    hints = [attrs for attrs in page.select("p") if "data-story-pronunciation" in attrs]
-                    self.assertEqual([hint["data-story-pronunciation"] for hint in hints], page.full_lines)
-                    self.assertTrue(all("hidden" in hint for hint in hints))
-
-    def test_story_spreads_and_word_glosses(self):
-        stories = sorted((PUBLIC / "stories").glob("*/index.html"))
-        self.assertGreaterEqual(len(stories), 12)
-        for path in stories:
-            with self.subTest(story=path.parent.name):
-                story = Page(path)
-                self.assertEqual(len(story.select("section", attr="class", value="spread")), 2)
-                self.assertGreaterEqual(len(story.select("details")), 2)
-                self.assertGreater(len(story.words), 20)
-                self.assertFalse(any(HANGUL.search(line) or "*" in line for line in story.lines))
-                for word in story.words:
-                    self.assertTrue(word["data-word"])
-                    self.assertTrue(word["data-gloss"])
-                    self.assertNotIn("*", word["data-word"])
-                    self.assertEqual(word["lang"], "ko")
-                for image in story.select("img"):
-                    self.assertTrue(image["alt"])
-
-    def test_story_collection_has_nine_or_more_stories_at_each_level(self):
-        catalogs = []
-        for locale in ("", "pt-br"):
-            page = Page(PUBLIC / locale / "stories/index.html")
-            counts = {}
-            catalog = []
-            for tag, attrs in page.tags:
-                if tag == "section" and attrs.get("class") == "story-group":
-                    group = attrs["id"]
-                    counts[group] = 0
-                if tag == "a" and attrs.get("class") == "story-card":
-                    counts[group] += 1
-                    catalog.append((group, attrs["href"].rstrip("/").rsplit("/", 1)[-1]))
-            self.assertEqual(list(counts), [
-                "first-stories", "growing-readers", "longer-tales", "reading-classics",
-            ])
-            self.assertGreaterEqual(sum(counts.values()), 65)
-            self.assertEqual(len(catalog), len({slug for _, slug in catalog}))
-            self.assertIn(("reading-classics", "nine-cloud-dream"), catalog)
-            for group, count in counts.items():
-                self.assertGreaterEqual(count, 9, group)
-            catalogs.append(catalog)
-        self.assertEqual(*catalogs)
-
-    def test_audio_packs_cover_words_and_listening_exercises(self):
-        audio = PUBLIC / "audio"
-        index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
-        packs = [(audio / name).read_bytes() for name in index["packs"]]
-        clips = index["clips"]
-        for path in PUBLIC.rglob("index.html"):
-            page = Page(path)
-            terms = {word[field] for word in page.words for field in ("data-word", "surface")}
-            terms.update(
-                attrs["data-say"]
-                for tag, attrs in page.tags
-                if tag == "button" and "data-say" in attrs and "data-audio-library" not in attrs
-            )
-            for term in terms:
-                term = " ".join(term.split())
-                self.assertIn(term, clips, f"Missing audio for {term!r} in {path}")
-                bucket, start, length = clips[term]
-                clip = packs[bucket][start : start + length]
-                self.assertEqual(len(clip), length)
-                self.assertGreater(length, 100)
-                self.assertEqual(clip[0], 0xFF)
-                self.assertEqual(clip[1] & 0xE0, 0xE0)
-
-    def test_legacy_phrase_audio_still_covers_lessons_and_answers(self):
-        audio = PUBLIC / "audio" / "examples"
-        index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
-        packs = [(audio / name).read_bytes() for name in index["packs"]]
-        phrases = set()
-        for language in (PUBLIC, PUBLIC / "pt-br"):
-            for path in (language / "lessons").rglob("index.html"):
-                page = Page(path)
-                spoken = [attrs["data-say"] for attrs in page.select("button", attr="data-audio-library", value="examples")]
-                hints = [attrs["data-phrase-pronunciation"] for attrs in page.select("p") if "data-phrase-pronunciation" in attrs]
-                self.assertCountEqual(spoken, page.full_lines + page.answers, path)
-                self.assertEqual(hints, spoken, path)
-                cards = page.select("details", attr="class", value="recall")
-                self.assertEqual(len(cards), len(page.answers), path)
-                self.assertTrue(all("open" not in card for card in cards), path)
-                phrases.update(spoken)
-        self.assertIn("사과 세 개 주세요.", phrases)
-        # Production still has legacy popup clips. The isolated Dutch bundle has
-        # its own exact-coverage test in test_fd_07_audio.py.
-        clips = index["clips"]
-        self.assertLessEqual(phrases, clips.keys())
-        for bucket, start, length in clips.values():
-            clip = packs[bucket][start : start + length]
-            self.assertEqual(len(clip), length)
-            self.assertGreater(length, 100)
-            self.assertEqual(clip[0], 0xFF)
-            self.assertEqual(clip[1] & 0xE0, 0xE0)
-
-    def test_starter_vocabulary_and_story_share_the_same_headword(self):
-        lesson = Page(PUBLIC / "lessons/everyday/first-words/index.html")
-        story = Page(PUBLIC / "stories/persimmon/index.html")
-        for key in ("곶감", "호랑이", "아이"):
-            with self.subTest(word=key):
-                self.assertGreaterEqual(len([word for word in lesson.words if word["data-word"] == key]), 2)
-                self.assertGreaterEqual(len([word for word in story.words if word["data-word"] == key]), 2)
-
-    def test_lesson_sequence_connects_curriculum_groups(self):
-        hangul = Page(PUBLIC / "lessons/hangul/reading/index.html")
-        next_link = hangul.select("a", attr="class", value="next-page")
-        self.assertEqual([a["href"] for a in next_link], [BASE + "lessons/hangul/practice/"])
-        airport = Page(PUBLIC / "lessons/travel/airport/index.html")
-        next_link = airport.select("a", attr="class", value="next-page")
-        self.assertEqual([a["href"] for a in next_link], [BASE + "lessons/travel/metro/"])
-
-    def test_each_lesson_group_has_practice_in_both_languages(self):
-        sections = ("hangul", "everyday", "places", "travel")
-        following = ("everyday/first-words", "places/home", "travel/airport", None)
-        for section, after in zip(sections, following):
-            for locale in ("", "pt-br"):
-                prefix = BASE + (locale + "/" if locale else "") + "lessons/"
-                page = Page(PUBLIC / locale / "lessons" / section / "practice/index.html")
-                self.assertGreaterEqual(len(page.answers), 8)
-                links = page.select("a", attr="class", value="next-page")
-                self.assertEqual([link["href"] for link in links], [prefix + after + "/"] if after else [])
-                self.assertIn(prefix + section + "/practice/", [
-                    link["href"] for link in page.select("a") if "data-browse-page" in link
-                ])
-
-    def test_color_swatches_retain_their_background_and_gloss(self):
-        colors = Page(PUBLIC / "lessons/everyday/colors/index.html")
-        swatches = colors.select("span", attr="class", value="swatch-color")
-        self.assertGreaterEqual(len(swatches), 15)
-        self.assertIn("background:#bc3c36", [s["style"] for s in swatches])
-        self.assertIn(("빨간색", "red"), {(w["data-word"], w["data-gloss"]) for w in colors.words})
-
-    def test_brazilian_portuguese_covers_the_full_curriculum(self):
-        localized = PUBLIC / "pt-br"
-        pages = [Path("index.html"), Path("vocabulary/index.html")]
-        for section in ["lessons", "stories"]:
-            pages.extend(path.relative_to(PUBLIC) for path in (PUBLIC / section).rglob("index.html"))
-        for path in pages:
-            with self.subTest(page=path):
-                english = Page(PUBLIC / path)
-                portuguese = Page(localized / path)
-                slug = str(path.parent).removeprefix(".").strip("/")
-                english_url = BASE + (slug + "/" if slug else "")
-                portuguese_url = BASE + "pt-br/" + (slug + "/" if slug else "")
-                for page, language, other_language, target in [
-                    (english, "en", "pt-BR", portuguese_url),
-                    (portuguese, "pt-br", "en", english_url),
-                ]:
-                    self.assertEqual(page.select("html")[0]["lang"].lower(), language)
-                    [switch] = page.select("a", attr="class", value="language-switch")
-                    self.assertEqual(switch["href"], target)
-                    self.assertEqual(switch["hreflang"], other_language)
-                self.assertEqual(portuguese.full_lines, english.full_lines)
-                self.assertEqual(portuguese.answers, english.answers)
-                self.assertEqual(
-                    [audio["src"] for audio in portuguese.select("audio")],
-                    [audio["src"] for audio in english.select("audio")],
-                )
-                for tag in ("table", "tr", "td", "th", "h2", "h3"):
-                    self.assertEqual(len(english.select(tag)), len(portuguese.select(tag)), tag)
-                self.assertEqual(
-                    [(word["data-word"], word["data-gloss-key"]) for word in portuguese.words],
-                    [(word["data-word"], word["data-gloss"]) for word in english.words],
-                )
-                for link in portuguese.select("a"):
-                    if "data-browse-page" in link:
-                        self.assertTrue(link["href"].startswith(BASE + "pt-br/"))
-
-    def test_brazilian_portuguese_glosses_cover_legacy_word_buttons(self):
-        translations = json.loads((PUBLIC / "pt-br-glosses.json").read_text(encoding="utf-8"))
-        for path in (PUBLIC / "pt-br").rglob("index.html"):
-            for word in Page(path).words:
-                self.assertEqual(translations[word["data-gloss-key"]], word["data-gloss"])
-        self.assertEqual(translations["home or house"], "casa ou lar")
+                self.assertEqual(hrefs(START, "next-page"), [base + mount + WORDS])
+                lesson = pages[mount + WORDS]
+                [nav] = lesson.classes("nav", "series-nav")
+                start = lesson.tags.index(("nav", nav))
+                end = next(i for i, (tag, _) in enumerate(lesson.tags) if tag == "footer")
+                self.assertEqual([urljoin(base, row["href"]) for tag, row in lesson.tags[start:end] if tag == "a"],
+                                 [base + mount + START])
+                taught = [lesson.content(row) for row in lesson.classes("p", "study-line")]
+                cards = [lesson.content(row) for row in lesson.classes("p", "recall-answer")]
+                self.assertIn("Eén huis blijft staan.", taught)
+                self.assertIn("Eén huis blijft staan.", cards)
+                for phrase in ("Drie huizen.", "De wolf blaast twee huizen om."):
+                    self.assertIn(phrase, cards)
+                    self.assertTrue(any(phrase.rstrip(".").casefold() in line.casefold() for line in taught))
+                self.assertTrue(any(lesson.content(row) == "huizen" and row.get("data-word") == "huis"
+                                    for row in lesson.classes("button", "is-focus")))
+                catalog = hrefs("stories/", "story-card")
+                featured = pages[mount].attr("template", "data-home-story-choice")
+                self.assertTrue(catalog)
+                self.assertCountEqual([base + mount + "stories/" + slug + "/" for slug in featured], catalog)
+                [fallback] = pages[mount].classes("section", "home-story")
+                self.assertIn(fallback["data-featured-slug"], featured)
+                for url in catalog:
+                    story = pages[url.removeprefix(base)]
+                    self.assertTrue(story.classes("section", "spread"))
+                    [note] = story.select("section", id="behind-the-story")
+                    [heading] = story.select("h2", id=note["aria-labelledby"])
+                    last_spread = max(story.tags.index(("section", row)) for row in story.classes("section", "spread"))
+                    self.assertLess(last_spread, story.tags.index(("section", note)))
+                    self.assertLess(story.tags.index(("section", note)), story.tags.index(("h2", heading)))
+                    [reference] = [row for row in story.select("a") if row.get("data-reference")]
+                    self.assertTrue(reference.get("data-embed-note"))
+                    if embed := reference.get("data-reference-embed"):
+                        self.assertEqual(urlsplit(embed).scheme, "https")
+                        self.assertTrue(reference.get("data-embed-publisher"))
+                    self.assertTrue(all(row.get("alt") for row in story.select("img") if "/art/" in row.get("src", "")))

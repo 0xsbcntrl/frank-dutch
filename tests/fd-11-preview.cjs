@@ -8,6 +8,8 @@ const playwright = require(process.env.PLAYWRIGHT || 'playwright');
 const output = resolve(process.argv[2]);
 const prefix = '/frank-dutch/';
 const storyPath = 'stories/drie-biggetjes/';
+const candidate = process.argv.includes('--candidate');
+const legacy = { words: '[{"word":"집","meanings":["home"]}]', featured: 'legacy-story' };
 const types = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg' };
 const matrix = [
@@ -67,11 +69,18 @@ async function run() {
           });
           await page.addInitScript(() => {
             Object.defineProperty(window, 'speechSynthesis', { get() { throw new Error('Expected recorded Dutch audio'); } });
-            const { start } = AudioBufferSourceNode.prototype;
+            const { start, stop } = AudioBufferSourceNode.prototype;
+            const active = new Set();
             window.played = [];
             AudioBufferSourceNode.prototype.start = function (...args) {
               start.apply(this, args);
-              window.played.push({ state: this.context.state, duration: this.buffer.duration });
+              active.add(this);
+              this.addEventListener('ended', () => active.delete(this), { once: true });
+              window.played.push({ state: this.context.state, duration: this.buffer.duration, concurrent: active.size });
+            };
+            AudioBufferSourceNode.prototype.stop = function (...args) {
+              stop.apply(this, args);
+              if ((args[0] || 0) <= this.context.currentTime) active.delete(this);
             };
           });
           const L = (en, br) => local ? br : en;
@@ -94,6 +103,20 @@ async function run() {
             assert.equal(last.state, 'running');
             assert.ok(last.duration > 0.4);
           };
+          if (candidate) {
+            await page.goto(home + 'vocabulary/');
+            const empty = page.locator('[data-empty]:visible');
+            assert.match(await empty.textContent(), L(/Tap a Dutch word/, /palavra em holandês/));
+            if (local) {
+              await page.evaluate(({ words, featured }) => {
+                localStorage.setItem('frank-korean.words.v1', words);
+                sessionStorage.setItem('frank-korean.featured-story', featured);
+              }, legacy);
+              await page.reload();
+              assert.match(await empty.textContent(), /palavra em holandês/);
+              assert.equal(await page.locator('[data-notebook] li').count(), 0);
+            }
+          }
           await page.goto(home);
           await fits();
           await page.locator('.hero .action').press('Enter');
@@ -158,7 +181,16 @@ async function run() {
           assert.ok(await popup.evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth));
           await fits();
           await play(listen, 'huizen');
-          await play(popup.getByRole('button', { name: L('Listen to example 1', 'Ouvir exemplo 1') }), 'Ik zie drie huizen.');
+          const example = popup.getByRole('button', { name: L('Listen to example 1', 'Ouvir exemplo 1') });
+          await play(example, 'Ik zie drie huizen.');
+          if (candidate) {
+            const count = await played();
+            await listen.tap();
+            await page.waitForFunction(count => window.played.length === count + 1, count);
+            await example.tap();
+            await page.waitForFunction(count => window.played.length === count + 2, count);
+            assert.deepEqual(await page.evaluate(() => played.slice(-2).map(row => row.concurrent)), [1, 1]);
+          }
           await save.press('Enter');
           await popup.getByRole('button', { name: L('Saved', 'Salva'), exact: true }).waitFor();
           await page.keyboard.press('Escape');
@@ -194,9 +226,15 @@ async function run() {
           await page.goForward();
           assert.equal(page.url(), other + storyPath);
           await notebook();
+          if (candidate && local) {
+            assert.deepEqual(await page.evaluate(() => ({
+              words: localStorage.getItem('frank-korean.words.v1'),
+              featured: sessionStorage.getItem('frank-korean.featured-story'),
+            })), legacy);
+          }
           assert.deepEqual(errors, []);
           assert.deepEqual(activity.filter(url => !localAsset(url) || /hangul|korean|scene-fixture/i.test(url)), []);
-          console.log(`${engine} ${browser.version()} · ${L('EN → pt-BR', 'pt-BR → EN')} · 320 CSS px: two narrations, recall, lexical matrix, focus, network recovery and saved word after history passed.`);
+          console.log(`${engine} ${browser.version()} · ${L('EN → pt-BR', 'pt-BR → EN')} · 320 CSS px: two narrations, recall, lexical matrix, focus, network recovery and saved word after history passed.${candidate ? ' Candidate: empty/legacy notebook and touch audio replacement passed.' : ''}`);
           await context.close();
         }
       } finally { await browser.close(); }

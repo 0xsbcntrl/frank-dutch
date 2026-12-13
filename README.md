@@ -18,8 +18,10 @@ Open `/frank-dutch/` or `/frank-dutch/pt-br/`. To check the actual publication o
 node --test
 site=$(mktemp -d)
 hugo --environment production --minify --panicOnWarning --destination "$site"
-python3 scripts/check-release.py "$site"
+FD18_CANDIDATE="$site" python3 -m unittest discover -s tests
 ```
+
+Install both requirements files listed below to run the Python audio and localization checks. `test_site.py` checks a fresh build at `/` and the candidate at `/frank-dutch/`; if `FD18_CANDIDATE` is unset, it also builds the project URL in a separate temporary directory. The [FD-18 review record](docs/adr/0001-migracao-para-holandes.fd-18.md) describes how to run browser checks against those exact candidate files, without publishing them.
 
 The `production` build publishes only the approved pilot. For editorial preview, use `hugo server --environment pilot --baseURL http://localhost:1313/frank-dutch/`; add `--buildDrafts` there to see the expansion. `collection` renders study annotations for the generators, not for learners. Neither `pilot` nor `collection` is a Pages build.
 

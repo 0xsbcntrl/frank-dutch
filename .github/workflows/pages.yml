@@ -27,26 +27,32 @@ jobs:
         with:
           hugo-version: '0.170.1'
           extended: true
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
       - name: Test JavaScript
         run: node --test
-      - name: Test the Dutch content slices
+      - name: Build the Dutch release candidate
+        run: |
+          destination=$(mktemp -d "$RUNNER_TEMP/frank-dutch-release.XXXXXX")
+          hugo --environment production --minify --panicOnWarning --destination "$destination"
+          echo "FD18_CANDIDATE=$destination" >> "$GITHUB_ENV"
+      - name: Install Chromium for the isolated preview
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/preview-browser" --no-save playwright@1.63.0
+          "$RUNNER_TEMP/preview-browser/node_modules/.bin/playwright" install --with-deps chromium
+          echo "PLAYWRIGHT=$RUNNER_TEMP/preview-browser/node_modules/playwright" >> "$GITHUB_ENV"
+      - name: Test the full site at root and at the project URL
         run: |
           python3 -m venv "$RUNNER_TEMP/study-tests"
-          "$RUNNER_TEMP/study-tests/bin/python" -m pip install -r scripts/requirements-pt-br.txt
-          # FD-18 replaces the legacy test_site expectations with release integration tests.
-          "$RUNNER_TEMP/study-tests/bin/python" -m unittest discover -s tests -p 'test_fd_*.py'
-      - name: Build and verify the Dutch release candidate
-        run: |
-          hugo --environment production --minify --panicOnWarning --destination "$RUNNER_TEMP/frank-dutch-release"
-          python3 scripts/check-release.py "$RUNNER_TEMP/frank-dutch-release"
+          "$RUNNER_TEMP/study-tests/bin/python" -m pip install -r scripts/requirements-pt-br.txt -r scripts/requirements-fd-02-elevenlabs.txt
+          "$RUNNER_TEMP/study-tests/bin/python" -m unittest discover -s tests
       - name: Verify the isolated preview and the candidate under the project prefix
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: |
           base=http://127.0.0.1:8416/frank-dutch/
           hugo --environment pilot --baseURL "$base" --destination "$RUNNER_TEMP/frank-dutch-preview" --minify --panicOnWarning
-          npm install --prefix "$RUNNER_TEMP/preview-browser" --no-save playwright@1.63.0
-          export PLAYWRIGHT="$RUNNER_TEMP/preview-browser/node_modules/playwright"
-          "$RUNNER_TEMP/preview-browser/node_modules/.bin/playwright" install --with-deps chromium
           verify() (
             directory=$1
             shift
@@ -57,9 +63,9 @@ jobs:
             node tests/fd-16-preview.cjs "$base" "$@"
           )
           verify "$RUNNER_TEMP/frank-dutch-preview"
-          hugo --environment production --baseURL "$base" --destination "$RUNNER_TEMP/frank-dutch-local" --minify --panicOnWarning
-          python3 scripts/check-release.py "$RUNNER_TEMP/frank-dutch-local"
-          verify "$RUNNER_TEMP/frank-dutch-local" --candidate
+          verify "$FD18_CANDIDATE" --candidate --canonical-base=https://0xsbcntrl.github.io/frank-dutch/
+          node tests/fd-10-preview.cjs "$FD18_CANDIDATE" --candidate
+          node tests/fd-11-preview.cjs "$FD18_CANDIDATE" --candidate
       - name: Upload downloadable preview (not Pages)
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -73,7 +79,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: frank-dutch-release-candidate-${{ github.sha }}
-          path: ${{ runner.temp }}/frank-dutch-release/
+          path: ${{ env.FD18_CANDIDATE }}/
           if-no-files-found: error
           retention-days: 14
       - name: Verify the public artifact is Dutch and targets the project URL
@@ -82,7 +88,7 @@ jobs:
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
           vars.FRANK_DUTCH_PAGES_ENABLED == 'true'
         run: |
-          home="$RUNNER_TEMP/frank-dutch-release/index.html"
+          home="$FD18_CANDIDATE/index.html"
           grep -Fq 'data-study-language=nl' "$home"
           grep -Fq 'rel=canonical href=https://0xsbcntrl.github.io/frank-dutch/ ' "$home"
           if grep -Eq '<meta name=robots content="?noindex' "$home"; then
@@ -93,7 +99,7 @@ jobs:
         if: *public_release
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: ${{ runner.temp }}/frank-dutch-release/
+          path: ${{ env.FD18_CANDIDATE }}/
 
   deploy:
     if: *public_release
