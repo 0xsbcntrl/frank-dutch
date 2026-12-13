@@ -82,19 +82,12 @@ jobs:
           path: ${{ env.FD18_CANDIDATE }}/
           if-no-files-found: error
           retention-days: 14
-      - name: Verify the public artifact is Dutch and targets the project URL
+      - name: Verify the Pages artifact matches the approved candidate
         if: &public_release >-
           github.repository == '0xsbcntrl/frank-dutch' && github.ref == 'refs/heads/main' &&
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
           vars.FRANK_DUTCH_PAGES_ENABLED == 'true'
-        run: |
-          home="$FD18_CANDIDATE/index.html"
-          grep -Fq 'data-study-language=nl' "$home"
-          grep -Fq 'rel=canonical href=https://0xsbcntrl.github.io/frank-dutch/ ' "$home"
-          if grep -Eq '<meta name=robots content="?noindex' "$home"; then
-            echo 'Refusing to publish a preview marked noindex.' >&2
-            exit 1
-          fi
+        run: python3 scripts/verify-publication.py "$FD18_CANDIDATE"
       - name: Upload Pages artifact
         if: *public_release
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
