@@ -54,6 +54,10 @@ export const dutchReadings = {
   },
   "Eén": {
     "hint": "ÉÉN",
+    "synthesis": {
+      "reason": "Sentence-initial capitalization does not change the stressed number.",
+      "text": "één"
+    },
     "written": "Eén"
   },
   "Eén huis blijft staan.": {
@@ -63,10 +67,6 @@ export const dutchReadings = {
     },
     "hint": "ÉÉN huis blijft STAAN.",
     "written": "Eén huis blijft staan."
-  },
-  "Het biggetje slaapt.": {
-    "hint": "Het BIG-ge-tje SLAAPT.",
-    "written": "Het biggetje slaapt."
   },
   "Het biggetje ziet de wolf.": {
     "hint": "Het BIG-ge-tje ziet de WOLF.",
@@ -103,10 +103,6 @@ export const dutchReadings = {
   "Ik wil één koffie.": {
     "hint": "Ik wil ÉÉN KOF-fie.",
     "written": "Ik wil één koffie."
-  },
-  "Ik zie drie biggetjes.": {
-    "hint": "Ik zie DRIE BIG-ge-tjes.",
-    "written": "Ik zie drie biggetjes."
   },
   "Ik zie drie huizen.": {
     "hint": "Ik zie DRIE HUI-zen.",

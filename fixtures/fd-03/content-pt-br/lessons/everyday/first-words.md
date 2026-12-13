@@ -28,4 +28,4 @@ Qual é a diferença entre [huizen](nl:) e [huis](nl:)?
 
 {{< recall "Duas casas caíram. Diga ‘Uma casa continua de pé’." "Eén huis blijft staan." >}}
 
-[Leia a cena de prática](../../stories/scene-fixture.md).
+[Leia Os três porquinhos](../../stories/drie-biggetjes.md).

@@ -66,8 +66,29 @@ def approved_clips():
     return clips
 
 
-def get_recordings(texts, ffmpeg, *, cache=None, api_key=None):
+def seed_recordings(bundle, ffmpeg):
+    """Recover recordings from a verified bundle without a private synthesis cache."""
+    manifest = load(bundle / "manifest.json")["clips"]
+    indexes = {library: load(library_path(bundle, library) / "index.json") for library in LIBRARIES}
+    plan = {library: {key: manifest[key]["text"] for key in index["clips"]}
+            for library, index in indexes.items()}
+    verify_bundle(bundle, plan, ffmpeg)
+    recordings = {}
+    for library, index in indexes.items():
+        directory = library_path(bundle, library)
+        packs = [(directory / name).read_bytes() for name in index["packs"]]
+        for key, (bucket, start, size) in index["clips"].items():
+            text = plan[library][key]
+            clip = packs[bucket][start:start + size]
+            if recordings.setdefault(text, clip) != clip:
+                raise ValueError(f"Conflicting recordings for {text!r} in {bundle}")
+    return recordings
+
+
+def get_recordings(texts, ffmpeg, *, cache=None, api_key=None, seed_bundle=None):
     recordings = approved_clips()
+    if seed_bundle is not None:
+        recordings = {**seed_recordings(seed_bundle, ffmpeg), **recordings}
     # Scope the synthesis cache to the voice and encoding contract, not the written lookup key.
     if cache is not None:
         cache = cache / digest(dump({**VOICE, "encoding": "mp3-24000-mono-40k-lead75-tail270-v1"}).encode())
@@ -191,6 +212,7 @@ def main():
     parser.add_argument("--authored", type=Path, default=ROOT / "data/pronunciations.json")
     parser.add_argument("--output", type=Path, help="new or empty audio directory (or existing bundle with --check)")
     parser.add_argument("--cache", type=Path, help="private folder for paid recordings, reusable offline")
+    parser.add_argument("--seed-bundle", type=Path, help="reuse MP3 slices from a previously verified bundle")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", action="store_true", help="list normalized clip keys and their synthesis text")
     mode.add_argument("--check", action="store_true", help="validate a previously generated bundle")
@@ -217,7 +239,7 @@ def main():
         if args.synthesize and not key:
             raise ValueError("Set ELEVENLABS_API_KEY before requesting paid recordings")
         texts = {text for clips in plan.values() for text in clips.values()}
-        recordings = get_recordings(texts, ffmpeg, cache=args.cache, api_key=key)
+        recordings = get_recordings(texts, ffmpeg, cache=args.cache, api_key=key, seed_bundle=args.seed_bundle)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
             staged = Path(tmp) / "audio"

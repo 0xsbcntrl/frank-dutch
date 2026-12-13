@@ -31,6 +31,10 @@ if (dialog) {
       if (embed) {
         embedPublisher.textContent = link.dataset.embedPublisher + ' · ' + ui.embeddedSource;
         frame.title = link.dataset.embedPublisher + ' — ' + link.dataset.reference;
+        // The Archive's BookReader fetches its data with CORS; an opaque origin is rejected.
+        const url = new URL(embed, document.baseURI);
+        const archiveReader = url.origin === 'https://archive.org' && url.pathname.startsWith('/embed/');
+        frame.sandbox.toggle('allow-same-origin', archiveReader && url.origin !== location.origin);
         frame.src = embed;
       }
       dialog.showModal();
@@ -45,6 +49,7 @@ if (dialog) {
   });
   dialog.addEventListener('close', () => {
     frame.removeAttribute('src');
+    frame.sandbox.remove('allow-same-origin');
     opener?.focus();
   });
 }

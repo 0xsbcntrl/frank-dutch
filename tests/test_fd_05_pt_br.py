@@ -91,7 +91,7 @@ class PortugueseStudyBuild(unittest.TestCase):
                     '<span lang="nl">huizen</span> e <span lang="nl">huis</span>' if prefix
                     else '<span lang="nl">huis</span> with <span lang="nl">huizen</span>', html,
                 )
-                self.assertTrue(lesson.select("a", attr="href", value=f"/{prefix}stories/scene-fixture/"))
+                self.assertTrue(lesson.select("a", attr="href", value=f"/{prefix}stories/drie-biggetjes/"))
                 [image] = scene.select("img", attr="alt", value=alt)
                 self.assertEqual(image["src"], "/art/scene-fixture.svg")
                 [link] = scene.select("a", attr="href", value=REFERENCE)

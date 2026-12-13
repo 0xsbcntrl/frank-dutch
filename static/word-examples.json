@@ -16,6 +16,22 @@
         "O banco está fechado."
       ]
     ],
+    "biggetje": [
+      [
+        "Het biggetje ziet de wolf.",
+        "The little pig sees the wolf.",
+        "biggetje",
+        "site",
+        "O porquinho vê o lobo."
+      ],
+      [
+        "Drie biggetjes bouwen drie huizen.",
+        "Three little pigs build three houses.",
+        "biggetjes",
+        "site",
+        "Três porquinhos constroem três casas."
+      ]
+    ],
     "d.w.z.": [
       [
         "We gaan morgen, d.w.z. op vrijdag.",
@@ -202,6 +218,29 @@
             "bank",
             "site",
             "Tem um banco perto do ponto de ônibus."
+          ]
+        ]
+      }
+    ],
+    "biggetje": [
+      {
+        "match": [
+          "little pig"
+        ],
+        "examples": [
+          [
+            "Het biggetje ziet de wolf.",
+            "The little pig sees the wolf.",
+            "biggetje",
+            "site",
+            "O porquinho vê o lobo."
+          ],
+          [
+            "Drie biggetjes bouwen drie huizen.",
+            "Three little pigs build three houses.",
+            "biggetjes",
+            "site",
+            "Três porquinhos constroem três casas."
           ]
         ]
       }

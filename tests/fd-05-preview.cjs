@@ -38,8 +38,8 @@ async function check() {
       for (const local of [false, true]) {
         const prefix = local ? '/pt-br' : '';
         await page.goto(url + prefix + lesson);
-        const sceneLink = page.getByRole('link', { name: local ? 'Leia a cena de prática' : 'Read the practice scene' });
-        assert.equal(await sceneLink.getAttribute('href'), prefix + scene);
+        const storyLink = page.getByRole('link', { name: local ? 'Leia Os três porquinhos' : 'Read The Three Little Pigs' });
+        assert.equal(await storyLink.getAttribute('href'), `${prefix}/stories/drie-biggetjes/`);
         const label = local ? 'Som aproximado' : 'Approximate sound';
         await page.locator('.reading').evaluate(reading => {
           const hint = document.createElement('p');

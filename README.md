@@ -44,7 +44,7 @@ For a reference, add the title, publisher, and a short note to `data/references.
 
 Write Dutch pronunciation hints in `data/pronunciations.json`: keep the Dutch letters, mark stress (`HUI-zen`), and add a short cue in both languages when useful. Follow [FD-06](docs/adr/0001-migracao-para-holandes.fd-06.md) to collect the keys from HTML and the popup catalog, then rebuild and check the browser index.
 
-For Dutch study audio, [FD-07](docs/adr/0001-migracao-para-holandes.fd-07.md) shows how to plan, generate and verify both shared MP3 libraries. Synthesis uses the approved ElevenLabs voice; packing and playback work without the service.
+For Dutch study audio, [FD-07](docs/adr/0001-migracao-para-holandes.fd-07.md) shows how to plan, generate and verify both shared MP3 libraries. Synthesis uses the approved ElevenLabs voice; packing and playback work without the service. [FD-08](docs/adr/0001-migracao-para-holandes.fd-08.md) shows how to assemble the two Dutch story narrations offline and verify the bilingual reader in an isolated preview.
 
 To regenerate the legacy Korean speech clips, install FFmpeg and `sherpa-onnx==1.12.29` in a Python virtual environment and extract the [Korean KSS voice archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-ko_KO-kss_low.tar.bz2).
 

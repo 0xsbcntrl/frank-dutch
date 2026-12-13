@@ -3,6 +3,9 @@
 title: Cena de teste
 study_title: Een huis
 collection_only: true
+passage_fixture: true
+build:
+  list: never
 level: First stories
 image: art/scene-fixture.svg
 image_alt: Contorno de uma casa

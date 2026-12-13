@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 from test_fd_03_collection import ROOT, LESSON, build, stage
 
-BUNDLE = ROOT / "fixtures/fd-07/audio"
+BUNDLE = ROOT / "fixtures/fd-08/audio"
 
 with patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]):
     audio = runpy.run_path(str(ROOT / "scripts/generate-audio.py"))
@@ -128,27 +128,32 @@ class DutchAudio(unittest.TestCase):
     def test_prefixed_preview_plays_full_dutch_bundle(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            stage(work, "config", "fixtures", "data")
-            result = build(work, "collection")
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            plan = audio["clip_plan"](work / "out", ROOT / "static/word-examples.json", ROOT / "data/pronunciations.json")
-            (work / "static").mkdir()
-            for pattern in ("*.mjs", "site.css", "word-examples.json", "pt-br-glosses.json"):
-                for path in (ROOT / "static").glob(pattern):
-                    shutil.copyfile(path, work / "static" / path.name)
-            self.assertEqual(audio["verify_bundle"](BUNDLE, plan, ffmpeg_path()), sum(map(len, plan.values())))
-            shutil.copytree(BUNDLE, work / "static/audio")
-            shutil.copytree(BUNDLE, work / "fixtures/fd-03/static/audio")
-            # Collection replaces the base mounts; opt into reader assets only in this staging tree.
-            with (work / "config/collection/hugo.toml").open("a", encoding="utf-8") as file:
-                file.write('\n[[module.mounts]]\nsource = "static"\ntarget = "assets/frank-study"\n')
-            result = subprocess.run(
-                ["hugo", "--environment", "collection", "--baseURL", "https://example.invalid/frank-dutch/",
-                 "--minify", "--panicOnWarning", "--destination", "preview"],
-                cwd=work, env={**os.environ, "HUGO_PARAMS_AUDIOPREVIEW": "true"}, capture_output=True, text=True, timeout=120,
-            )
+            result = stage_preview(work)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             result = subprocess.run(["node", str(ROOT / "tests/fd-07-preview.cjs"), str(work / "preview")],
                                     capture_output=True, text=True, timeout=60)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             print(result.stdout.strip())
+
+
+def stage_preview(work):
+    stage(work, "config", "fixtures", "data")
+    (work / "static").mkdir()
+    for pattern in ("*.mjs", "site.css", "word-examples.json", "pt-br-glosses.json"):
+        for path in (ROOT / "static").glob(pattern):
+            shutil.copyfile(path, work / "static" / path.name)
+    mounted = work / "fixtures/fd-03/static"
+    shutil.copyfile(ROOT / "static/mark.svg", mounted / "mark.svg")
+    (mounted / "fonts").mkdir()
+    for name in ("figtree.woff2", "instrument.woff2", "instrument-italic.woff2", "OFL-figtree.txt", "OFL-instrumentserif.txt"):
+        shutil.copyfile(ROOT / "static/fonts" / name, mounted / "fonts" / name)
+    shutil.copytree(BUNDLE, work / "static/audio")
+    shutil.copytree(BUNDLE, mounted / "audio")
+    # Collection replaces the base mounts; opt into reader assets only in this staging tree.
+    with (work / "config/collection/hugo.toml").open("a", encoding="utf-8") as file:
+        file.write('\n[[module.mounts]]\nsource = "static"\ntarget = "assets/frank-study"\n')
+    return subprocess.run(
+        ["hugo", "--environment", "collection", "--baseURL", "https://example.invalid/frank-dutch/",
+         "--minify", "--panicOnWarning", "--destination", "preview"],
+        cwd=work, env={**os.environ, "HUGO_PARAMS_AUDIOPREVIEW": "true"}, capture_output=True, text=True, timeout=120,
+    )

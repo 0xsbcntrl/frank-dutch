@@ -30,6 +30,9 @@ def stage(target, *directories):
         shutil.copyfile(ROOT / name, target / name)
     for name in ("layouts", "i18n", *directories):
         shutil.copytree(ROOT / name, target / name)
+    if "data" not in directories:
+        (target / "data").mkdir()
+        shutil.copyfile(ROOT / "data/passage_audio.json", target / "data/passage_audio.json")
 
 
 def build(source, environment):
@@ -79,8 +82,9 @@ class CollectionBuild(unittest.TestCase):
                     self.assertTrue(page.select("p", attr="lang", value="nl"))
                 self.assertIn('<p class="korean-title" lang="nl">Een huis</p>',
                               (path / SCENE / "index.html").read_text(encoding="utf-8"))
-                self.assertIn('<p lang="nl">Een huis</p>',
+                self.assertIn('<p lang="nl">De drie biggetjes</p>',
                               (path / "stories/index.html").read_text(encoding="utf-8"))
+                self.assertFalse(library.select("a", attr="href", value=f"/{locale + '/' if locale else ''}stories/scene-fixture/"))
 
                 self.assertIn(("huizen", "huis", "house"), word_keys(lesson))
                 self.assertEqual(next(w for w in lesson.words if w["surface"] == "huizen")["data-gloss"], localized_house)

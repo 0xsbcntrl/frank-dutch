@@ -28,7 +28,7 @@ A [voz aprovada na FD-02](0001-migracao-para-holandes.fd-02.md) roda no serviço
 
 O plano vem do HTML bilíngue e do catálogo, com as mesmas chaves NFC/espaços da FD-06. Lemas, formas clicáveis e `sound` vão em `audio/index.json`; frases, recalls e exemplos por sentido vão em `audio/examples/index.json`. As linhas sem botão individual não entram: a narração contínua tem seu próprio contrato. Cada índice aponta para pacotes pelo hash dos bytes; `audio/manifest.json` registra o texto enviado à síntese, a voz e o hash de cada clipe. `--check` rejeita chaves ausentes ou extras, pacotes trocados, slices fora dos limites, bytes sem entrada e MP3 que não decodificam. O Hugo publica os índices com fingerprint e recusa um índice sem `language: nl` no leitor holandês.
 
-O bundle completo está em [`fixtures/fd-07/audio/`](../../fixtures/fd-07/audio/), fora do build de produção legado. O build de coleta normal continua sem player, mídia ou indexação. Para testar o bundle completo, em **uma cópia isolada do projeto**, troque `static/audio/` pelo bundle verificado, copie esse mesmo bundle para `fixtures/fd-03/static/audio/` e acrescente ao `config/collection/hugo.toml` da cópia:
+O bundle histórico de 39 clipes está em [`fixtures/fd-07/audio/`](../../fixtures/fd-07/audio/), fora do build de produção legado. Para a coleção atual, que inclui o conto e seus verbetes, use o bundle e os comandos da [FD-08](0001-migracao-para-holandes.fd-08.md). O build de coleta normal continua sem player, mídia ou indexação. Para testar o bundle completo, em **uma cópia isolada do projeto**, troque `static/audio/` pelo bundle verificado, copie esse mesmo bundle para `fixtures/fd-03/static/audio/` e acrescente ao `config/collection/hugo.toml` da cópia:
 
 ```toml
 [[module.mounts]]

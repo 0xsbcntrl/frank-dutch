@@ -27,4 +27,4 @@ Compare [huis](nl:) with [huizen](nl:).
 
 {{< recall "Two houses fell down. Say ‘One house is still standing.’" "Eén huis blijft staan." >}}
 
-[Read the practice scene](../../stories/scene-fixture.md).
+[Read The Three Little Pigs](../../stories/drie-biggetjes.md).

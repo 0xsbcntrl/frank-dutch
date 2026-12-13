@@ -14,13 +14,28 @@
     {{- end -}}
   {{- end -}}
   {{- $script := delimit (apply $paragraphs "index" "." "spoken") "\n" -}}
+  {{- $dutch := eq site.Params.study_language "nl" -}}
+  {{- $enabled := ne hugo.Environment "collection" -}}
   {{- $audio := printf "audio/passages/%s.mp3" (substr (sha256 $script) 0 20) -}}
+  {{- $revision := "" -}}
+  {{- if $dutch -}}
+    {{- if not .Page.Params.passage_fixture -}}
+      {{- $revision = hugo.Data.passage_audio.revision | default "" -}}
+      {{- if not (findRE `^[a-z0-9][a-z0-9-]*$` $revision) -}}
+        {{- errorf "Invalid Dutch passage audio revision at %s" .Position -}}
+      {{- end -}}
+      {{- $audio = printf "audio/passages/%s.mp3" (substr (sha256 (printf "%s\n%s" $revision $script)) 0 20) -}}
+      {{- $enabled = or $enabled site.Params.audiopreview -}}
+    {{- else -}}
+      {{- $enabled = false -}}
+    {{- end -}}
+  {{- end -}}
   <section class="spread">
     <figure class="spread-art"><img src="{{ $image | relURL }}" alt="{{ $alt }}" loading="lazy"></figure>
     <div class="spread-text">
       <div class="passage-audio">
         <p>{{ T "frank-listen-passage" }}</p>
-        <audio controls preload="none"{{ if ne hugo.Environment "collection" }} src="{{ $audio | relURL }}"{{ end }} aria-label="{{ T "frank-listen-passage" }}" data-passage="{{ $script }}"></audio>
+        <audio controls preload="none"{{ if $enabled }} src="{{ $audio | relURL }}"{{ end }} aria-label="{{ T "frank-listen-passage" }}" data-passage="{{ $script }}"{{ with $revision }} data-passage-revision="{{ . }}" data-passage-audio="{{ $audio }}"{{ end }}></audio>
       </div>
       {{ range $paragraphs }}
         <p class="korean-line" lang="{{ site.Params.study_language }}">{{ partial "study-line.html" .tokens }}</p>

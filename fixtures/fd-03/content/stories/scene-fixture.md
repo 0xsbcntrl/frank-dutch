@@ -2,6 +2,9 @@
 title: Scene fixture
 study_title: Een huis
 collection_only: true
+passage_fixture: true
+build:
+  list: never
 level: First stories
 image: art/scene-fixture.svg
 image_alt: Outline of a house
