@@ -109,7 +109,7 @@ Cada tarefa abaixo é executada **por lote aprovado** em FD-01 (ou revisão expr
 
 ## Preparação e lançamento
 
-- [ ] **FD-16 — Validar domínio, prefixo, referências e telemetria no destino de preview.** [Implementação e evidências locais](0001-migracao-para-holandes.fd-16.md); falta aprovar o destino e registrar a primeira execução em PR. Reusa `.github/workflows/pages.yml`, `hugo.toml` e o cabeçalho. Não muda DNS de produção nesta tarefa.
+- [x] **FD-16 — Validar domínio, prefixo, referências e telemetria no destino de preview.** [Destino aprovado e evidências do PR de preview](0001-migracao-para-holandes.fd-16.md). Reusa `.github/workflows/pages.yml`, `hugo.toml` e o cabeçalho. Não muda DNS de produção nesta tarefa.
   - **Aceite:** registrar quem controla GitHub Pages, domínio/DNS e eventual URL antiga. Definir `baseURL` pretendida, caminho com ou sem prefixo, origem do preview e se o projeto anterior ficará separado. Registrar decisão explícita sobre telemetria: remover `GTM-W7CS7PFM` herdado, salvo configuração autorizada para o Frank Dutch.
   - **Aceite:** entregar mapa de URLs mantidas, descartadas e redirecionadas; só criar redirecionamento se houver controle do host e destino útil. Não encaminhar contos antigos a contos sem relação. Se não existir controle da origem antiga, isso fica explícito no plano, sem promessa de redirecionamento.
   - **Aceite:** abrir preview isolado ou ambiente equivalente aprovado; comprovar que PR não dispara deploy público. Validar links embutidos num ambiente com a política de iframe aplicável. Registrar responsável, acessos e artefato anterior a preservar para rollback.
