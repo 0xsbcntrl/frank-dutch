@@ -1,5 +1,3 @@
-const storageKey = 'frank-korean.featured-story';
-
 export function pickStory(stories, previous, random = Math.random) {
   const eligible = stories.length > 1 ? stories.filter(story => story !== previous) : stories;
   return eligible[Math.floor(random() * eligible.length)];
@@ -7,6 +5,7 @@ export function pickStory(stories, previous, random = Math.random) {
 
 const card = globalThis.document?.querySelector('[data-home-story]');
 if (card) {
+  const storageKey = card.dataset.studyLanguage === 'ko' ? 'frank-korean.featured-story' : 'frank-dutch.featured-story';
   const choices = new Map([...document.querySelectorAll('template[data-home-story-choice]')]
     .map(template => [template.dataset.homeStoryChoice, template]));
   let previous;

@@ -145,6 +145,9 @@ other = "Words are saved in this browser."
 [frank-notebook-instruction]
 other = "Tap a Korean word in a lesson or story, then choose"
 
+[frank-notebook-instruction-nl]
+other = "Tap a Dutch word in a lesson or story, then choose"
+
 [frank-save-word]
 other = "Save word"
 

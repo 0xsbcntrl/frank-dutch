@@ -145,6 +145,9 @@ other = "As palavras ficam salvas neste navegador."
 [frank-notebook-instruction]
 other = "Toque em uma palavra em coreano em uma lição ou história e selecione"
 
+[frank-notebook-instruction-nl]
+other = "Toque em uma palavra em holandês em uma lição ou história e selecione"
+
 [frank-save-word]
 other = "Salvar palavra"
 

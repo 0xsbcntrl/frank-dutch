@@ -21,7 +21,7 @@
 {{- $phraseAudio := partialCached "reader-data.html" "audio/examples/index.json" "audio/examples/index.json" -}}
 {{- $examples := partialCached "reader-data.html" "word-examples.json" "word-examples.json" -}}
 {{- $glosses := partialCached "reader-data.html" "pt-br-glosses.json" "pt-br-glosses.json" -}}
-<script type="module" id="frank-vocabulary" src="{{ $vocabulary.RelPermalink }}"
+<script type="module" id="frank-vocabulary" src="{{ $vocabulary.RelPermalink }}" data-study-language="{{ site.Params.study_language }}"
   data-audio-index="{{ $audio.RelPermalink }}" data-phrase-audio-index="{{ $phraseAudio.RelPermalink }}"
   data-examples="{{ $examples.RelPermalink }}" data-glosses="{{ $glosses.RelPermalink }}"></script>
 {{- range slice "references.mjs" "browse.mjs" }}

@@ -1,8 +1,9 @@
 <section class="notebook" data-notebook>
   <p>{{ T "frank-notebook-local" }}</p>
-  <p data-empty>{{ T "frank-notebook-instruction" }} <strong>{{ T "frank-save-word" }}</strong>.</p>
+  {{ $instruction := cond (eq site.Params.study_language "ko") "frank-notebook-instruction" "frank-notebook-instruction-nl" }}
+  <p data-empty tabindex="-1">{{ T $instruction }} <strong>{{ T "frank-save-word" }}</strong>.</p>
   <label data-filter-box hidden>{{ T "frank-find-word" }} <input type="search" data-filter autocomplete="off"></label>
-  <p data-no-results hidden>{{ T "frank-no-results" }}</p>
+  <div role="status" data-filter-status data-no-results="{{ T "frank-no-results" }}"></div>
   <ul data-entries></ul>
   <noscript><p>{{ T "frank-enable-js" }}</p></noscript>
 </section>
