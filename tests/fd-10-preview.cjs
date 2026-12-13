@@ -106,8 +106,9 @@ async function run() {
       assert.ok((await (await audio).body()).length > 1000);
       await phone.locator('.series-nav a').tap();
       await phone.waitForURL(url + locale + words, { timeout: 5000 });
-      await phone.locator('.recall summary').last().tap();
-      assert.equal(await phone.getByText('Eén huis blijft staan.', { exact: true }).isVisible(), true);
+      const recall = phone.locator('.recall').filter({ has: phone.locator('button[data-say="Eén huis blijft staan."]') });
+      await recall.locator('summary').tap();
+      assert.equal(await recall.getByText('Eén huis blijft staan.', { exact: true }).isVisible(), true);
       await fits(phone);
     }
     await phone.goto(url + story);

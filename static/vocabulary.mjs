@@ -219,8 +219,11 @@ if (buttons.length) {
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     stopStudyAudio();
-    activeWord?.focus();
+    // Native dialogs usually restore focus. Don't take it back from a control
+    // the learner reached before this asynchronous close event ran.
+    if (document.activeElement === document.body || dialog.contains(document.activeElement)) activeWord?.focus();
   });
   dialog.append(close, title, hint, definition, audio.controls, info, save, exampleSection);
   document.body.append(dialog);

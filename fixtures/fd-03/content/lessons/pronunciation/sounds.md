@@ -7,7 +7,7 @@ description: Hear the difference between man and maan, and listen for ui in huis
 
 ## Listen to [a](nl:) and [aa](nl:)
 
-Listen to both words. In [maan](nl:), the vowel is longer and your mouth opens a little more. Close your eyes, play one again, and say which vowel you heard before you look.
+Listen to both words. In [maan](nl:), hold the vowel longer and move your tongue slightly forward. Close your eyes, play one again, and say which vowel you heard before you look.
 
 {{< sound "man" "Listen to man" >}}
 
@@ -19,7 +19,7 @@ Listen for the vowel from [maan](nl:) again in [blaast](nl:). You’ll hear that
 
 ## Listen to [ui](nl:)
 
-In [huis](nl:) and [huizen](nl:), the [ui](nl:) sounds the same. Listen for one smooth glide. Round your lips as you finish the vowel, then try the two words aloud.
+In [huis](nl:) and [huizen](nl:), the [ui](nl:) sounds the same. Listen for one smooth glide. Keep your lips rounded from start to finish, then try the two words aloud.
 
 {{< sound "huis" "Listen to huis" >}}
 

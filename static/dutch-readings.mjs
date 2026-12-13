@@ -53,17 +53,21 @@ export const dutchReadings = {
     "written": "Er staat een bank bij de bushalte."
   },
   "Eén": {
+    "cue": {
+      "en": "Hold the vowel; this is the number, not the unstressed article een.",
+      "pt-br": "Sustente a vogal: este é o número, não o artigo átono een."
+    },
     "hint": "ÉÉN",
     "synthesis": {
-      "reason": "Sentence-initial capitalization does not change the stressed number.",
-      "text": "één"
+      "reason": "Capitalization does not change the stressed number; reuse the approved recording.",
+      "text": "1."
     },
     "written": "Eén"
   },
   "Eén huis blijft staan.": {
     "cue": {
       "en": "Stress één and staan. In blijft, listen for the vowel moving toward an “ee” sound within one syllable.",
-      "pt-br": "Dê destaque a één e a staan. Em blijft, deslize de um som perto do é em direção a i, numa sílaba só."
+      "pt-br": "Dê destaque a één e a staan. Em blijft, ouça a vogal deslizar em direção a um som de i, numa sílaba só."
     },
     "hint": "ÉÉN huis blijft STAAN.",
     "written": "Eén huis blijft staan."
@@ -266,6 +270,10 @@ export const dutchReadings = {
       "pt-br": "Sustente a vogal: este é o número, não o artigo átono een."
     },
     "hint": "ÉÉN",
+    "synthesis": {
+      "reason": "The digit produced the approved stressed numeral; the isolated spelling sounded like eng.",
+      "text": "1."
+    },
     "written": "één"
   },
   "één huis": {

@@ -157,7 +157,7 @@ async function run() {
         const newPhrase = popup.locator('li').filter({ has: page.getByText('Ik zie drie huizen.', { exact: true }) });
         await hear(newPhrase.getByRole('button', { name: /Listen to example|Ouvir exemplo/ }), 'Ik zie drie huizen.', 206);
         await popup.locator('.dialog-close').tap();
-        for (const response of ['Drie huizen.', 'Eén huis blijft staan.']) {
+        for (const response of ['Drie huizen.', 'Eén huis blijft staan.', 'De wolf blaast twee huizen om.']) {
           const recall = page.locator('details.recall').filter({ has: page.locator(`button[data-say="${response}"]`) });
           await recall.locator('summary').tap();
           await hear(recall.locator('button[data-say]'), response, 206);

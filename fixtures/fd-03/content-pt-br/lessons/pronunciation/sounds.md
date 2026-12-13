@@ -8,7 +8,7 @@ description: Ouça a diferença entre man e maan e preste atenção ao ui de hui
 
 ## Ouça [a](nl:) e [aa](nl:)
 
-Ouça as duas palavras. Em [maan](nl:), a vogal dura mais e a boca abre um pouco mais. Feche os olhos, toque uma delas de novo e diga qual vogal ouviu antes de olhar.
+Ouça as duas palavras. Em [maan](nl:), sustente a vogal por mais tempo e leve a língua um pouco para a frente. Feche os olhos, toque o áudio de uma delas de novo e diga qual vogal ouviu antes de olhar.
 
 {{< sound "man" "Ouvir man" >}}
 
@@ -20,7 +20,7 @@ Ouça a vogal de [maan](nl:) de novo em [blaast](nl:). Você vai ouvir essa pala
 
 ## Ouça [ui](nl:)
 
-Em [huis](nl:) e [huizen](nl:), o [ui](nl:) tem o mesmo som. Ouça como o som muda sem interrupção. Arredonde os lábios no fim da vogal e tente dizer as duas palavras em voz alta.
+Em [huis](nl:) e [huizen](nl:), o [ui](nl:) tem o mesmo som. Ouça como o som muda sem interrupção. Mantenha os lábios arredondados do começo ao fim e tente dizer as duas palavras em voz alta.
 
 {{< sound "huis" "Ouvir huis" >}}
 

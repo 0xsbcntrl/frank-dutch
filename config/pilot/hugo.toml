@@ -19,6 +19,9 @@ ignoreFiles = ['(^|/)scene-fixture\.md$']
 
 [module]
   [[module.mounts]]
+    source = 'fixtures/fd-03/assets'
+    target = 'assets'
+  [[module.mounts]]
     source = 'static'
     target = 'static'
     files = ['fonts/figtree.woff2', 'fonts/instrument*.woff2', 'fonts/OFL-figtree.txt', 'fonts/OFL-instrumentserif.txt']

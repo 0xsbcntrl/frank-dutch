@@ -43,7 +43,7 @@ class DutchAudio(unittest.TestCase):
             authored.write_text(audio["dump"](rows), encoding="utf-8")
             plan = audio["clip_plan"](work / "out", ROOT / "static/word-examples.json", authored)
             self.assertEqual(plan["words"]["d.w.z."], "dat wil zeggen")
-            self.assertEqual(plan["words"]["één"], "één")
+            self.assertEqual(plan["words"]["één"], "1.")
             self.assertNotIn("e\u0301e\u0301n", plan["words"])
             for key in ("huis", "huizen", "man", "maan", "omblazen"):
                 self.assertEqual(plan["words"][key], key)

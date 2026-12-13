@@ -124,11 +124,14 @@ class DutchStory(unittest.TestCase):
             result = build(work, "collection")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             plan = audio["clip_plan"](work / "out", ROOT / "static/word-examples.json", ROOT / "data/pronunciations.json")
-            self.assertEqual(plan["words"]["Eén"], "één")
+            self.assertEqual(plan["words"]["Eén"], plan["words"]["één"])
             self.assertEqual(plan["words"]["biggetjes"], "biggetjes")
             self.assertEqual(audio["verify_bundle"](BUNDLE, plan, ffmpeg), 43)
             seed = audio["seed_recordings"](BUNDLE, ffmpeg)
             self.assertNotEqual(seed["biggetje"], seed["biggetjes"])
+            # Keep the isolated numeral pinned to the audio approved by listening in FD-11.
+            self.assertEqual(audio["digest"](seed[plan["words"]["Eén"]]),
+                             "275c1bf5ee046b30e16d0f6610a4a94586a3f61ed34baa91e703b870323d2906")
             repacked = work / "repacked"
             audio["write_bundle"](repacked, plan, seed)
             for path in repacked.rglob("*"):

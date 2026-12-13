@@ -7,7 +7,7 @@ sequence: 2
 
 Comece com {{< w "huis" "casa" "" "house" >}}. Toque em {{< w "huizen" "casa" "huis" "house" >}} para ver o plural.
 
-Qual é a diferença entre [huizen](nl:) e [huis](nl:)?
+Compare [huis](nl:) com [huizen](nl:).
 
 | Forma | Quando usar |
 | --- | --- |
@@ -22,10 +22,22 @@ Qual é a diferença entre [huizen](nl:) e [huis](nl:)?
 
 {{< example "Ik zie drie|*huizen.~huis~casa~house" "Vejo três casas." >}}
 
+No primeiro exemplo, [een](nl:) é o artigo ‘um’ e passa rápido. Para dizer ‘um só’, sustente a vogal e dê destaque a [één](nl:). Ouça [één](nl:) na próxima frase. [Blijft staan](nl:) significa ‘continua de pé’.
+
+{{< example "Eén~één~um~one|*huis~~casa~house|blijft staan." "Uma casa continua de pé." >}}
+
+No conto, [de biggetjes](nl:) são os porquinhos e [de wolf](nl:) é o lobo.
+
+{{< example "Drie|*biggetjes~biggetje~porquinho~little pig|bouwen drie|huizen.~huis~casa~house" "Três porquinhos constroem três casas." >}}
+
+Escute [om](nl:) no fim da próxima frase. [Blaast](nl:) e [om](nl:) fazem parte do mesmo verbo: ‘derrubar com um sopro’.
+
 {{< example "De|wolf~~lobo~wolf|blaast~omblazen~derrubar com um sopro~blow down|twee|*huizen~huis~casa~house|om." "O lobo derruba duas casas com um sopro." >}}
 
 {{< recall "Você vê três casas. Como se diz ‘três casas’?" "Drie huizen." "Use o plural depois de três." >}}
 
 {{< recall "Duas casas caíram. Diga ‘Uma casa continua de pé’." "Eén huis blijft staan." >}}
+
+{{< recall "O que o lobo faz? Diga ‘O lobo derruba duas casas com um sopro’." "De wolf blaast twee huizen om." "Aqui, blaast e om fazem parte do mesmo verbo." >}}
 
 [Leia Os três porquinhos](../../stories/drie-biggetjes.md).

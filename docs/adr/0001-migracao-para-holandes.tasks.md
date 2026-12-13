@@ -74,10 +74,11 @@
   - **Aceite:** conservar aparência de livro ilustrado com Figtree/Instrument e fallback latino. Renomear classes/variáveis de estudo em HTML/CSS/JS em conjunto, sem dependência de `:lang(ko)` para o texto holandês. Inspecionar diacríticos, compostos e controles em viewport estreita e com zoom; foco visível e área de toque preservados. Hero e ilustrações têm procedência registrada e alt correspondente à cena, sem substituir imagem informativa por decoração genérica.
   - **Entrega:** [preview bilíngue da home, créditos da arte e verificação](0001-migracao-para-holandes.fd-10.md).
 
-- [ ] **FD-11 — Aprovar o percurso completo em preview.** Depende de FD-08, FD-09 e FD-10. Reusa os testes Node/Python e os componentes entregues; registra a revisão do piloto antes de autorizar expansão.
+- [x] **FD-11 — Aprovar o percurso completo em preview.** Depende de FD-08, FD-09 e FD-10. Reusa os testes Node/Python e os componentes entregues; registra a revisão do piloto antes de autorizar expansão.
   - **Aceite:** partir de uma sessão limpa e percorrer nas duas interfaces: home → sons → primeiras palavras → recall (resposta e escuta) → conto (dois spreads) → popup de uma forma flexionada (dica, áudio, exemplos e significado) → salvar → trocar idioma → reencontrar no caderno. Confirmar no conto os lemas da matriz FD-01.
   - **Aceite:** validar teclado, foco de diálogos, leitura em largura móvel, falha de rede em exemplos/áudio e volta pelo histórico sem perder a lista salva. Registrar dispositivos/navegadores usados, evidências e problemas. Problemas que impedem leitura, escuta, consulta, recall ou paridade bloqueiam aprovação; mudanças apenas de acabamento entram separadamente.
   - **Aceite:** as páginas do piloto passam nos testes de cobertura e paridade; os papéis Professor NL, Professor EN e Professor PT-BR registram pareceres sobre texto, pronúncia e naturalidade das traduções, cada um no seu escopo. O Professor NL ouve as gravações novas do piloto que ainda não têm aprovação editorial. Nenhum fluxo do piloto consome mídia/dados coreanos. A aprovação dá sinal para os lotes, não para o deploy público.
+  - **Entrega:** [pareceres editoriais, escuta e validação em Chromium/WebKit](0001-migracao-para-holandes.fd-11.md).
 
 ## Expansão depois do piloto
 

@@ -88,7 +88,7 @@ class PortugueseStudyBuild(unittest.TestCase):
                 self.assertIn(f'data-say="man">{sound}</button>', html)
                 self.assertIn(f"{cell}</td>", " ".join(html.split()).replace(" </td>", "</td>"))
                 self.assertIn(
-                    '<span lang="nl">huizen</span> e <span lang="nl">huis</span>' if prefix
+                    '<span lang="nl">huis</span> com <span lang="nl">huizen</span>' if prefix
                     else '<span lang="nl">huis</span> with <span lang="nl">huizen</span>', html,
                 )
                 self.assertTrue(lesson.select("a", attr="href", value=f"/{prefix}stories/drie-biggetjes/"))

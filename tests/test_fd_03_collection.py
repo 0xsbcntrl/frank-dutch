@@ -89,9 +89,10 @@ class CollectionBuild(unittest.TestCase):
                 self.assertIn(("huizen", "huis", "house"), word_keys(lesson))
                 self.assertEqual(next(w for w in lesson.words if w["surface"] == "huizen")["data-gloss"], localized_house)
                 self.assertTrue(all(w["lang"] == "nl" for w in lesson.words + scene.words))
-                self.assertEqual(lesson.answers, ["Drie huizen.", "Eén huis blijft staan."])
-                self.assertEqual(lesson.full_lines, ["Dit is een huis.", "Ik zie drie huizen.", "De wolf blaast twee huizen om."])
-                self.assertEqual(len([p for p in lesson.select("p", attr="class", value="recall-answer") if p["lang"] == "nl"]), 2)
+                self.assertEqual(lesson.answers, ["Drie huizen.", "Eén huis blijft staan.", "De wolf blaast twee huizen om."])
+                self.assertEqual(lesson.full_lines, ["Dit is een huis.", "Ik zie drie huizen.", "Eén huis blijft staan.",
+                                                    "Drie biggetjes bouwen drie huizen.", "De wolf blaast twee huizen om."])
+                self.assertEqual([p["lang"] for p in lesson.select("p", attr="class", value="recall-answer")], ["nl"] * 3)
                 phrase_hints = [p["data-phrase-pronunciation"] for p in lesson.select("p") if "data-phrase-pronunciation" in p]
                 self.assertEqual(phrase_hints, lesson.full_lines + lesson.answers)
                 self.assertEqual([b["data-say"] for b in lesson.select("button", attr="data-audio-library", value="examples")], phrase_hints)

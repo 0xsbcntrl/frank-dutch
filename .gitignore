@@ -1,4 +1,5 @@
 /public/
 /resources/_gen/
 /.hugo_build.lock
+/fixtures/fd-03/assets/jsconfig.json
 __pycache__/
