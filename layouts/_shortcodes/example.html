@@ -3,7 +3,7 @@
 {{- if not $meaning -}}{{ errorf "An example needs a translation at %s" .Position }}{{- end -}}
 {{- $phrase := delimit (apply $tokens "index" "." "surface") " " -}}
 <div class="example">
-  <p class="korean-line" lang="{{ site.Params.study_language }}">{{ partial "study-line.html" $tokens }}</p>
+  <p class="study-line" lang="{{ site.Params.study_language }}">{{ partial "study-line.html" $tokens }}</p>
   <p class="gloss-line">{{ $meaning }}</p>
   {{ partial "phrase-reading.html" $phrase }}
 </div>

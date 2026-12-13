@@ -5,34 +5,7 @@
     {{ .Content }}
     <ul>{{ range site.Sections }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
   {{ else }}
-  <section class="hero" aria-labelledby="home-title">
-    <div class="hero-copy">
-      <p class="eyebrow"><span lang="ko">한글</span> / {{ T "frank-reading-room" }}</p>
-      <h1 id="home-title">{{ T "frank-hero-title" }}<br><em>{{ T "frank-hero-title-end" }}</em></h1>
-      <p>{{ T "frank-hero-intro" }}</p>
-      <a class="action" href="{{ (site.GetPage "/lessons/everyday/first-words").RelPermalink }}">{{ T "frank-start-words" }} <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="hero-picture"><img src="{{ "art/hero.webp" | relURL }}" alt="{{ T "frank-hero-alt" }}" fetchpriority="high"></div>
-  </section>
-  <section class="home-path" aria-labelledby="path-title">
-    <h2 id="path-title">{{ T "frank-path" }}</h2>
-    <div class="path-links">
-      {{ range slice (dict "ko" "가" "path" "lessons/hangul/" "title" "frank-hangul" "desc" "frank-hangul-desc") (dict "ko" "말" "path" "lessons/everyday/" "title" "frank-everyday" "desc" "frank-everyday-desc") (dict "ko" "책" "path" "stories/" "title" "frank-illustrated" "desc" "frank-illustrated-desc") }}
-      <a href="{{ (site.GetPage .path).RelPermalink }}"><span class="path-glyph" lang="ko">{{ .ko }}</span><strong>{{ T .title }}</strong><span>{{ T .desc }}</span><span class="path-arrow" aria-hidden="true">↗</span></a>
-      {{ end }}
-    </div>
-  </section>
-  {{ $stories := index hugo.Data "featured-stories" "stories" }}
-  {{ range $i, $slug := $stories }}
-    {{ with site.GetPage (printf "/stories/%s" $slug) }}
-      {{ if eq $i 0 }}
-        <section class="home-story" data-home-story>{{ partial "home-story.html" . }}</section>
-      {{ end }}
-      <template data-home-story-choice="{{ $slug }}">{{ partial "home-story.html" . }}</template>
-    {{ else }}
-      {{ errorf "Featured story %q is missing in %s" $slug site.Language.Lang }}
-    {{ end }}
-  {{ end }}
+    {{ partial "pilot-home.html" . }}
   {{ end }}
 </main>
 {{ end }}

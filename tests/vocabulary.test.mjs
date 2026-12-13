@@ -30,11 +30,23 @@ test('handles malformed, primitive, and legacy or suspicious values as data', ()
   assert.deepEqual(decode('[{"word":"__proto__","meanings":["literal"]}]'), new Map([['__proto__', ['literal']]]));
 });
 
-test('searches Korean headwords and English glosses case-insensitively', () => {
-  const entries = decode('[{"word":"고양이","meanings":["cat"]},{"word":"개","meanings":["dog"]}]');
-  assert.deepEqual(matches(entries, ' CAT ').map(([word]) => word), ['고양이']);
-  assert.deepEqual(matches(entries, '개').map(([word]) => word), ['개']);
-  assert.deepEqual(matches(entries, 'horse'), []);
+test('folds case and accents in Dutch search while preserving spelling and identity', () => {
+  const entries = decode('[{"word":"IJssel","meanings":["river"]},{"word":"één","meanings":["one"]},{"word":"een","meanings":["a"]},{"word":"Huis","meanings":["house"]}]');
+  assert.deepEqual(matches(entries, ' ijS ').map(([word]) => word), ['IJssel']);
+  assert.deepEqual(matches(entries, 'een'), [['een', ['a']], ['één', ['one']]]);
+  assert.deepEqual(matches(entries, 'ÉÉN'), [['een', ['a']], ['één', ['one']]]);
+  assert.deepEqual(matches(entries, '').map(([word]) => word), ['een', 'één', 'Huis', 'IJssel']);
+});
+
+test('starts the Dutch notebook empty even with Korean records on the same origin', () => {
+  const storage = memoryStorage();
+  const legacy = '[{"word":"집","meanings":["house"]}]';
+  storage.setItem('frank-korean.words.v1', legacy);
+  const book = vocabulary(storage);
+  assert.deepEqual(book.entries, new Map());
+  book.save('huis', 'house');
+  assert.deepEqual(vocabulary(storage).entries, new Map([['huis', ['house']]]));
+  assert.equal(storage.getItem('frank-korean.words.v1'), legacy);
 });
 
 test('persists across page loads and merges fresh writes from another page', () => {
@@ -74,9 +86,11 @@ test('retains unsaved session changes when writing fails but reading still works
   });
   assert.equal(book.save('물', 'water'), false);
   assert.deepEqual(book.refresh(), new Map([['물', ['water']]]));
+  assert.equal(vocabulary(data).save('deur', 'door'), true);
+  assert.deepEqual(book.refresh(), new Map([['deur', ['door']], ['물', ['water']]]));
   full = false;
   assert.equal(book.save('집', 'home'), true);
-  assert.deepEqual(vocabulary(data).entries, new Map([['물', ['water']], ['집', ['home']]]));
+  assert.deepEqual(vocabulary(data).entries, new Map([['deur', ['door']], ['물', ['water']], ['집', ['home']]]));
 });
 
 test('finds a localized meaning without replacing its stored identity', () => {

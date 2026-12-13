@@ -1,6 +1,6 @@
 import { normalizeStudyText as wordKey } from './study-key.mjs';
 
-export const storageKey = 'frank-korean.words.v1';
+export const storageKey = 'frank-dutch.words.v1';
 export { wordKey };
 
 export function decode(raw) {
@@ -32,38 +32,47 @@ export function remember(entries, word, meaning) {
 }
 
 export function matches(entries, query, localize = meaning => meaning) {
-  const needle = wordKey(query).toLocaleLowerCase('en');
+  const locale = 'nl-NL';
+  const fold = text => wordKey(text).toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '');
+  const needle = fold(query);
   return [...entries].filter(([word, meanings]) =>
-    word.includes(needle) || meanings.some(meaning => localize(meaning).toLocaleLowerCase('en').includes(needle))
-  ).sort(([a], [b]) => a.localeCompare(b, 'ko'));
+    fold(word).includes(needle) || meanings.some(meaning => fold(localize(meaning)).includes(needle))
+  ).sort(([a], [b]) => a.localeCompare(b, locale));
 }
 
 export function vocabulary(storage) {
+  const key = storageKey;
   let entries = new Map();
-  let memoryOnly = false;
+  let readable = false;
+  const pending = [];
   function refresh() {
-    if (memoryOnly) return entries;
     try {
-      entries = decode(storage.getItem(storageKey));
+      entries = decode(storage.getItem(key));
+      // Replay page-only edits on top of the latest data from other tabs.
+      for (const update of pending) update(entries);
+      readable = true;
     } catch {
-      // Keep this page's current words if the browser blocks storage access.
+      readable = false;
     }
     return entries;
   }
   function change(update) {
     refresh();
     update(entries);
+    pending.push(update);
+    if (!readable) return false;
     try {
-      storage.setItem(storageKey, encode(entries));
-      memoryOnly = false;
+      storage.setItem(key, encode(entries));
+      pending.length = 0;
       return true;
     } catch {
-      memoryOnly = true;
       return false;
     }
   }
   refresh();
   return {
+    storageKey: key,
+    get available() { return readable && !pending.length; },
     get entries() { return entries; },
     refresh,
     save: (word, meaning) => change(current => remember(current, word, meaning)),

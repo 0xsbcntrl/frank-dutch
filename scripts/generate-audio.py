@@ -1,171 +1,254 @@
-"""Generate the site's Korean MP3 clips with Sherpa-ONNX and Mimic 3 KSS."""
+"""Plan, build and verify Dutch study clip packs (not story narration)."""
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
+from collections import defaultdict
 from hashlib import sha256
-from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
+import subprocess
+import tempfile
 
-import numpy as np
-import sherpa_onnx
+from dutch_readings import collect_uses, index_readings
+from elevenlabs_tts import DEFAULT_SPEED, LANGUAGE, MODEL, SAMPLE_RATE, VOICE_ID, encode_pcm, synthesize
 
-from audio_mp3 import make_mp3
-from study_key import normalize_study_text
-
-
-SPEAKING_SPEED = 0.70
-
-
-class ExerciseAudio(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.phrases = set()
-        self.examples = set()
-        self.passages = {}
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "button" and (phrase := attrs.get("data-say")):
-            phrase = normalize_study_text(phrase)
-            if attrs.get("data-audio-library") == "examples":
-                self.examples.add(phrase)
-            else:
-                self.phrases.add(phrase)
-        if tag == "audio" and (script := attrs.get("data-passage")):
-            name = Path(attrs["src"]).name
-            if name != f"{sha256(script.encode()).hexdigest()[:20]}.mp3":
-                raise ValueError(f"Invalid source fingerprint for {name}")
-            self.passages[name] = script
+ROOT = Path(__file__).resolve().parents[1]
+PILOT = ROOT / "docs/adr/fd-02-elevenlabs"
+VOICE = {"provider": "ElevenLabs REST v1", "voice_id": VOICE_ID, "model": MODEL,
+         "language": LANGUAGE, "speed": DEFAULT_SPEED}
+LIBRARIES = {
+    "words": {"lemma", "surface", "sound"},
+    "examples": {"lesson phrase or answer", "recall answer", "popup example", "popup default"},
+}
 
 
-def make_engine(voice):
-    vits = sherpa_onnx.OfflineTtsVitsModelConfig(
-        model=str(voice / "ko_KO-kss_low.onnx"),
-        tokens=str(voice / "tokens.txt"),
-        data_dir=str(voice / "espeak-ng-data"),
-        noise_scale=0.0,
-        noise_scale_w=0.0,
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def load(path):
+    def unique(pairs):
+        data = dict(pairs)
+        if len(data) != len(pairs):
+            raise ValueError(f"Duplicate JSON key in {path}")
+        return data
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+
+
+def clip_plan(site, catalog, authored):
+    uses = collect_uses(site, load(catalog))
+    readings = index_readings(load(authored))
+    missing = uses.keys() - readings.keys()
+    if missing:
+        raise ValueError(f"Missing Dutch readings: {sorted(missing)}")
+    plan = {library: {key: readings[key].get("synthesis", {}).get("text", key)
+                      for key, refs in sorted(uses.items()) if any(kind in kinds for kind, _ in refs)}
+            for library, kinds in LIBRARIES.items()}
+    if not all(plan.values()):
+        raise ValueError("Both Dutch clip libraries must have planned entries")
+    return plan
+
+
+def approved_clips():
+    manifest = load(PILOT / "manifest.json")
+    if {key: manifest[key] for key in VOICE} != VOICE or (manifest["lead_ms"], manifest["tail_ms"]) != (75, 270):
+        raise ValueError("FD-02 archive does not match approved study voice settings")
+    clips = {}
+    for name, row in manifest["clips"].items():
+        audio = (PILOT / name).read_bytes()
+        if digest(audio) != row["mp3_sha256"] or row["sample_rate"] != SAMPLE_RATE:
+            raise ValueError(f"Invalid FD-02 archive clip: {name}")
+        clips[row["text"]] = audio
+    return clips
+
+
+def seed_recordings(bundle, ffmpeg):
+    """Recover recordings from a verified bundle without a private synthesis cache."""
+    manifest = load(bundle / "manifest.json")["clips"]
+    indexes = {library: load(library_path(bundle, library) / "index.json") for library in LIBRARIES}
+    plan = {library: {key: manifest[key]["text"] for key in index["clips"]}
+            for library, index in indexes.items()}
+    verify_bundle(bundle, plan, ffmpeg)
+    recordings = {}
+    for library, index in indexes.items():
+        directory = library_path(bundle, library)
+        packs = [(directory / name).read_bytes() for name in index["packs"]]
+        for key, (bucket, start, size) in index["clips"].items():
+            text = plan[library][key]
+            clip = packs[bucket][start:start + size]
+            if recordings.setdefault(text, clip) != clip:
+                raise ValueError(f"Conflicting recordings for {text!r} in {bundle}")
+    return recordings
+
+
+def get_recordings(texts, ffmpeg, *, cache=None, api_key=None, seed_bundle=None):
+    recordings = approved_clips()
+    if seed_bundle is not None:
+        recordings = {**seed_recordings(seed_bundle, ffmpeg), **recordings}
+    # Scope the synthesis cache to the voice and encoding contract, not the written lookup key.
+    if cache is not None:
+        cache = cache / digest(dump({**VOICE, "encoding": "mp3-24000-mono-40k-lead75-tail270-v1"}).encode())
+    pending = {}
+    for text in sorted(texts - recordings.keys()):
+        path = cache / (digest(text.encode()) + ".mp3") if cache is not None else None
+        if path is not None and path.is_file():
+            recordings[text] = path.read_bytes()
+        else:
+            pending[text] = path
+    if pending and not api_key:
+        raise ValueError(f"{len(pending)} recordings not available offline: {', '.join(map(repr, pending))}")
+    for number, (text, path) in enumerate(pending.items(), 1):
+        try:
+            audio = encode_pcm(synthesize(text, DEFAULT_SPEED, api_key), ffmpeg)
+            verify_mp3(audio, ffmpeg, text)
+        except (ValueError, OSError, subprocess.SubprocessError) as error:
+            raise ValueError(f"{text!r}: {error}") from error
+        if path is not None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
+                file.write(audio)
+            Path(file.name).replace(path)
+        recordings[text] = audio
+        print(f"Synthesized {number}/{len(pending)}: {text}", flush=True)
+    return {text: recordings[text] for text in texts}
+
+
+def library_path(output, library):
+    return output if library == "words" else output / "examples"
+
+
+def pack_name(bucket, audio):
+    return f"{bucket:02x}-{digest(audio)[:12]}.bin"
+
+
+def write_bundle(output, plan, recordings):
+    metadata = {"voice": VOICE, "clips": {}}
+    for library, clips in plan.items():
+        directory = library_path(output, library)
+        directory.mkdir(parents=True, exist_ok=True)
+        buckets = defaultdict(list)
+        for key in sorted(clips):
+            buckets[sha256(key.encode()).digest()[0] % 64].append(key)
+        index = {"language": LANGUAGE, "packs": [], "clips": {}}
+        for bucket, keys in sorted(buckets.items()):
+            pack = bytearray()
+            for key in keys:
+                text = clips[key]
+                audio = recordings[text]
+                index["clips"][key] = [len(index["packs"]), len(pack), len(audio)]
+                metadata["clips"][key] = {"text": text, "sha256": digest(audio)}
+                pack.extend(audio)
+            name = pack_name(bucket, pack)
+            (directory / name).write_bytes(pack)
+            index["packs"].append(name)
+        (directory / "index.json").write_text(dump(index), encoding="utf-8")
+    (output / "manifest.json").write_text(dump(metadata), encoding="utf-8")
+
+
+def verify_mp3(audio, ffmpeg, key):
+    decoded = subprocess.run(
+        [ffmpeg, "-v", "error", "-xerror", "-err_detect", "explode", "-f", "mp3", "-i", "pipe:0",
+         "-map", "0:a:0", "-f", "s16le", "pipe:1"], input=audio, capture_output=True,
     )
-    model = sherpa_onnx.OfflineTtsModelConfig(vits=vits, num_threads=1)
-    config = sherpa_onnx.OfflineTtsConfig(model=model)
-    return sherpa_onnx.OfflineTts(config)
+    if decoded.returncode or not decoded.stdout:
+        raise ValueError(f"Undecodable MP3 for {key!r}: {decoded.stderr.decode(errors='replace').strip()}")
 
 
-def init_worker(voice):
-    global engine
-    engine = make_engine(voice)
+def check_keys(actual, expected, label):
+    missing, extra = expected.keys() - actual.keys(), actual.keys() - expected.keys()
+    if missing or extra:
+        raise ValueError(f"{label}: missing {sorted(missing)}; unexpected {sorted(extra)}")
 
 
-def synthesize(spoken):
-    # Repeating an isolated short syllable gives the voice room to say it.
-    utterance = spoken.rstrip(".")
-    for prompt in (f"{utterance}.", spoken, f"{utterance}, {utterance}."):
-        audio = engine.generate(prompt, speed=SPEAKING_SPEED)
-        samples = np.asarray(audio.samples, dtype=np.float32)
-        peak = np.max(np.abs(samples), initial=0.0)
-        if peak >= 0.05 and len(samples) >= audio.sample_rate * 0.12:
-            samples *= min(4.0, 0.84 / peak)
-            return samples, audio.sample_rate
-    raise ValueError(f"No clear audio for {spoken!r}")
-
-
-def encode(item):
-    word, spoken = item
-    return word, make_mp3(*synthesize(spoken))
-
-
-def encode_passage(item):
-    name, script = item
-    rendered = [synthesize(paragraph) for paragraph in script.splitlines()]
-    sample_rate = rendered[0][1]
-    pause = np.zeros(round(sample_rate * 0.35), dtype=np.float32)
-    samples = [chunk for audio, _ in rendered for chunk in (audio, pause)]
-    return name, make_mp3(np.concatenate(samples[:-1]), sample_rate)
-
-
-def scan_exercises(site):
-    exercises = ExerciseAudio()
-    for page in site.rglob("index.html"):
-        exercises.feed(page.read_text(encoding="utf-8"))
-    return exercises
-
-
-def word_readings(site):
-    source = (site / "spoken-hangul.mjs").read_text(encoding="utf-8")
-    return json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
-
-
-def input_terms(site, exercises):
-    words = word_readings(site)
-    words.update({phrase: phrase for phrase in exercises.phrases})
-    return sorted(words.items()), sorted(exercises.passages.items())
-
-
-def example_terms(site, exercises):
-    catalog = json.loads((site / "word-examples.json").read_text(encoding="utf-8"))
-    groups = list(catalog["words"].values())
-    groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
-    phrases = exercises.examples | {example[0] for rows in groups for example in rows}
-    readings = word_readings(site)
-    return [
-        (phrase, readings.get(phrase, phrase))
-        for phrase in sorted({normalize_study_text(phrase) for phrase in phrases})
-    ]
+def verify_bundle(output, plan, ffmpeg):
+    manifest = load(output / "manifest.json")
+    if manifest["voice"] != VOICE:
+        raise ValueError("Audio manifest has the wrong voice settings")
+    check_keys(manifest["clips"], {key: text for clips in plan.values() for key, text in clips.items()}, "Audio manifest")
+    decoded = set()
+    for library, clips in plan.items():
+        directory = library_path(output, library)
+        index = load(directory / "index.json")
+        check_keys(index["clips"], clips, library)
+        names = index["packs"]
+        if index["language"] != LANGUAGE or not isinstance(names, list) or not names or len(set(names)) != len(names):
+            raise ValueError(f"Invalid pack list or language: {library}")
+        if set(names) != {file.name for file in directory.glob("*.bin")}:
+            raise ValueError(f"Missing or unreferenced pack in {directory}")
+        packs = [(directory / name).read_bytes() for name in names]
+        for name, pack in zip(names, packs):
+            if not pack or name != pack_name(int(name[:2], 16), pack):
+                raise ValueError(f"Invalid pack fingerprint: {name}")
+        offsets = [0] * len(packs)
+        for key, text in sorted(clips.items()):
+            bucket, start, size = index["clips"][key]
+            if not all(type(value) is int for value in (bucket, start, size)) or not 0 <= bucket < len(packs):
+                raise ValueError(f"Invalid clip position for {key!r} in {library}")
+            pack = packs[bucket]
+            expected_bucket = sha256(key.encode()).digest()[0] % 64
+            if int(names[bucket][:2], 16) != expected_bucket or start != offsets[bucket] or size <= 0 or start + size > len(pack):
+                raise ValueError(f"Invalid clip bounds for {key!r} in {library}")
+            audio = pack[start:start + size]
+            offsets[bucket] += size
+            checksum = digest(audio)
+            if manifest["clips"][key] != {"text": text, "sha256": checksum}:
+                raise ValueError(f"Clip does not match the manifest for {key!r} in {library}")
+            if checksum not in decoded:
+                verify_mp3(audio, ffmpeg, key)
+                decoded.add(checksum)
+        if offsets != list(map(len, packs)):
+            raise ValueError(f"Unindexed bytes in {library}")
+    return sum(map(len, plan.values()))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("voice", type=Path)
-    parser.add_argument("--site", type=Path, default=Path("public"))
-    parser.add_argument("--output", type=Path, default=Path("static/audio"))
-    parser.add_argument("--workers", type=int, default=6)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--passages-only", action="store_true")
-    mode.add_argument("--examples-only", action="store_true")
+    parser.add_argument("--site", type=Path, required=True, help="clean bilingual Dutch Hugo build")
+    parser.add_argument("--catalog", type=Path, default=ROOT / "static/word-examples.json")
+    parser.add_argument("--authored", type=Path, default=ROOT / "data/pronunciations.json")
+    parser.add_argument("--output", type=Path, help="new or empty audio directory (or existing bundle with --check)")
+    parser.add_argument("--cache", type=Path, help="private folder for paid recordings, reusable offline")
+    parser.add_argument("--seed-bundle", type=Path, help="reuse MP3 slices from a previously verified bundle")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--plan", action="store_true", help="list normalized clip keys and their synthesis text")
+    mode.add_argument("--check", action="store_true", help="validate a previously generated bundle")
+    mode.add_argument("--offline", action="store_true", help="build only from recorded MP3s; never call the API")
+    mode.add_argument("--synthesize", action="store_true", help="use ElevenLabs for missing recordings (paid)")
     args = parser.parse_args()
-    exercises = scan_exercises(args.site)
-    with ProcessPoolExecutor(args.workers, initializer=init_worker, initargs=(args.voice.resolve(),)) as pool:
-        if args.examples_only:
-            write_word_packs(example_terms(args.site, exercises), args.output / "examples", pool)
+    try:
+        plan = clip_plan(args.site, args.catalog, args.authored)
+        if args.plan:
+            print(dump(plan), end="")
             return
-        terms, passages = input_terms(args.site, exercises)
-        if not args.passages_only:
-            write_word_packs(terms, args.output, pool)
-            write_word_packs(example_terms(args.site, exercises), args.output / "examples", pool)
-        directory = args.output / "passages"
-        directory.mkdir(parents=True, exist_ok=True)
-        if not passages:
-            raise ValueError("No story passages were found. Build the site first.")
-        for name, encoded in pool.map(encode_passage, passages):
-            (directory / name).write_bytes(encoded)
-        print(f"Wrote {len(passages)} story passages")
-
-
-def write_word_packs(terms, output, pool):
-    packs = [bytearray() for _ in range(64)]
-    index = {}
-    for count, (word, data) in enumerate(pool.map(encode, terms, chunksize=8), 1):
-        bucket = sha256(word.encode()).digest()[0] % len(packs)
-        pack = packs[bucket]
-        index[word] = [bucket, len(pack), len(data)]
-        pack.extend(data)
-        if count % 200 == 0:
-            print(f"Synthesized {count}/{len(terms)}", flush=True)
-    output.mkdir(parents=True, exist_ok=True)
-    names = []
-    for number, pack in enumerate(packs):
-        name = f"{number:02x}-{sha256(pack).hexdigest()[:12]}.bin"
-        (output / name).write_bytes(pack)
-        names.append(name)
-    (output / "index.json").write_text(
-        json.dumps({"packs": names, "clips": index}, ensure_ascii=False, separators=(",", ":")) + "\n",
-        encoding="utf-8",
-    )
-    for old_pack in output.glob("[0-9a-f][0-9a-f]*.bin"):
-        if old_pack.name not in names:
-            old_pack.unlink()
-    print(f"Wrote {len(index)} clips across {len(packs)} packs")
+        if args.output is None:
+            parser.error("--output is required in this mode")
+        from imageio_ffmpeg import get_ffmpeg_exe
+        ffmpeg = get_ffmpeg_exe()
+        if args.check:
+            print(f"Validated {verify_bundle(args.output, plan, ffmpeg)} Dutch clip entries.")
+            return
+        if args.output.exists() and (not args.output.is_dir() or any(args.output.iterdir())):
+            raise ValueError(f"Output must be new or empty: {args.output}")
+        if args.cache and args.cache.resolve().is_relative_to(args.output.resolve()):
+            raise ValueError("Keep the private recording cache outside the audio output")
+        key = os.environ.get("ELEVENLABS_API_KEY", "").strip() if args.synthesize else None
+        if args.synthesize and not key:
+            raise ValueError("Set ELEVENLABS_API_KEY before requesting paid recordings")
+        texts = {text for clips in plan.values() for text in clips.values()}
+        recordings = get_recordings(texts, ffmpeg, cache=args.cache, api_key=key, seed_bundle=args.seed_bundle)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
+            staged = Path(tmp) / "audio"
+            write_bundle(staged, plan, recordings)
+            count = verify_bundle(staged, plan, ffmpeg)
+            staged.rename(args.output)
+        print(f"Built and validated {count} Dutch clip entries in {args.output}.")
+    except (ImportError, OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
 
 
 if __name__ == "__main__":

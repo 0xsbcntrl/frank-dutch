@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="bricks" width="24" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0h24M0 6h24M6 0v6m12 0v6" fill="none" stroke="#fff2d6" stroke-opacity=".26"/>
+    </pattern>
+    <pattern id="water" width="96" height="22" patternUnits="userSpaceOnUse">
+      <path d="M5 6h23m7 0h14m14 11h20" fill="none" stroke="#d5e7db" stroke-opacity=".64" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+    <g id="window">
+      <path d="M0 3 2 0h18l2 3v26H0Z" fill="#253f3b" stroke="#f2d9a8" stroke-width="3"/>
+      <path d="M11 1v27M0 13h22" stroke="#f2d9a8" stroke-width="2"/>
+      <path d="M-3 31h28" stroke="#253f3b" stroke-width="2"/>
+    </g>
+    <g id="shutters">
+      <path d="M-9 4h6v23h-6m34-23h6v23h-6" fill="#385640"/>
+      <use href="#window"/>
+    </g>
+    <clipPath id="pages"><path d="M65 415c113-76 242-75 335-11 93-64 222-65 335 11l-54 57c-91-49-183-34-281 31-98-65-190-80-281-31Z"/></clipPath>
+  </defs>
+  <path fill="#efe4c9" d="M0 0h800v600H0z"/>
+  <circle cx="590" cy="158" r="79" fill="#e8b77d"/>
+  <g fill="none" stroke="#62776a" stroke-width="2" stroke-linecap="round">
+    <path d="M523 122q8-5 15 1 7-6 15-1m16 20q7-4 12 1 6-5 12-1"/>
+    <path d="M101 155h76m-89 12h39m550 31h35m-47 10h17" opacity=".55"/>
+  </g>
+  <path d="M63 456c83-51 643-51 674 0l-51 67c-113-4-199 17-286 38-87-21-173-42-286-38Z" fill="#735e47" opacity=".14"/>
+  <path d="M58 429c107-67 240-70 342-4 102-66 235-63 342 4l-50 67c-102-35-195-12-280 43h-24c-85-55-178-78-280-43Z" fill="#814b3b" stroke="#543f35" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M65 415c113-76 242-75 335-11 93-64 222-65 335 11l-54 70c-91-42-183-23-272 40h-18c-89-63-181-82-272-40Z" fill="#e2c89b" stroke="#735d43" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M65 415c113-76 242-75 335-11 93-64 222-65 335 11l-54 57c-91-49-183-34-281 31-98-65-190-80-281-31Z" fill="#fff1cf"/>
+  <g clip-path="url(#pages)">
+    <path d="M58 392c104-49 225-38 342 35 108-66 227-80 346-42v74c-129-48-232-15-346 47-114-62-217-95-342-47Z" fill="#79a29a"/>
+    <path d="M54 401h696v109H54z" fill="url(#water)"/>
+    <path d="M102 405c96-26 193-10 288 43m55-12c94-51 185-60 264-42" fill="none" stroke="#567e76" stroke-width="2" stroke-dasharray="12 12 36 10"/>
+  </g>
+  <path d="M400 459v44m-290-28c94-43 186-20 279 39m22 0c93-59 185-82 279-39" fill="none" stroke="#7c6347" stroke-opacity=".65" stroke-width="2"/>
+  <!-- Canal houses and their brick quay -->
+  <path d="M128 351h79V205h14v-14h14v-14h14v14h14v14h14v146h11V237l43-39 43 39v114h11V201h13v-16h14v-13h16v13h14v16h13v150H128Z" fill="#5b6652" opacity=".28"/>
+  <path d="M128 353V259l38-37 38 37v96Z" fill="#c08154" stroke="#5d4b3b" stroke-width="3"/>
+  <path d="M211 357V223h10v-14h14v-14h14v-14h13v14h14v14h14v14h10v140Z" fill="#a95845" stroke="#69493e" stroke-width="3"/>
+  <path d="M307 366V256l35-39 37 39v115Z" fill="#e0aa63" stroke="#70503a" stroke-width="3"/>
+  <path d="M386 373V222h10v-13h13v-14h14v-15h19v15h14v14h13v13h9v151Z" fill="#b9694e" stroke="#69493e" stroke-width="3"/>
+  <path d="M128 353V259l38-37 38 37v96ZM211 357V223h89v140ZM307 366V256h72v115ZM386 373V222h92v151Z" fill="url(#bricks)"/>
+  <path d="m124 260 42-41 42 41m95-4 39-42 41 42m-133-76h11m162 0h19" fill="none" stroke="#634538" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 232h83m92 0h86" stroke="#f2d9a8" stroke-width="3"/>
+  <use href="#window" x="155" y="263"/><use href="#window" x="155" y="306"/>
+  <use href="#shutters" x="228" y="245"/><use href="#window" x="265" y="245"/>
+  <use href="#window" x="228" y="294"/><use href="#window" x="265" y="294"/>
+  <use href="#shutters" x="332" y="263"/><use href="#window" x="332" y="310"/>
+  <use href="#window" x="402" y="245"/><use href="#shutters" x="441" y="245"/>
+  <use href="#window" x="402" y="294"/><use href="#window" x="441" y="294"/>
+  <path d="M108 357c151-20 269 0 382 26l-7 12c-133-25-224-44-367-23Z" fill="#d5a77a" stroke="#6e5847" stroke-width="2"/>
+  <!-- Windmill on the far bank -->
+  <path d="M508 369c64-26 139-22 185 0-68-8-94 8-159 17Z" fill="#829267"/>
+  <path d="M558 369l18-104h37l21 100Z" fill="#f1d8a8" stroke="#5f5844" stroke-width="3"/>
+  <path d="M568 274q2-36 25-43 23 7 28 43Z" fill="#395b4d" stroke="#334b40" stroke-width="3"/>
+  <path d="M590 365v-30q9-10 18 0v28" fill="#725344"/>
+  <path d="M594 290v13m-8 9h17" stroke="#6b604c" stroke-width="4"/>
+  <g transform="translate(594 268) rotate(34)" fill="none" stroke="#514a3b" stroke-width="2" stroke-linejoin="round">
+    <g id="sail"><path d="M0 0v-106m0 85h15l4-77H0m0 12h18M0-73h18M0-60h17M0-47h16M0-34h15m-4-64-3 77"/><path d="M0-98h19l-4 77H0" fill="#f9ebce" fill-opacity=".24"/></g>
+    <use href="#sail" transform="rotate(90)"/><use href="#sail" transform="rotate(180)"/><use href="#sail" transform="rotate(270)"/>
+    <circle r="6" fill="#ecd4a6"/>
+  </g>
+  <path d="M497 372q9-27 21 3m133-8q10-32 19 1m4 0q8-21 17 2" fill="#697b56"/>
+</svg>

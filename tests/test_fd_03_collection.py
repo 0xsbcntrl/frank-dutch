@@ -30,11 +30,21 @@ def stage(target, *directories):
         shutil.copyfile(ROOT / name, target / name)
     for name in ("layouts", "i18n", *directories):
         shutil.copytree(ROOT / name, target / name)
+    if "data" not in directories:
+        (target / "data").mkdir()
+        shutil.copyfile(ROOT / "data/passage_audio.json", target / "data/passage_audio.json")
 
 
-def build(source, environment):
+def stage_release_assets(source):
+    shutil.copytree(ROOT / "release-data", source / "release-data")
+    (source / "static").mkdir(exist_ok=True)
+    for path in [*(ROOT / "static").glob("*.mjs"), ROOT / "static/site.css"]:
+        shutil.copyfile(path, source / "static" / path.name)
+
+
+def build(source, environment, *options):
     return subprocess.run(
-        ["hugo", "--environment", environment, "--panicOnWarning", "--destination", "out"],
+        ["hugo", "--environment", environment, "--panicOnWarning", "--destination", "out", *options],
         cwd=source, capture_output=True, text=True, timeout=120,
     )
 
@@ -77,17 +87,19 @@ class CollectionBuild(unittest.TestCase):
                     self.assertFalse(page.select("script", attr="id", value="frank-vocabulary"))
                     self.assertEqual(page.select("meta", attr="name", value="robots")[0]["content"], "noindex, nofollow")
                     self.assertTrue(page.select("p", attr="lang", value="nl"))
-                self.assertIn('<p class="korean-title" lang="nl">Een huis</p>',
+                self.assertIn('<p class="study-title" lang="nl">Een huis</p>',
                               (path / SCENE / "index.html").read_text(encoding="utf-8"))
-                self.assertIn('<p lang="nl">Een huis</p>',
+                self.assertIn('<p lang="nl">De drie biggetjes</p>',
                               (path / "stories/index.html").read_text(encoding="utf-8"))
+                self.assertFalse(library.select("a", attr="href", value=f"/{locale + '/' if locale else ''}stories/scene-fixture/"))
 
                 self.assertIn(("huizen", "huis", "house"), word_keys(lesson))
                 self.assertEqual(next(w for w in lesson.words if w["surface"] == "huizen")["data-gloss"], localized_house)
                 self.assertTrue(all(w["lang"] == "nl" for w in lesson.words + scene.words))
-                self.assertEqual(lesson.answers, ["Drie huizen.", "Eén huis blijft staan."])
-                self.assertEqual(lesson.full_lines, ["Dit is een huis.", "Ik zie drie huizen.", "De wolf blaast twee huizen om."])
-                self.assertEqual(len([p for p in lesson.select("p", attr="class", value="recall-answer") if p["lang"] == "nl"]), 2)
+                self.assertEqual(lesson.answers, ["Drie huizen.", "Eén huis blijft staan.", "De wolf blaast twee huizen om."])
+                self.assertEqual(lesson.full_lines, ["Dit is een huis.", "Ik zie drie huizen.", "Eén huis blijft staan.",
+                                                    "Drie biggetjes bouwen drie huizen.", "De wolf blaast twee huizen om."])
+                self.assertEqual([p["lang"] for p in lesson.select("p", attr="class", value="recall-answer")], ["nl"] * 3)
                 phrase_hints = [p["data-phrase-pronunciation"] for p in lesson.select("p") if "data-phrase-pronunciation" in p]
                 self.assertEqual(phrase_hints, lesson.full_lines + lesson.answers)
                 self.assertEqual([b["data-say"] for b in lesson.select("button", attr="data-audio-library", value="examples")], phrase_hints)
@@ -128,23 +140,17 @@ class CollectionBuild(unittest.TestCase):
     def test_publication_rejects_fixture_and_incomplete_reader_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp)
-            stage(source, "content", "content-pt-br", "data")
-            assets = list((ROOT / "static").glob("*.mjs")) + [ROOT / "static" / path for path in (
-                "site.css", "audio/index.json", "audio/examples/index.json", "word-examples.json", "pt-br-glosses.json",
-            )]
-            for asset in assets:
-                target = source / asset.relative_to(ROOT)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(asset, target)
-            fixture = source / "content/stories/scene-fixture.md"
+            stage(source, "config", "fixtures", "data")
+            stage_release_assets(source)
+            fixture = source / "fixtures/fd-03/content/stories/unauthorized-scene.md"
             shutil.copyfile(ROOT / "fixtures/fd-03/content" / SCENE.with_suffix(".md"), fixture)
             result = build(source, "production")
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Collection-only page cannot be published", result.stderr)
 
             fixture.unlink()
-            (source / "static/audio/index.json").write_text('{"packs": ["test.bin"]}', encoding="utf-8")
-            (source / "static/word-examples.json").write_text('{"words": {}}', encoding="utf-8")
+            (source / "release-data/audio/index.json").write_text('{"packs": ["test.bin"]}', encoding="utf-8")
+            (source / "release-data/word-examples.json").write_text('{"words": {}}', encoding="utf-8")
             result = build(source, "production")
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Empty or incomplete reader data: audio/index.json", result.stderr)

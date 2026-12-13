@@ -1,4 +1,8 @@
 <span class="sound-example">
+  {{ if .showHint }}
+    <span lang="nl">{{ .text }}</span>
+    <span class="pronunciation-hint" data-sound-pronunciation="{{ .text }}" hidden></span>
+  {{ end }}
   <button class="audio" type="button" data-say="{{ .text }}"{{ with .library }} data-audio-library="{{ . }}"{{ end }}>{{ .label }}</button>
   <span class="sound-status" role="status"></span>
 </span>

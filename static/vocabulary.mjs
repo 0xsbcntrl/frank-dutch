@@ -1,8 +1,10 @@
-import { loadGlosses, localizedGloss, ui } from './ui-language.mjs';
-import { playKorean, stopKorean } from './korean-audio.mjs';
+import { loadGlosses, localizedExample, localizedGloss, ui } from './ui-language.mjs';
+import { playStudyAudio, stopStudyAudio } from './study-audio.mjs';
 import { pronunciation } from './pronunciation.mjs';
-import { examplesFor, loadWordExamples } from './word-examples.mjs';
-import { matches, storageKey, vocabulary, wordKey } from './vocabulary-store.mjs';
+import { examplesFor, loadWordExamples, targetIndex } from './word-examples.mjs';
+import { matches, vocabulary, wordKey } from './vocabulary-store.mjs';
+
+const studyLanguage = document.querySelector('#frank-vocabulary')?.dataset.studyLanguage ?? 'nl';
 
 let storage;
 try { storage = window.localStorage; } catch { /* The vocabulary store can work in memory. */ }
@@ -12,15 +14,20 @@ const passages = [...document.querySelectorAll('audio[data-passage]')];
 
 function speakWord(text, status, library) {
   for (const passage of passages) passage.pause();
-  playKorean(text, status, library);
+  playStudyAudio(text, status, library);
 }
 const notebook = document.querySelector('[data-notebook]');
 const results = notebook?.querySelector('[data-entries]');
 const filter = notebook?.querySelector('[data-filter]');
-const notice = document.createElement('p');
+const empty = notebook?.querySelector('[data-empty]');
+const filterBox = notebook?.querySelector('[data-filter-box]');
+const filterStatus = notebook?.querySelector('[data-filter-status]');
+const notice = document.createElement('div');
 notice.setAttribute('role', 'status');
-notice.hidden = true;
-if (notebook) notebook.prepend(notice);
+if (notebook) {
+  notebook.prepend(notice);
+  if (!store.available) notice.textContent = ui.storageUnavailable;
+}
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -28,14 +35,16 @@ function element(tag, text) {
   return node;
 }
 
-function writePronunciation(hint, reading, written) {
-  if (reading.hangul === written) {
-    hint.textContent = reading.hint;
-    return;
-  }
-  const hangul = element('span', '[' + reading.hangul + ']');
-  hangul.lang = 'ko';
-  hint.replaceChildren(hangul, document.createTextNode(' · ' + reading.hint));
+function writePronunciation(hint, written, show = true) {
+  const reading = pronunciation(written);
+  hint.replaceChildren();
+  hint.hidden = !show || !reading;
+  if (!reading) return false;
+  const stress = element('span', reading.hint);
+  stress.lang = 'nl';
+  hint.append(ui.approximateSound + ': ', stress);
+  if (reading.cue) hint.append(' · ' + localizedExample(reading.cue.en, reading.cue['pt-br']));
+  return true;
 }
 
 function audioControls(label = ui.listen) {
@@ -52,32 +61,37 @@ function audioControls(label = ui.listen) {
 }
 
 function exampleRow(example, number) {
-  const [korean, english, target] = example;
+  const [phrase, english, target, , portuguese] = example;
   const row = element('li');
   const line = element('p');
-  line.className = 'word-example-korean';
-  line.lang = 'ko';
-  const match = target ? korean.indexOf(target) : -1;
+  line.className = 'word-example-phrase';
+  line.lang = 'nl';
+  const match = targetIndex(phrase, target);
   if (match === -1) {
-    line.textContent = korean;
+    line.textContent = phrase;
   } else {
-    line.append(korean.slice(0, match), element('mark', target), korean.slice(match + target.length));
+    line.append(phrase.slice(0, match), element('mark', target), phrase.slice(match + target.length));
   }
-  const translation = element('p', localizedGloss(english));
-  translation.className = 'word-example-english';
-  const hint = element('p');
-  hint.className = 'pronunciation-hint';
-  writePronunciation(hint, pronunciation(korean), korean);
+  const translation = element('p', localizedExample(english, portuguese));
+  translation.className = 'word-example-translation';
   const sound = audioControls(ui.listenPhrase);
   sound.listen.setAttribute('aria-label', ui.listenExample + ' ' + number);
-  sound.listen.addEventListener('click', () => speakWord(korean, sound.status, 'examples'));
+  sound.listen.addEventListener('click', () => speakWord(phrase, sound.status, 'examples'));
+  const hint = element('p');
+  hint.className = 'pronunciation-hint';
+  writePronunciation(hint, phrase);
   row.append(line, translation, hint, sound.controls);
   return row;
 }
 
+function savedMeanings(button) {
+  return store.entries.get(wordKey(button.dataset.word)) ?? [];
+}
+
 function syncHighlights() {
   for (const button of buttons) {
-    const saved = store.entries.has(wordKey(button.dataset.word));
+    const meanings = savedMeanings(button);
+    const saved = meanings.includes(button.dataset.glossKey);
     button.classList.toggle('is-saved', saved);
     button.setAttribute('aria-label', saved ? button.textContent + ', ' + ui.savedWord : button.textContent);
   }
@@ -85,23 +99,27 @@ function syncHighlights() {
 
 function renderNotebook(focusIndex) {
   if (!notebook) return;
+  const focused = document.activeElement;
+  const focusedRow = results.contains(focused) ? focused.closest('li') : null;
+  const hasEntries = store.entries.size > 0;
+  if (!hasEntries) filter.value = '';
   const entries = matches(store.entries, filter.value, localizedGloss);
-  notebook.querySelector('[data-empty]').hidden = store.entries.size > 0;
-  notebook.querySelector('[data-filter-box]').hidden = store.entries.size === 0;
-  notebook.querySelector('[data-no-results]').hidden = entries.length > 0 || store.entries.size === 0;
+  empty.hidden = hasEntries;
+  filterBox.hidden = !hasEntries;
+  filterStatus.textContent = !filter.value.trim() ? '' : entries.length ?
+    ui.searchResults(entries.length) : filterStatus.dataset.noResults;
   const open = new Set([...results.querySelectorAll('details[open]')].map(node => node.dataset.entry));
   const items = entries.map(([word, meanings], index) => {
     const item = element('li');
     const header = element('header');
     const heading = element('h2', word);
-    heading.lang = 'ko';
+    heading.lang = studyLanguage;
     const remove = element('button', ui.remove);
     remove.type = 'button';
     remove.setAttribute('aria-label', ui.remove + ' ' + word);
     remove.addEventListener('click', () => {
       const persisted = store.remove(word);
-      notice.textContent = persisted ? ui.removed(word) : ui.storageUnavailable;
-      notice.hidden = false;
+      notice.textContent = persisted ? ui.removed(word) : ui.changeNotSaved;
       syncHighlights();
       renderNotebook(index);
     });
@@ -112,16 +130,16 @@ function renderNotebook(focusIndex) {
     reveal.append(element('summary', ui.showMeaning), ...meanings.map(meaning => element('p', localizedGloss(meaning))));
     const hint = element('p');
     hint.className = 'pronunciation-hint';
-    writePronunciation(hint, pronunciation(word));
+    writePronunciation(hint, word);
     item.append(header, hint, reveal);
     return item;
   });
   results.replaceChildren(...items);
-  if (focusIndex !== undefined) {
-    const controls = results.querySelectorAll('button');
-    const target = controls[Math.min(focusIndex, controls.length - 1)] ?? (filter.offsetParent ? filter : notebook.querySelector('[data-empty]'));
-    target.tabIndex = target.matches('p') ? -1 : target.tabIndex;
-    target.focus();
+  if (focusIndex !== undefined || focusedRow || (focused === filter && !hasEntries)) {
+    const index = focusedRow ? entries.findIndex(([word]) => word === focusedRow.querySelector('details').dataset.entry) : -1;
+    const same = items[index]?.querySelector(focused.localName);
+    const next = items[Math.min(focusIndex ?? 0, items.length - 1)]?.querySelector('button');
+    (same ?? next ?? (hasEntries ? filter : empty)).focus();
   }
 }
 
@@ -135,7 +153,6 @@ if (buttons.length) {
   dialog.setAttribute('aria-describedby', 'word-dialog-pronunciation word-dialog-definition');
   const title = element('h2');
   title.id = 'word-dialog-title';
-  title.lang = 'ko';
   const hint = element('p');
   hint.className = 'pronunciation-hint';
   hint.id = 'word-dialog-pronunciation';
@@ -151,22 +168,17 @@ if (buttons.length) {
   const exampleStatus = element('p');
   exampleStatus.setAttribute('role', 'status');
   const exampleList = element('ul');
-  const exampleCredit = element('p', ui.exampleCredit);
-  exampleCredit.className = 'word-example-credit';
-  exampleCredit.hidden = true;
-  exampleSection.append(exampleHeading, exampleStatus, exampleList, exampleCredit);
+  exampleSection.append(exampleHeading, exampleStatus, exampleList);
 
   async function showExamples(button) {
     exampleStatus.textContent = ui.loadingExamples;
     exampleStatus.hidden = false;
     exampleList.replaceChildren();
-    exampleCredit.hidden = true;
     try {
-      const [catalog] = await Promise.all([loadWordExamples(), loadGlosses()]);
+      const catalog = await loadWordExamples();
       if (activeWord !== button || !dialog.open) return;
       const examples = examplesFor(catalog, button.dataset.word, button.dataset.glossKey, button.textContent);
       exampleList.replaceChildren(...examples.map((example, index) => exampleRow(example, index + 1)));
-      exampleCredit.hidden = !examples.some(example => example[3] === 'krdict');
       exampleStatus.hidden = examples.length > 0;
       exampleStatus.textContent = examples.length ? '' : ui.noExamples;
     } catch {
@@ -176,9 +188,8 @@ if (buttons.length) {
     }
   }
 
-  const info = element('p');
+  const info = element('div');
   info.setAttribute('role', 'status');
-  info.hidden = true;
   const close = element('button', '×');
   close.type = 'button';
   close.className = 'dialog-close';
@@ -189,14 +200,13 @@ if (buttons.length) {
   save.type = 'button';
   save.className = 'action';
   updateSave = () => {
-    const meanings = store.entries.get(wordKey(activeWord.dataset.word)) ?? [];
+    const meanings = savedMeanings(activeWord);
     save.disabled = meanings.includes(activeWord.dataset.glossKey);
     save.textContent = save.disabled ? ui.saved : meanings.length ? ui.saveMeaning : ui.saveWord;
   };
   save.addEventListener('click', () => {
     const persisted = store.save(activeWord.dataset.word, activeWord.dataset.glossKey);
-    info.textContent = persisted ? ui.added : ui.storageUnavailable;
-    info.hidden = false;
+    info.textContent = persisted ? ui.added : ui.changeNotSaved;
     syncHighlights();
     renderNotebook();
     updateSave();
@@ -208,18 +218,24 @@ if (buttons.length) {
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => activeWord?.focus());
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    stopStudyAudio();
+    // Native dialogs usually restore focus. Don't take it back from a control
+    // the learner reached before this asynchronous close event ran.
+    if (document.activeElement === document.body || dialog.contains(document.activeElement)) activeWord?.focus();
+  });
   dialog.append(close, title, hint, definition, audio.controls, info, save, exampleSection);
   document.body.append(dialog);
   for (const button of buttons) {
     button.addEventListener('click', () => {
       activeWord = button;
       title.textContent = button.textContent;
-      const reading = pronunciation(button.textContent);
-      writePronunciation(hint, reading);
+      title.lang = button.lang;
+      writePronunciation(hint, button.textContent);
       audio.status.textContent = '';
       definition.textContent = button.dataset.gloss;
-      info.hidden = true;
+      info.textContent = '';
       updateSave();
       dialog.scrollTop = 0;
       dialog.showModal();
@@ -228,13 +244,17 @@ if (buttons.length) {
   }
 }
 function refresh() {
+  const wasAvailable = store.available;
   store.refresh();
+  if (notebook && wasAvailable !== store.available) {
+    notice.textContent = store.available ? '' : ui.storageUnavailable;
+  }
   syncHighlights();
   renderNotebook();
   if (dialog?.open) updateSave();
 }
 window.addEventListener('storage', event => {
-  if (event.key === storageKey || event.key === null) refresh();
+  if (event.storageArea === storage && (event.key === store.storageKey || event.key === null)) refresh();
 });
 window.addEventListener('pageshow', event => {
   if (event.persisted) refresh();
@@ -245,29 +265,23 @@ renderNotebook();
 if (notebook) {
   loadGlosses().then(() => renderNotebook()).catch(() => {
     notice.textContent = ui.meaningsUnavailable;
-    notice.hidden = false;
   });
 }
 
-for (const hint of document.querySelectorAll('[data-phrase-pronunciation]')) {
-  const phrase = hint.dataset.phrasePronunciation;
-  writePronunciation(hint, pronunciation(phrase), phrase);
+for (const hint of document.querySelectorAll('[data-phrase-pronunciation], [data-sound-pronunciation]')) {
+  writePronunciation(hint, hint.dataset.phrasePronunciation ?? hint.dataset.soundPronunciation);
 }
 
 const storyPronunciation = document.querySelector('[data-show-story-pronunciation]');
 if (storyPronunciation) {
-  const hints = document.querySelectorAll('[data-story-pronunciation]');
+  const hints = [...document.querySelectorAll('[data-story-pronunciation]')]
+    .filter(hint => writePronunciation(hint, hint.dataset.storyPronunciation, false));
   function showStoryPronunciation() {
-    for (const hint of hints) {
-      if (storyPronunciation.checked && !hint.textContent) {
-        hint.textContent = pronunciation(hint.dataset.storyPronunciation).hint;
-      }
-      hint.hidden = !storyPronunciation.checked;
-    }
+    for (const hint of hints) hint.hidden = !storyPronunciation.checked;
   }
   storyPronunciation.addEventListener('change', showStoryPronunciation);
   showStoryPronunciation();
-  storyPronunciation.closest('label').hidden = false;
+  storyPronunciation.closest('label').hidden = !hints.length;
 }
 
 for (const button of document.querySelectorAll('[data-say]')) {
@@ -277,7 +291,7 @@ for (const button of document.querySelectorAll('[data-say]')) {
 
 for (const passage of passages) {
   passage.addEventListener('play', () => {
-    stopKorean();
+    stopStudyAudio();
     for (const other of passages) {
       if (other !== passage) other.pause();
     }

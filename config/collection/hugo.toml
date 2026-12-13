@@ -5,6 +5,8 @@ title = 'Frank Dutch · Collection'
 [params]
   study_language = 'nl'
   description = ''
+  # Enable only in an isolated source tree with Dutch packs and reader assets.
+  audiopreview = false
 
 [languages.en]
   contentDir = 'fixtures/fd-03/content'

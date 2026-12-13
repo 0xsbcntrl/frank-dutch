@@ -1,5 +1,10 @@
 {{ if ne hugo.Environment "collection" }}
-<footer class="site-footer"><div><a class="brand" href="{{ site.Home.RelPermalink }}"><span class="brand-mark" lang="ko">한</span><span>Frank <strong>Korean</strong></span></a><a href="{{ (site.GetPage "/lessons/hangul/alphabet").RelPermalink }}">{{ T "frank-start-hangul" }}</a></div></footer>
+<footer class="site-footer">
+  <div>
+    {{ partial "brand.html" . }}
+    <a href="{{ (site.GetPage "/lessons/pronunciation/sounds").RelPermalink }}">{{ T "frank-dutch-start" }}</a>
+  </div>
+</footer>
 {{ end }}
 <dialog id="reference-dialog" class="reference-dialog" aria-labelledby="reference-title" aria-describedby="reference-note">
   <form method="dialog"><button class="dialog-close" type="submit" aria-label="{{ T "frank-close-reference" }}" autofocus>×</button></form>

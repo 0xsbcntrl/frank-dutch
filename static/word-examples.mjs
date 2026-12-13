@@ -1,4 +1,5 @@
 import { assetURL } from './asset-url.mjs';
+import { normalizeStudyText } from './study-key.mjs';
 
 const path = assetURL('examples', './word-examples.json');
 let request;
@@ -15,13 +16,23 @@ export function loadWordExamples() {
 }
 
 export function examplesFor(catalog, headword, gloss, surface) {
-  const meaning = gloss.toLowerCase();
-  const rules = Object.hasOwn(catalog.senses, headword) ? catalog.senses[headword] : [];
-  const match = rules.find(rule =>
-    rule.match.some(keyword => meaning.includes(keyword)) &&
-    !rule.exclude?.some(keyword => meaning.includes(keyword))
-  );
-  const examples = match?.examples ?? (Object.hasOwn(catalog.words, headword) ? catalog.words[headword] : []);
-  // Preserve editorial order except when an example already contains the clicked form.
-  return [...examples].sort((a, b) => Number(b[2] === surface) - Number(a[2] === surface));
+  const lemma = normalizeStudyText(headword);
+  const key = normalizeStudyText(gloss);
+  const rules = Object.hasOwn(catalog.senses, lemma) ? catalog.senses[lemma] : [];
+  const examples = rules.find(rule => rule.match.includes(key))?.examples ?? [];
+  const form = normalizeStudyText(surface);
+  const clicked = row => Number(normalizeStudyText(row[2]) === form);
+  return [...examples].sort((a, b) => clicked(b) - clicked(a));
+}
+
+export function targetIndex(phrase, target) {
+  if (!target) return -1;
+  // Same boundary as contains_target in scripts/build-word-examples.py.
+  const word = /[\p{L}\p{M}\p{N}_'’‐‑-]/u;
+  const edge = (text, atEnd) => atEnd ? [...text].at(-1) ?? '' : [...text][0] ?? '';
+  for (let index = phrase.indexOf(target); index !== -1; index = phrase.indexOf(target, index + 1)) {
+    if (!word.test(edge(phrase.slice(0, index), true)) &&
+        !word.test(edge(phrase.slice(index + target.length), false))) return index;
+  }
+  return -1;
 }

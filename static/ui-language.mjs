@@ -3,16 +3,18 @@ import { assetURL } from './asset-url.mjs';
 const portuguese = globalThis.document?.documentElement.lang.toLowerCase() === 'pt-br';
 
 const english = {
+  approximateSound: 'Approximate sound',
   listen: 'Listen',
   listenPhrase: 'Listen to phrase',
   listenExample: 'Listen to example',
   savedWord: 'saved word',
   remove: 'Remove',
   removed: word => 'Removed ' + word + '.',
-  storageUnavailable: 'Browser storage is unavailable. This change applies to this page only.',
+  storageUnavailable: 'Saved words could not load. Check whether your browser is blocking storage.',
+  changeNotSaved: 'This change applies to this page only. Your browser could not save it.',
+  searchResults: count => 'Results: ' + count,
   showMeaning: 'Show meaning',
   inUse: 'In use',
-  exampleCredit: 'Some examples are from the Korean Learners’ Dictionary.',
   loadingExamples: 'Loading examples…',
   noExamples: 'No examples for this entry yet.',
   examplesUnavailable: 'Examples could not load. Reopen this word to try again.',
@@ -28,16 +30,18 @@ const english = {
 };
 
 const brazilian = {
+  approximateSound: 'Som aproximado',
   listen: 'Ouvir',
   listenPhrase: 'Ouvir a frase',
   listenExample: 'Ouvir exemplo',
   savedWord: 'palavra salva',
   remove: 'Remover',
   removed: word => word + ' foi removida.',
-  storageUnavailable: 'O navegador bloqueou o armazenamento. A mudança vale só nesta página.',
+  storageUnavailable: 'Não foi possível carregar as palavras salvas. Confira se o navegador está bloqueando o armazenamento.',
+  changeNotSaved: 'A mudança vale só nesta página. O navegador não conseguiu salvá-la.',
+  searchResults: count => 'Resultados: ' + count,
   showMeaning: 'Mostrar significado',
   inUse: 'Exemplos de uso',
-  exampleCredit: 'Alguns exemplos vêm do Dicionário Coreano para Estudantes.',
   loadingExamples: 'Carregando exemplos…',
   noExamples: 'Ainda não há exemplos para esta palavra.',
   examplesUnavailable: 'Não foi possível carregar os exemplos. Abra a palavra novamente para tentar de novo.',
@@ -53,6 +57,10 @@ const brazilian = {
 };
 
 export const ui = portuguese ? brazilian : english;
+
+export function localizedExample(english, brazilian) {
+  return portuguese ? brazilian : english;
+}
 
 let pending;
 let glosses = {};

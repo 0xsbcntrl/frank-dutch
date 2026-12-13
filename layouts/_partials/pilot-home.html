@@ -1,0 +1,25 @@
+<section class="hero pilot-hero" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <h1 id="home-title">{{ T "frank-dutch-hero-title" }} <em>{{ T "frank-dutch-hero-end" }}</em></h1>
+    <p>{{ site.Params.description }}</p>
+    <a class="action" href="{{ (site.GetPage "/lessons/pronunciation/sounds").RelPermalink }}">{{ T "frank-dutch-start" }} <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero-picture"><img src="{{ "art/dutch-reader.svg" | relURL }}" width="800" height="600" alt="{{ T "frank-dutch-hero-alt" }}" fetchpriority="high"></div>
+</section>
+<section class="home-path" aria-labelledby="path-title">
+  <h2 id="path-title">{{ T "frank-path" }}</h2>
+  <div class="path-links pilot-path-links">
+    {{ range slice (dict "path" "/lessons/pronunciation" "desc" "frank-dutch-sounds-desc" "number" "01") (dict "path" "/lessons/everyday/first-words" "desc" "frank-dutch-words-desc" "number" "02") (dict "path" "/stories" "desc" "frank-dutch-stories-desc" "number" "03") (dict "path" "/vocabulary" "desc" "frank-dutch-notebook-desc") }}
+      {{ $step := . }}
+      {{ with site.GetPage .path }}
+        <a href="{{ .RelPermalink }}">
+          {{ with $step.number }}<span class="path-glyph" aria-hidden="true">{{ . }}</span>{{ end }}
+          <strong>{{ .Title }}</strong><span>{{ T $step.desc }}</span><span class="path-arrow" aria-hidden="true">↗</span>
+        </a>
+      {{ else }}
+        {{ errorf "Missing path %q in %s" .path site.Language.Lang }}
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ partial "featured-stories.html" (index hugo.Data "featured-stories" "stories") }}

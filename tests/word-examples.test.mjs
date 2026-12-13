@@ -1,32 +1,46 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { examplesFor } from '../static/word-examples.mjs';
+import * as wordExamples from '../static/word-examples.mjs';
 
-const house = [
-  ['우리 집이 가까워요.', 'Our house is close.', '집이'],
-  ['집에 가요.', 'I’m going home.', '집에'],
-  ['집에서 쉬어요.', 'I rest at home.', '집에서'],
-];
-const apple = ['사과 두 개 주세요.', 'Two apples, please.', '개'];
-const dog = ['개가 짖어요.', 'The dog is barking.', '개가'];
-const catalog = {
-  words: { 집: house, 개: [dog] },
-  senses: { 개: [{ match: ['counter'], exclude: ['animal'], examples: [apple] }] },
-};
+const catalog = JSON.parse(readFileSync(new URL('../static/word-examples.json', import.meta.url)));
 
-test('promotes the inflected form a reader clicked without mutating the catalog', () => {
-  const examples = examplesFor(catalog, '집', 'home or house', '집에');
-  assert.deepEqual(examples.map(example => example[2]), ['집에', '집이', '집에서']);
-  assert.equal(house[0][2], '집이');
+test('promotes the clicked form without changing editorial order in the catalog', () => {
+  const house = catalog.words.huis;
+  const original = structuredClone(house);
+  const examples = examplesFor(catalog, 'huis', 'house', 'huizen');
+  assert.equal(examples[0][2], 'huizen');
+  assert.deepEqual(house, original);
+  assert.notEqual(examples, house);
 });
 
-test('selects the sense in the popup rather than a different homograph', () => {
-  assert.deepEqual(examplesFor(catalog, '개', 'Counter for general items', '개'), [apple]);
-  assert.deepEqual(examplesFor(catalog, '개', 'dog', '개'), [dog]);
-  assert.deepEqual(examplesFor(catalog, '개', 'animal counter', '개'), [dog]);
+test('selects by the exact English sense key even when both glosses display as banco', () => {
+  const bench = examplesFor(catalog, 'bank', 'bench', 'bank');
+  const bank = examplesFor(catalog, 'bank', 'bank', 'bank');
+  assert.equal(bench.length, 2);
+  assert.equal(bank.length, 2);
+  assert.match(bench[0][1], /bench/);
+  assert.match(bank[0][1], /bank/);
+  for (const key of ['banco', 'river bank', 'Bank']) {
+    assert.deepEqual(examplesFor(catalog, 'bank', key, 'bank'), []);
+  }
 });
 
-test('handles headwords missing from the catalog', () => {
-  assert.deepEqual(examplesFor(catalog, '없는 단어', '', ''), []);
-  assert.deepEqual(examplesFor(catalog, 'toString', '', ''), []);
+test('normalizes lookup keys without removing accents or changing case', () => {
+  assert.deepEqual(examplesFor(catalog, ' e\u0301e\u0301n ', ' one ', 'één'), catalog.words['één']);
+  assert.deepEqual(examplesFor(catalog, 'een', 'one', 'een'), []);
+  assert.deepEqual(examplesFor(catalog, 'Één', 'one', 'Één'), []);
+  assert.deepEqual(examplesFor(catalog, 'toString', 'house', ''), []);
+});
+
+test('finds the related form as a whole target rather than highlighting a fragment', () => {
+  const { targetIndex } = wordExamples;
+  const examples = examplesFor(catalog, 'opstaan', 'get up', 'stond');
+  assert.equal(examples[0][2], 'staat');
+  assert.equal(targetIndex('Het bestaat. Hij staat op.', 'staat'), 'Het bestaat. Hij '.length);
+  assert.equal(targetIndex('Er bestaan regels.', 'staan'), -1);
+  assert.equal(targetIndex('Het is een tv-gids.', 'gids'), -1);
+  assert.equal(targetIndex('Ik lees ’s avonds.', '’s avonds'), 8);
+  assert.equal(targetIndex('Om 8 uur, d.w.z. over één uur.', 'd.w.z.'), 10);
 });
