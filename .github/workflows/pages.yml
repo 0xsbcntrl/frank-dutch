@@ -29,7 +29,17 @@ jobs:
           extended: true
       - name: Test JavaScript
         run: node --test
-      - name: Build and verify isolated Dutch preview
+      - name: Test the Dutch content slices
+        run: |
+          python3 -m venv "$RUNNER_TEMP/study-tests"
+          "$RUNNER_TEMP/study-tests/bin/python" -m pip install -r scripts/requirements-pt-br.txt
+          # FD-18 replaces the legacy test_site expectations with release integration tests.
+          "$RUNNER_TEMP/study-tests/bin/python" -m unittest discover -s tests -p 'test_fd_*.py'
+      - name: Build and verify the Dutch release candidate
+        run: |
+          hugo --environment production --minify --panicOnWarning --destination "$RUNNER_TEMP/frank-dutch-release"
+          python3 scripts/check-release.py "$RUNNER_TEMP/frank-dutch-release"
+      - name: Verify the isolated preview and the candidate under the project prefix
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: |
           base=http://127.0.0.1:8416/frank-dutch/
@@ -37,11 +47,19 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/preview-browser" --no-save playwright@1.63.0
           export PLAYWRIGHT="$RUNNER_TEMP/preview-browser/node_modules/playwright"
           "$RUNNER_TEMP/preview-browser/node_modules/.bin/playwright" install --with-deps chromium
-          python3 scripts/serve-preview.py "$RUNNER_TEMP/frank-dutch-preview" &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl --fail --silent --retry 5 --retry-connrefused "$base" --output /dev/null
-          node tests/fd-16-preview.cjs "$base"
+          verify() (
+            directory=$1
+            shift
+            python3 scripts/serve-preview.py "$directory" &
+            server=$!
+            trap 'kill "$server"; wait "$server" || true' EXIT
+            curl --fail --silent --retry 5 --retry-connrefused "$base" --output /dev/null
+            node tests/fd-16-preview.cjs "$base" "$@"
+          )
+          verify "$RUNNER_TEMP/frank-dutch-preview"
+          hugo --environment production --baseURL "$base" --destination "$RUNNER_TEMP/frank-dutch-local" --minify --panicOnWarning
+          python3 scripts/check-release.py "$RUNNER_TEMP/frank-dutch-local"
+          verify "$RUNNER_TEMP/frank-dutch-local" --candidate
       - name: Upload downloadable preview (not Pages)
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -50,21 +68,24 @@ jobs:
           path: ${{ runner.temp }}/frank-dutch-preview/
           if-no-files-found: error
           retention-days: 14
-      - name: Test and build legacy site
-        run: |
-          hugo --environment production --minify --panicOnWarning
-          # Remove the legacy allowance when Pages switches to the Dutch corpus.
-          python3 scripts/build-pronunciations.py --site public --catalog public/word-examples.json --check --allow-legacy-site
-          python3 -m unittest discover -s tests
+      - name: Upload the release candidate for review (not Pages)
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: frank-dutch-release-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/frank-dutch-release/
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify the public artifact is Dutch and targets the project URL
         if: &public_release >-
           github.repository == '0xsbcntrl/frank-dutch' && github.ref == 'refs/heads/main' &&
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
           vars.FRANK_DUTCH_PAGES_ENABLED == 'true'
         run: |
-          grep -Fq 'data-study-language=nl' public/index.html
-          grep -Fq 'rel=canonical href=https://0xsbcntrl.github.io/frank-dutch/ ' public/index.html
-          if grep -Eq '<meta name=robots content="?noindex' public/index.html; then
+          home="$RUNNER_TEMP/frank-dutch-release/index.html"
+          grep -Fq 'data-study-language=nl' "$home"
+          grep -Fq 'rel=canonical href=https://0xsbcntrl.github.io/frank-dutch/ ' "$home"
+          if grep -Eq '<meta name=robots content="?noindex' "$home"; then
             echo 'Refusing to publish a preview marked noindex.' >&2
             exit 1
           fi
@@ -72,7 +93,7 @@ jobs:
         if: *public_release
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: public
+          path: ${{ runner.temp }}/frank-dutch-release/
 
   deploy:
     if: *public_release

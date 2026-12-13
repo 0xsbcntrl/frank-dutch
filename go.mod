@@ -1,4 +1,4 @@
-module github.com/akitaonrails/frank-korean
+module github.com/0xsbcntrl/frank-dutch
 
 go 1.24.0
 

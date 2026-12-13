@@ -161,7 +161,7 @@ def stage_preview(work):
     shutil.copytree(BUNDLE, mounted / "audio")
     # Collection replaces the base mounts; opt into reader assets only in this staging tree.
     with (work / "config/collection/hugo.toml").open("a", encoding="utf-8") as file:
-        file.write('\n[[module.mounts]]\nsource = "static"\ntarget = "assets/frank-study"\n')
+        file.write('\n[[module.mounts]]\nsource = "static"\ntarget = "assets/frank-dutch"\n')
     return subprocess.run(
         ["hugo", "--environment", "collection", "--baseURL", "https://example.invalid/frank-dutch/",
          "--minify", "--panicOnWarning", "--destination", "preview"],

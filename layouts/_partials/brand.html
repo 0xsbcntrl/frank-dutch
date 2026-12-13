@@ -1,8 +1,4 @@
 <a class="brand" href="{{ site.Home.RelPermalink }}">
-  {{ if eq site.Params.study_language "nl" }}
-    {{ if ne hugo.Environment "collection" }}<img class="brand-mark" src="{{ "dutch-mark.svg" | relURL }}" width="38" height="38" alt="">{{ end }}
-    <span>Frank <strong>Dutch</strong></span>
-  {{ else }}
-    <span class="brand-mark" lang="ko">한</span><span>Frank <strong>Korean</strong></span>
-  {{ end }}
+  {{ if ne hugo.Environment "collection" }}<img class="brand-mark" src="{{ "dutch-mark.svg" | relURL }}" width="38" height="38" alt="">{{ end }}
+  <span>Frank <strong>Dutch</strong></span>
 </a>

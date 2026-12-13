@@ -1,5 +1,5 @@
 {{- $path := . -}}
-{{- $asset := resources.Get (printf "frank-study/%s" $path) -}}
+{{- $asset := resources.Get (printf "frank-dutch/%s" $path) -}}
 {{- with $asset -}}
   {{- $data := . | transform.Unmarshal -}}
   {{- $valid := false -}}

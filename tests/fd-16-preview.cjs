@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8416/frank-dutch/');
+const candidate = process.argv.includes('--candidate');
 const source = 'https://en.wikisource.org/wiki/English_Fairy_Tales/The_Story_of_the_Three_Little_Pigs';
 const embed = 'https://archive.org/embed/englishfairytal00jacogoog';
 const telemetry = /GTM-W7CS7PFM|googletagmanager\.com|google-analytics\.com/i;
@@ -58,7 +59,9 @@ async function run() {
         assert.equal((await page.goto(href)).status(), 200, href);
         assert.equal((await page.locator('html').getAttribute('lang')).toLowerCase(), locale.toLowerCase());
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), href);
-        assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /\bnoindex\b/);
+        const robots = await page.locator('meta[name=robots]').evaluateAll(nodes => nodes.map(node => node.content).join(' '));
+        if (candidate) assert.doesNotMatch(robots, /\bnoindex\b/);
+        else assert.match(robots, /\bnoindex\b/);
         assert.doesNotMatch(await page.content(), telemetry);
         const linked = await page.locator('a[href], link[href], script[src], img[src], audio[src], source[src], #frank-vocabulary')
           .evaluateAll(nodes => nodes.flatMap(node => ['href', 'src', 'data-audio-index', 'data-phrase-audio-index', 'data-examples', 'data-glosses']

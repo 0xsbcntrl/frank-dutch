@@ -1,4 +1,4 @@
-# Reader-ready preview. The Pages workflow still builds the legacy environment.
+# Reader-ready preview; retains the expansion packs for editorial draft review.
 baseURL = 'https://example.invalid/frank-dutch/'
 title = 'Frank Dutch'
 enableRobotsTXT = false
@@ -41,9 +41,9 @@ ignoreFiles = ['(^|/)scene-fixture\.md$']
     files = ['*.bin', 'examples/*.bin']
   [[module.mounts]]
     source = 'static'
-    target = 'assets/frank-study'
+    target = 'assets/frank-dutch'
     files = ['*.mjs', 'site.css', 'word-examples.json', 'pt-br-glosses.json']
   [[module.mounts]]
     source = 'fixtures/fd-15/audio'
-    target = 'assets/frank-study/audio'
+    target = 'assets/frank-dutch/audio'
     files = ['index.json', 'examples/index.json']

@@ -4,7 +4,6 @@ title: Os três porquinhos
 description: Três porquinhos constroem três casas. Qual delas vai ficar de pé quando
   o lobo chegar?
 study_title: De drie biggetjes
-collection_only: true
 level: First stories
 weight: 1
 image: art/drie-biggetjes-1.svg

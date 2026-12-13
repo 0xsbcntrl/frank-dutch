@@ -31,20 +31,17 @@ export function remember(entries, word, meaning) {
   return key;
 }
 
-export function matches(entries, query, localize = meaning => meaning, studyLanguage = 'nl') {
-  const locale = studyLanguage === 'ko' ? 'ko' : 'nl-NL';
-  const fold = text => {
-    const lower = wordKey(text).toLocaleLowerCase(locale);
-    return locale === 'ko' ? lower : lower.normalize('NFD').replace(/\p{M}/gu, '');
-  };
+export function matches(entries, query, localize = meaning => meaning) {
+  const locale = 'nl-NL';
+  const fold = text => wordKey(text).toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '');
   const needle = fold(query);
   return [...entries].filter(([word, meanings]) =>
     fold(word).includes(needle) || meanings.some(meaning => fold(localize(meaning)).includes(needle))
   ).sort(([a], [b]) => a.localeCompare(b, locale));
 }
 
-export function vocabulary(storage, studyLanguage = 'nl') {
-  const key = studyLanguage === 'ko' ? 'frank-korean.words.v1' : storageKey;
+export function vocabulary(storage) {
+  const key = storageKey;
   let entries = new Map();
   let readable = false;
   const pending = [];

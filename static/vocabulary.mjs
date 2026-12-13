@@ -8,7 +8,7 @@ const studyLanguage = document.querySelector('#frank-vocabulary')?.dataset.study
 
 let storage;
 try { storage = window.localStorage; } catch { /* The vocabulary store can work in memory. */ }
-const store = vocabulary(storage, studyLanguage);
+const store = vocabulary(storage);
 const buttons = [...document.querySelectorAll('button[data-word]')];
 const passages = [...document.querySelectorAll('audio[data-passage]')];
 
@@ -91,7 +91,7 @@ function savedMeanings(button) {
 function syncHighlights() {
   for (const button of buttons) {
     const meanings = savedMeanings(button);
-    const saved = studyLanguage === 'ko' ? meanings.length > 0 : meanings.includes(button.dataset.glossKey);
+    const saved = meanings.includes(button.dataset.glossKey);
     button.classList.toggle('is-saved', saved);
     button.setAttribute('aria-label', saved ? button.textContent + ', ' + ui.savedWord : button.textContent);
   }
@@ -103,7 +103,7 @@ function renderNotebook(focusIndex) {
   const focusedRow = results.contains(focused) ? focused.closest('li') : null;
   const hasEntries = store.entries.size > 0;
   if (!hasEntries) filter.value = '';
-  const entries = matches(store.entries, filter.value, localizedGloss, studyLanguage);
+  const entries = matches(store.entries, filter.value, localizedGloss);
   empty.hidden = hasEntries;
   filterBox.hidden = !hasEntries;
   filterStatus.textContent = !filter.value.trim() ? '' : entries.length ?
