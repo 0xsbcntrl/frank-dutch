@@ -91,13 +91,13 @@ def scan_exercises(site):
     return exercises
 
 
-def word_readings(site):
-    source = (site / "spoken-hangul.mjs").read_text(encoding="utf-8")
+def word_readings():
+    source = Path(__file__).with_name("legacy-korean-spoken.mjs").read_text(encoding="utf-8")
     return json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
 
 
-def input_terms(site, exercises):
-    words = word_readings(site)
+def input_terms(exercises):
+    words = word_readings()
     words.update({phrase: phrase for phrase in exercises.phrases})
     return sorted(words.items()), sorted(exercises.passages.items())
 
@@ -107,7 +107,7 @@ def example_terms(site, exercises):
     groups = list(catalog["words"].values())
     groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
     phrases = exercises.examples | {example[0] for rows in groups for example in rows}
-    readings = word_readings(site)
+    readings = word_readings()
     return [
         (phrase, readings.get(phrase, phrase))
         for phrase in sorted({normalize_study_text(phrase) for phrase in phrases})
@@ -129,7 +129,7 @@ def main():
         if args.examples_only:
             write_word_packs(example_terms(args.site, exercises), args.output / "examples", pool)
             return
-        terms, passages = input_terms(args.site, exercises)
+        terms, passages = input_terms(exercises)
         if not args.passages_only:
             write_word_packs(terms, args.output, pool)
             write_word_packs(example_terms(args.site, exercises), args.output / "examples", pool)

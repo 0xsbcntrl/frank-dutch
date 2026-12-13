@@ -36,20 +36,13 @@ Lessons live in `content/lessons` and use `sequence` for reading order. Stories 
 
 An inline word looks like `{{< w "집에" "at home" "집" >}}`. The last argument is the optional dictionary form used by My words. In examples and scenes, use `집에~집~at home|가요.~가다~go, polite`. A leading `*` marks a word to pay attention to.
 
-Add a reveal-answer card with `{{< recall "Say two dogs." "개 두 마리." "Two dogs." >}}`. The Korean answer gets a pronunciation hint and audio automatically. The final note is optional.
+Add a reveal-answer card with `{{< recall "Say ‘three houses’." "Drie huizen." "Use the plural after three." >}}`. When opened, the card shows the Dutch answer, its hint and the listen button before the optional note.
 
 For the Dutch pilot in Brazilian Portuguese, install `scripts/requirements-pt-br.txt` in a Python virtual environment. Update `data/pt-br-translations.json`, then run `python3 scripts/build-pt-br.py` to rebuild the localized pages, glosses and reference copy. Use `python3 scripts/build-pt-br.py --collect /tmp/frank-dutch-strings.json` to export the English keys. Mark standalone Dutch in Markdown as `[huizen](nl:)`. Popup example meanings are authored in `data/word-examples.json`; interface labels are in `i18n/` and `static/ui-language.mjs`. See [FD-05](docs/adr/0001-migracao-para-holandes.fd-05.md) for the pilot scope and verification commands.
 
 For a reference, add the title, publisher, and a short note to `data/references.yaml`. Add `embed` and `embed_publisher` for a source that allows framing or a credited companion on the same topic.
 
-When adding words or example phrases, regenerate the pronunciation data. The editing tool uses the [korean-pronunciation port of g2pK](https://github.com/ntdgo/korean-pronunciation) with local corrections. The sound hints use approximate spelling, such as **chip** for **집**. In a hint like **ch’ah**, the apostrophe marks the extra air in **ㅊ**.
-
-```sh
-work=$(mktemp -d)
-npm install --prefix "$work" --ignore-scripts korean-pronunciation@1.0.1
-hugo --destination "$work/site"
-node scripts/update-pronunciations.cjs "$work/node_modules/korean-pronunciation" "$work/site"
-```
+Write Dutch pronunciation hints in `data/pronunciations.json`: keep the Dutch letters, mark stress (`HUI-zen`), and add a short cue in both languages when useful. Follow [FD-06](docs/adr/0001-migracao-para-holandes.fd-06.md) to collect the keys from HTML and the popup catalog, then rebuild and check the browser index.
 
 To regenerate the speech clips, install FFmpeg and `sherpa-onnx==1.12.29` in a Python virtual environment and extract the [Korean KSS voice archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-ko_KO-kss_low.tar.bz2).
 

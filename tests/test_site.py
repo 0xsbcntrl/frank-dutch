@@ -287,15 +287,6 @@ class PublishedSite(unittest.TestCase):
             catalogs.append(catalog)
         self.assertEqual(*catalogs)
 
-    def test_each_published_word_and_headword_has_a_pronunciation(self):
-        source = (PUBLIC / "spoken-hangul.mjs").read_text(encoding="utf-8")
-        data = json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
-        for path in PUBLIC.rglob("index.html"):
-            for word in Page(path).words:
-                for field in ("data-word", "surface"):
-                    written = " ".join(word[field].split())
-                    self.assertTrue(data.get(written), f"Missing pronunciation for {written!r} in {path}")
-
     def test_audio_packs_cover_words_and_listening_exercises(self):
         audio = PUBLIC / "audio"
         index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
@@ -323,8 +314,6 @@ class PublishedSite(unittest.TestCase):
         audio = PUBLIC / "audio" / "examples"
         index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
         packs = [(audio / name).read_bytes() for name in index["packs"]]
-        source = (PUBLIC / "phrase-hangul.mjs").read_text(encoding="utf-8")
-        readings = json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
         phrases = set()
         for language in (PUBLIC, PUBLIC / "pt-br"):
             for path in (language / "lessons").rglob("index.html"):
@@ -342,10 +331,6 @@ class PublishedSite(unittest.TestCase):
         # and verifies audio coverage against the Dutch catalog.
         clips = index["clips"]
         self.assertLessEqual(phrases, clips.keys())
-        story_lines = {line for path in (PUBLIC / "stories").glob("*/index.html") for line in Page(path).full_lines}
-        self.assertEqual(clips.keys() | story_lines, readings.keys())
-        for phrase in clips.keys() | story_lines:
-            self.assertRegex(readings[phrase], HANGUL)
         for bucket, start, length in clips.values():
             clip = packs[bucket][start : start + length]
             self.assertEqual(len(clip), length)

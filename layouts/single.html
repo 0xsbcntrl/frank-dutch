@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $story := eq .Section "stories" }}
-<main id="content" class="shell inner-page{{ if $story }} story-page{{ end }}">
+<main id="content" class="shell inner-page{{ if $story }} story-page{{ end }}" data-study-language="{{ site.Params.study_language }}">
   <article>
     <header class="page-heading">
       {{ if .Parent }}<a class="back-link" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>{{ end }}

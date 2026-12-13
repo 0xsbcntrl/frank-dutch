@@ -28,14 +28,16 @@ function element(tag, text) {
   return node;
 }
 
-function writePronunciation(hint, reading, written) {
-  if (reading.hangul === written) {
-    hint.textContent = reading.hint;
-    return;
-  }
-  const hangul = element('span', '[' + reading.hangul + ']');
-  hangul.lang = 'ko';
-  hint.replaceChildren(hangul, document.createTextNode(' · ' + reading.hint));
+function writePronunciation(hint, written, show = true) {
+  const reading = pronunciation(written);
+  hint.replaceChildren();
+  hint.hidden = !show || !reading;
+  if (!reading) return false;
+  const stress = element('span', reading.hint);
+  stress.lang = 'nl';
+  hint.append(ui.approximateSound + ': ', stress);
+  if (reading.cue) hint.append(' · ' + localizedExample(reading.cue.en, reading.cue['pt-br']));
+  return true;
 }
 
 function audioControls(label = ui.listen) {
@@ -68,7 +70,10 @@ function exampleRow(example, number) {
   const sound = audioControls(ui.listenPhrase);
   sound.listen.setAttribute('aria-label', ui.listenExample + ' ' + number);
   sound.listen.addEventListener('click', () => speakWord(phrase, sound.status, 'examples'));
-  row.append(line, translation, sound.controls);
+  const hint = element('p');
+  hint.className = 'pronunciation-hint';
+  writePronunciation(hint, phrase);
+  row.append(line, translation, hint, sound.controls);
   return row;
 }
 
@@ -91,7 +96,7 @@ function renderNotebook(focusIndex) {
     const item = element('li');
     const header = element('header');
     const heading = element('h2', word);
-    heading.lang = 'ko';
+    heading.lang = notebook.closest('[data-study-language]')?.dataset.studyLanguage ?? 'nl';
     const remove = element('button', ui.remove);
     remove.type = 'button';
     remove.setAttribute('aria-label', ui.remove + ' ' + word);
@@ -109,7 +114,7 @@ function renderNotebook(focusIndex) {
     reveal.append(element('summary', ui.showMeaning), ...meanings.map(meaning => element('p', localizedGloss(meaning))));
     const hint = element('p');
     hint.className = 'pronunciation-hint';
-    writePronunciation(hint, pronunciation(word));
+    writePronunciation(hint, word);
     item.append(header, hint, reveal);
     return item;
   });
@@ -207,9 +212,7 @@ if (buttons.length) {
       activeWord = button;
       title.textContent = button.textContent;
       title.lang = button.lang;
-      hint.hidden = button.lang === 'nl';
-      hint.textContent = '';
-      if (!hint.hidden) writePronunciation(hint, pronunciation(button.textContent), button.textContent);
+      writePronunciation(hint, button.textContent);
       audio.status.textContent = '';
       definition.textContent = button.dataset.gloss;
       info.hidden = true;
@@ -242,25 +245,20 @@ if (notebook) {
   });
 }
 
-for (const hint of document.querySelectorAll('[data-phrase-pronunciation]')) {
-  const phrase = hint.dataset.phrasePronunciation;
-  writePronunciation(hint, pronunciation(phrase), phrase);
+for (const hint of document.querySelectorAll('[data-phrase-pronunciation], [data-sound-pronunciation]')) {
+  writePronunciation(hint, hint.dataset.phrasePronunciation ?? hint.dataset.soundPronunciation);
 }
 
 const storyPronunciation = document.querySelector('[data-show-story-pronunciation]');
 if (storyPronunciation) {
-  const hints = document.querySelectorAll('[data-story-pronunciation]');
+  const hints = [...document.querySelectorAll('[data-story-pronunciation]')]
+    .filter(hint => writePronunciation(hint, hint.dataset.storyPronunciation, false));
   function showStoryPronunciation() {
-    for (const hint of hints) {
-      if (storyPronunciation.checked && !hint.textContent) {
-        hint.textContent = pronunciation(hint.dataset.storyPronunciation).hint;
-      }
-      hint.hidden = !storyPronunciation.checked;
-    }
+    for (const hint of hints) hint.hidden = !storyPronunciation.checked;
   }
   storyPronunciation.addEventListener('change', showStoryPronunciation);
   showStoryPronunciation();
-  storyPronunciation.closest('label').hidden = false;
+  storyPronunciation.closest('label').hidden = !hints.length;
 }
 
 for (const button of document.querySelectorAll('[data-say]')) {

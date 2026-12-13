@@ -3,6 +3,7 @@ import { assetURL } from './asset-url.mjs';
 const portuguese = globalThis.document?.documentElement.lang.toLowerCase() === 'pt-br';
 
 const english = {
+  approximateSound: 'Approximate sound',
   listen: 'Listen',
   listenPhrase: 'Listen to phrase',
   listenExample: 'Listen to example',
@@ -27,6 +28,7 @@ const english = {
 };
 
 const brazilian = {
+  approximateSound: 'Som aproximado',
   listen: 'Ouvir',
   listenPhrase: 'Ouvir a frase',
   listenExample: 'Ouvir exemplo',

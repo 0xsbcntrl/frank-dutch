@@ -40,6 +40,50 @@ async function check() {
         await page.goto(url + prefix + lesson);
         const sceneLink = page.getByRole('link', { name: local ? 'Leia a cena de prática' : 'Read the practice scene' });
         assert.equal(await sceneLink.getAttribute('href'), prefix + scene);
+        const label = local ? 'Som aproximado' : 'Approximate sound';
+        await page.locator('.reading').evaluate(reading => {
+          const hint = document.createElement('p');
+          hint.dataset.phrasePronunciation = 'Nog geen leestip.';
+          reading.append(hint);
+        });
+        await page.addScriptTag({ url: url + '/vocabulary.mjs', type: 'module' });
+        const lessonHint = page.locator('.example [data-phrase-pronunciation]').first();
+        await lessonHint.waitFor();
+        assert.match(await lessonHint.textContent(), new RegExp(`^${label}: Dit is een HUIS\\.`));
+        assert.match(await page.locator('[data-sound-pronunciation="maan"]').textContent(), new RegExp(`^${label}: MAAN`));
+        const missing = page.locator('[data-phrase-pronunciation="Nog geen leestip."]');
+        assert.equal(await missing.isHidden(), true);
+        assert.equal(await missing.textContent(), '');
+        const recall = page.locator('details.recall').first();
+        assert.equal(await recall.locator('.recall-answer').isVisible(), false);
+        await recall.locator('summary').click();
+        assert.deepEqual(await recall.locator(':scope > :not(summary)').evaluateAll(nodes => nodes.map(node =>
+          node.matches('.sound-example') ? node.querySelector('button').dataset.say : node.textContent.trim())), [
+          'Drie huizen.', `${label}: DRIE HUI-zen.`, 'Drie huizen.',
+          local ? 'Use o plural depois de três.' : 'Use the plural after three.',
+        ]);
+
+        await page.goto(url + prefix + scene);
+        await page.addScriptTag({ url: url + '/vocabulary.mjs', type: 'module' });
+        const hints = page.locator('[data-story-pronunciation]');
+        const visibleHints = page.locator('[data-story-pronunciation]:visible');
+        assert.equal(await hints.count(), 8);
+        assert.equal(await visibleHints.count(), 0);
+        const translation = page.locator('.spread-text details').first();
+        assert.equal(await translation.evaluate(node => node.open), false);
+        await translation.locator('summary').click();
+        const translatedText = await translation.innerText();
+        const toggle = page.locator('[data-show-story-pronunciation]');
+        await toggle.press('Space');
+        assert.equal(await visibleHints.count(), 8);
+        assert.equal(await hints.first().textContent(), `${label}: Ik lees ’s A-vonds.`);
+        assert.equal(await page.locator(':focus').getAttribute('type'), 'checkbox');
+        await toggle.press('Space');
+        assert.equal(await visibleHints.count(), 0);
+        assert.equal(await page.locator(':focus').getAttribute('type'), 'checkbox');
+        assert.equal(await translation.evaluate(node => node.open), true);
+        assert.equal(await translation.innerText(), translatedText);
+
         const records = [];
         for (const sense of [
           [lesson, 'house', 'huizen', 'house', 'casa', 'I see three houses.', 'Vejo três casas.'],
@@ -64,13 +108,21 @@ async function check() {
           assert.deepEqual(await phrases.evaluateAll(lines => lines.map(line => line.lang)), ['nl', 'nl']);
           assert.equal(await phrases.first().locator('mark').textContent(), surface);
           assert.equal(await dialog.getByRole('button', { name: local ? 'Ouvir exemplo 1' : 'Listen to example 1' }).textContent(), local ? 'Ouvir a frase' : 'Listen to phrase');
-          records.push({ key, lemma: await word.getAttribute('data-word'), phrases: await phrases.allTextContents() });
+          const wordHint = dialog.locator('#word-dialog-pronunciation');
+          assert.equal(await wordHint.isVisible(), true);
+          assert.equal(await wordHint.locator('[lang="nl"]').textContent(), surface === 'huizen' ? 'HUI-zen' : 'BANK');
+          if (surface === 'huizen') {
+            assert.match(await wordHint.textContent(), local ? /Repita o ui de huis/ : /Keep the ui from huis/);
+            assert.equal(await dialog.locator('li .pronunciation-hint').first().textContent(), `${label}: Ik zie DRIE HUI-zen.`);
+          }
+          records.push({ key, lemma: await word.getAttribute('data-word'), phrases: await phrases.allTextContents(),
+            hints: await dialog.locator('li .pronunciation-hint [lang="nl"]').allTextContents() });
         }
         snapshots.push(records);
       }
       assert.deepEqual(snapshots[0], snapshots[1]);
       assert.notDeepEqual(snapshots[0][1].phrases, snapshots[0][2].phrases);
-      console.log('Chromium: same three Dutch selections in EN and pt-BR, with localized glosses, meanings and listen controls.');
+      console.log('Chromium: EN and pt-BR lesson, recall, story toggle and sense-specific popup hints verified.');
     } finally {
       await browser.close();
     }

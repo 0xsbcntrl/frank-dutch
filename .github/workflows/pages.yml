@@ -31,6 +31,8 @@ jobs:
         run: |
           node --test
           hugo --environment production --minify --panicOnWarning
+          # Remove the legacy allowance when Pages switches to the Dutch corpus.
+          python3 scripts/build-pronunciations.py --site public --catalog public/word-examples.json --check --allow-legacy-site
           python3 -m unittest discover -s tests
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
