@@ -27,21 +27,55 @@ jobs:
         with:
           hugo-version: '0.170.1'
           extended: true
-      - name: Test and build
+      - name: Test JavaScript
+        run: node --test
+      - name: Build and verify isolated Dutch preview
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: |
-          node --test
+          base=http://127.0.0.1:8416/frank-dutch/
+          hugo --environment pilot --baseURL "$base" --destination "$RUNNER_TEMP/frank-dutch-preview" --minify --panicOnWarning
+          npm install --prefix "$RUNNER_TEMP/preview-browser" --no-save playwright@1.63.0
+          export PLAYWRIGHT="$RUNNER_TEMP/preview-browser/node_modules/playwright"
+          "$RUNNER_TEMP/preview-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 scripts/serve-preview.py "$RUNNER_TEMP/frank-dutch-preview" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 5 --retry-connrefused "$base" --output /dev/null
+          node tests/fd-16-preview.cjs "$base"
+      - name: Upload downloadable preview (not Pages)
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: frank-dutch-preview-${{ github.sha }}
+          path: ${{ runner.temp }}/frank-dutch-preview/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Test and build legacy site
+        run: |
           hugo --environment production --minify --panicOnWarning
           # Remove the legacy allowance when Pages switches to the Dutch corpus.
           python3 scripts/build-pronunciations.py --site public --catalog public/word-examples.json --check --allow-legacy-site
           python3 -m unittest discover -s tests
+      - name: Verify the public artifact is Dutch and targets the project URL
+        if: &public_release >-
+          github.repository == '0xsbcntrl/frank-dutch' && github.ref == 'refs/heads/main' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          vars.FRANK_DUTCH_PAGES_ENABLED == 'true'
+        run: |
+          grep -Fq 'data-study-language=nl' public/index.html
+          grep -Fq 'rel=canonical href=https://0xsbcntrl.github.io/frank-dutch/ ' public/index.html
+          if grep -Eq '<meta name=robots content="?noindex' public/index.html; then
+            echo 'Refusing to publish a preview marked noindex.' >&2
+            exit 1
+          fi
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: *public_release
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: public
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: *public_release
     needs: build
     runs-on: ubuntu-latest
     concurrency:

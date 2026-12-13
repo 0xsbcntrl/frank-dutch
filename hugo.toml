@@ -1,3 +1,4 @@
+# Legacy build only. The Dutch release target and isolated base are recorded in FD-16.
 baseURL = 'https://korean.akitaonrails.com/'
 locale = 'en'
 defaultContentLanguage = "en"

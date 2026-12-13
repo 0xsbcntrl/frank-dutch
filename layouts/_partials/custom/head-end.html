@@ -2,12 +2,6 @@
 {{- $pilot := eq hugo.Environment "pilot" -}}
 {{- if not (or $collection $pilot) -}}
 {{- if .Params.collection_only -}}{{ errorf "Collection-only page cannot be published: %s" .Path }}{{- end -}}
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7CS7PFM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 {{- end -}}
 {{- if or (not $collection) site.Params.audiopreview -}}
 {{- if not $pilot -}}
