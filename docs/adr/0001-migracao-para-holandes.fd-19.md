@@ -2,6 +2,8 @@
 
 **Autorização:** `0xsbcntrl` autorizou a publicação neste atendimento em 13/12/2026, às 20:33 UTC, depois de confirmar o candidato FD-18. Antes do corte, o repositório reportava `has_pages: false`, o ambiente `github-pages` e a variável de publicação não existiam, e a URL final respondia HTTP 404. Os PRs #1 (FD-16 → `main`) e #2 (candidato → FD-16) estavam abertos.
 
+**Publicado:** [Frank Dutch](https://0xsbcntrl.github.io/frank-dutch/), commit `9431230461719e9a76b48c49ce08a34f797020c2`, [execução #49161142953](https://github.com/0xsbcntrl/frank-dutch/actions/runs/49161142953), concluída em 13/12/2026 às 20:54 UTC. A variável de publicação foi removida após a verificação para evitar novos deploys por push. O site continuou respondendo HTTP 200.
+
 ## Antes do corte
 
 - Destino: `https://0xsbcntrl.github.io/frank-dutch/`, via GitHub Actions. Não mexer em DNS, configurar domínio próprio nem redirecionar o site coreano. O alias `/frank-dutch/en/` para a home EN é do próprio Hugo.
@@ -46,4 +48,10 @@ Reverta se a navegação escapar do prefixo, o seletor quebrar, faltar áudio ou
 
 ## Evidência pré-corte
 
-Com Hugo 0.170.1, os 85 arquivos do build limpo coincidiram com o ZIP preservado. Servidos sob `/frank-dutch/`, os 85 passaram também na comparação HTTP. Chromium passou FD-16 (40 destinos internos, 404, fallback controlado e uma página digitalizada do Internet Archive carregada no iframe) e FD-11 (EN → pt-BR e pt-BR → EN, narração, popup, exemplos, recall e caderno sem importação legada). Alterar um byte de um pack numa cópia descartável bloqueou a aprovação do build e falhou na comparação HTTP apontando o arquivo afetado. Desligar o servidor de preview retirou a cópia do ar; o ZIP aprovado continuou íntegro. Isso testa a recuperação local e preservação do artefato, não a remoção no GitHub Pages. O deploy e a recarga com cache no domínio final continuam pendentes.
+Com Hugo 0.170.1, os 85 arquivos do build limpo coincidiram com o ZIP preservado. Servidos sob `/frank-dutch/`, os 85 passaram também na comparação HTTP. Chromium passou FD-16 (40 destinos internos, 404, fallback controlado e uma página digitalizada do Internet Archive carregada no iframe) e FD-11 (EN → pt-BR e pt-BR → EN, narração, popup, exemplos, recall e caderno sem importação legada). Alterar um byte de um pack numa cópia descartável bloqueou a aprovação do build e falhou na comparação HTTP apontando o arquivo afetado. Desligar o servidor de preview retirou a cópia do ar; o ZIP aprovado continuou íntegro. Isso testa a recuperação local e a preservação do artefato. Não retiramos o site de produção para ensaiar o rollback.
+
+## Evidência no endereço final
+
+- O artefato baixado do job de publicação e os 85 arquivos servidos em produção coincidiram com o ZIP aprovado. O build de `main` anterior ao corte passou com deploy pulado ([execução #49161046439](https://github.com/0xsbcntrl/frank-dutch/actions/runs/49161046439)).
+- Chromium 153 verificou nos dois idiomas, em sessão nova e com recarga normal sem desativar o cache: homes, lições, áudio gravado, recall, popup, exemplo, as duas narrações, seletor e caderno. O teste com chaves coreanas mostrou uma lista holandesa vazia e preservou os valores antigos intactos.
+- FD-16 passou em produção: 40 destinos internos, alias EN, sitemap, canônicas, 404, iframe ao vivo e fallback. O link para a fonte original respondeu HTTP 200 na mesma aba também sem simulação. Não houve requisição à telemetria herdada. Logs e roteiro de navegador preservados junto ao candidato.
