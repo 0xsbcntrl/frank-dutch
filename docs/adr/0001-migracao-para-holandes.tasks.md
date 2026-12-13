@@ -92,6 +92,9 @@ Cada tarefa abaixo é executada **por lote aprovado** em FD-01 (ou revisão expr
   - **Aceite:** revisar por escuta os nomes, horários, números e abreviações publicados, incluindo a frase completa. O recall usa a situação ensinada e a prática está conectada à navegação. Anexar comparação entre o texto, o clipe e o sentido nas duas interfaces.
 
 - [ ] **FD-15 — Ampliar a biblioteca com contos que a trilha sustenta.** Depende de FD-11 e do lote que ensina o vocabulário usado como pré-requisito. Reusa biblioteca, cartões, diálogos e contrato de dois spreads; cria as adaptações, imagens e narrações aprovadas.
+  - **Contos aprovados para depois do piloto:**
+    - **Brabo e o gigante Antigoon** (Antuérpia, Flandres, Bélgica) — alvo editorial A1. Usar frases curtas e diálogo repetido; a nota cultural liga a lenda à fonte da Grote Markt. Fonte inicial: [Visit Antwerpen](https://visit.antwerpen.be/en/grote-markt).
+    - **A senhora de Stavoren** (Frísia, Países Baixos) — alvo editorial A2. Trabalhar vocabulário de viagem e a sequência de decisões e consequências. Fonte inicial: [Fries Museum](https://www.friesmuseum.nl/collectie/objecten-verhalen/de-frouwe-van-starum).
   - **Aceite:** para cada conto registrar origem/edição, procedência de arte, decisões de adaptação e vínculo com a trilha. A nota cultural localiza fonte e diferenças de versão; se houver indicação de idade, identificá-la como dificuldade editorial, sem convertê-la em faixa CEFR.
   - **Aceite:** `level` e ordem são os mesmos em EN/pt-BR, nenhuma faixa vazia aparece e todos os destaques resolvem no idioma correto. Cada novo conto passa as provas de FD-08 e de derivados da expansão, inclusive escuta dos dois spreads, nota e fallback do iframe. Não adicionar histórias apenas para atingir um número.
 
