@@ -38,7 +38,7 @@ An inline word looks like `{{< w "집에" "at home" "집" >}}`. The last argumen
 
 Add a reveal-answer card with `{{< recall "Say two dogs." "개 두 마리." "Two dogs." >}}`. The Korean answer gets a pronunciation hint and audio automatically. The final note is optional.
 
-For Brazilian Portuguese, update the translations in `data/pt-br-translations.json` and run `python3 scripts/build-pt-br.py` to rebuild the localized pages and popups. Use `python3 scripts/build-pt-br.py --collect /tmp/frank-korean-strings.json` to export the current English strings. Interface labels are in `i18n/` and `static/ui-language.mjs`.
+For the Dutch pilot in Brazilian Portuguese, install `scripts/requirements-pt-br.txt` in a Python virtual environment. Update `data/pt-br-translations.json`, then run `python3 scripts/build-pt-br.py` to rebuild the localized pages, glosses and reference copy. Use `python3 scripts/build-pt-br.py --collect /tmp/frank-dutch-strings.json` to export the English keys. Mark standalone Dutch in Markdown as `[huizen](nl:)`. Popup example meanings are authored in `data/word-examples.json`; interface labels are in `i18n/` and `static/ui-language.mjs`. See [FD-05](docs/adr/0001-migracao-para-holandes.fd-05.md) for the pilot scope and verification commands.
 
 For a reference, add the title, publisher, and a short note to `data/references.yaml`. Add `embed` and `embed_publisher` for a source that allows framing or a credited companion on the same topic.
 

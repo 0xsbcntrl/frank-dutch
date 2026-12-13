@@ -6,6 +6,13 @@ sequence: 2
 
 Start with {{< w "huis" "house" >}}. Tap {{< w "huizen" "house" "huis" >}} for the plural.
 
+Compare [huis](nl:) with [huizen](nl:).
+
+| Form | When to use it |
+| --- | --- |
+| [huis](nl:) | One house |
+| [huizen](nl:) | More than one house |
+
 {{< sound "man" "Listen to the short vowel" >}}
 
 {{< sound "maan" "Listen to the long vowel" >}}
@@ -16,6 +23,8 @@ Start with {{< w "huis" "house" >}}. Tap {{< w "huizen" "house" "huis" >}} for t
 
 {{< example "De|wolf~wolf|blaast~omblazen~blow down|twee|*huizen~huis~house|om." "The wolf blows down two houses." >}}
 
-{{< recall "You see three houses. How do you say ‘three houses’?" "Drie huizen." >}}
+{{< recall "You see three houses. How do you say ‘three houses’?" "Drie huizen." "Use the plural after three." >}}
 
 {{< recall "Two houses fell down. Say ‘One house is still standing.’" "Eén huis blijft staan." >}}
+
+[Read the practice scene](../../stories/scene-fixture.md).

@@ -1,0 +1,5 @@
+{{- range .rows -}}
+  {{- if or (ne (len .) 5) (not (strings.TrimSpace (index . 4))) -}}
+    {{- errorf "Missing pt-BR catalog meaning for %q / %q: %v" $.lemma $.sense . -}}
+  {{- end -}}
+{{- end -}}

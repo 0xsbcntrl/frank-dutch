@@ -4,6 +4,7 @@ study_title: Een huis
 collection_only: true
 level: First stories
 image: art/scene-fixture.svg
+image_alt: Outline of a house
 ---
 
 {{< scene "art/scene-fixture.svg" "Outline of a house" >}}
@@ -26,4 +27,6 @@ I’m sitting on the bench.
 I work at a bank.
 {{< /scene >}}
 
-These lines are test cases from the pilot outline. They are not a retelling of the story.
+{{< story-context >}}
+These lines are practice for the pilot, not a retelling. In the 1890 tale, the third house is made of bricks. The pilot uses [steen](nl:) (stone) instead. [Read the 1890 version](https://en.wikisource.org/wiki/English_Fairy_Tales/The_Story_of_the_Three_Little_Pigs).
+{{< /story-context >}}

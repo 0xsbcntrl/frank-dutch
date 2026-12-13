@@ -1,11 +1,7 @@
 {{- $surface := strings.TrimSpace (.surface | default "") -}}
 {{- $gloss := strings.TrimSpace (.gloss | default "") -}}
 {{- $english := strings.TrimSpace (.english | default "") -}}
-{{- $hasEnglish := ne $english "" -}}
 {{- $english = $english | default $gloss -}}
-{{- if and (eq site.Language.Lang "pt-br") (not $hasEnglish) (ne hugo.Environment "collection") -}}
-  {{- $gloss = index (index hugo.Data "pt-br-copy") $english | default $gloss -}}
-{{- end -}}
 {{- /* A leading ’ can be part of a Dutch word (’s, ’t). Keep the last dot
        of initial-based abbreviations, even before external punctuation. */ -}}
 {{- $prefix := replaceRE `^([‘“"]*)[\s\S]*$` "$1" $surface -}}

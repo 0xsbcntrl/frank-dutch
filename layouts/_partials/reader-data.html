@@ -7,7 +7,17 @@
     {{- if hasPrefix $path "audio/" -}}
       {{- $valid = and (reflect.IsSlice $data.packs) $data.packs (reflect.IsMap $data.clips) $data.clips -}}
     {{- else if eq $path "word-examples.json" -}}
-      {{- $valid = and (reflect.IsMap $data.words) $data.words -}}
+      {{- $valid = and (reflect.IsMap $data.words) $data.words (reflect.IsMap $data.senses) $data.senses -}}
+      {{- if $valid -}}
+        {{- range $lemma, $rows := $data.words -}}
+          {{- partial "example-translations.html" (dict "lemma" $lemma "sense" "default" "rows" $rows) -}}
+        {{- end -}}
+        {{- range $lemma, $rules := $data.senses -}}
+          {{- range $rules -}}
+            {{- partial "example-translations.html" (dict "lemma" $lemma "sense" (delimit .match ", ") "rows" .examples) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
     {{- else -}}
       {{- $valid = $data -}}
     {{- end -}}
