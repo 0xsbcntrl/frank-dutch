@@ -95,9 +95,9 @@
   --green: #315841;
   --light: #e4eddd;
   --rule: #d8d9cb;
-  --display: Instrument, Figtree, serif;
-  --body: Figtree, NotoKR, "Apple SD Gothic Neo", sans-serif;
-  --korean: NotoKR, "Apple SD Gothic Neo", sans-serif;
+  --display: Instrument, Georgia, serif;
+  --body: Figtree, system-ui, sans-serif;
+  --study: var(--body);
 }
 html,
 html.dark {
@@ -111,8 +111,14 @@ body {
   color: var(--ink);
   font: 400 1.1875rem/1.65 var(--body);
 }
-:lang(ko) {
-  font-family: var(--korean);
+[lang="ko"], [data-study-language="ko"] {
+  --study: NotoKR, "Apple SD Gothic Neo", sans-serif;
+}
+[lang="ko"] {
+  font-family: var(--study);
+}
+[lang="nl"] {
+  overflow-wrap: anywhere;
 }
 img {
   display: block;
@@ -156,6 +162,7 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  min-height: 44px;
   color: var(--ink);
   font-size: 1.16rem;
   letter-spacing: -0.02em;
@@ -211,6 +218,7 @@ input {
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  min-height: 44px;
   border: 1px solid var(--rule);
   border-radius: 0.45rem;
   padding: 0.35rem 0.7rem;
@@ -376,6 +384,14 @@ h3 {
   line-height: 0.98;
   text-wrap: initial;
 }
+.pilot-hero h1 {
+  margin-top: 0;
+  font-size: clamp(2.75rem, 6.1vw, 5.75rem);
+  text-wrap: balance;
+}
+.pilot-hero h1 em {
+  display: block;
+}
 .hero-copy > p:not(.eyebrow) {
   margin: 0 0 1.65rem;
   max-width: 31rem;
@@ -451,6 +467,22 @@ h3 {
   font-size: 2.1rem;
   line-height: 1.3;
 }
+.pilot-path-links .path-glyph {
+  font: 400 1.75rem/1.1 var(--display);
+}
+.pilot-path-links a:last-child {
+  background: var(--light);
+}
+@media (min-width: 768px) {
+  .pilot-path-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .pilot-path-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .path-arrow {
   grid-column: 2;
   grid-row: 1;
@@ -498,6 +530,9 @@ h3 {
   flex-wrap: wrap;
 }
 .site-footer > div > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 1rem;
 }
 .page-heading {
@@ -518,7 +553,7 @@ h3 {
 .page-heading .back-link {
   margin-bottom: 0.65rem;
 }
-.page-heading .korean-title {
+.page-heading .study-title {
   font-size: 1.5rem;
   font-weight: 600;
 }
@@ -707,8 +742,8 @@ summary {
   border-left: 2px solid var(--rule);
   border-radius: 0 0.4rem 0.4rem 0;
 }
-.korean-line {
-  font: 500 clamp(1.35rem, 2.3vw, 1.65rem) / 1.95 var(--korean);
+.study-line {
+  font: 500 clamp(1.35rem, 2.3vw, 1.65rem) / 1.95 var(--study);
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -720,11 +755,21 @@ summary {
 :is(.example, .recall) .audio {
   margin-left: 0;
 }
+.reading > .sound-example:has([data-sound-pronunciation]) {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rule);
+}
+.reading > .sound-example > [lang="nl"] {
+  font-weight: 650;
+}
 :is(.example, .recall) .pronunciation-hint:empty {
   display: none;
 }
 .reading .recall-answer {
-  font: 500 clamp(1.35rem, 2.3vw, 1.65rem) / 1.65 var(--korean);
+  font: 500 clamp(1.35rem, 2.3vw, 1.65rem) / 1.65 var(--study);
   margin: 0.35rem 0;
   overflow-wrap: anywhere;
 }
@@ -792,7 +837,7 @@ summary {
   text-align: center;
 }
 .block-demo strong {
-  font: 650 clamp(2.9rem, 7vw, 4.5rem) / 1.15 var(--korean);
+  font: 650 clamp(2.9rem, 7vw, 4.5rem) / 1.15 var(--study);
   color: var(--green);
 }
 .block-demo span {
@@ -925,7 +970,7 @@ summary {
   margin: 0;
   accent-color: var(--green);
 }
-.spread-text .korean-line {
+.spread-text .study-line {
   font-size: clamp(1.5rem, 3vw, 2.13rem);
   line-height: 1.85;
   word-break: keep-all;
@@ -1042,7 +1087,7 @@ summary {
   margin-right: 2rem;
 }
 .word-dialog h2 {
-  font: 650 2.1rem/1.3 var(--korean);
+  font: 650 2.1rem/1.3 var(--study);
   margin: 0.25rem 2.7rem 0.55rem 0;
 }
 .word-dialog p {
@@ -1139,7 +1184,7 @@ summary {
   gap: 1rem;
 }
 .notebook h2 {
-  font: 650 1.65rem/1.4 var(--korean);
+  font: 650 1.65rem/1.4 var(--study);
   margin: 0;
 }
 .notebook details {

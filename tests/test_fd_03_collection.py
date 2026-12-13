@@ -80,7 +80,7 @@ class CollectionBuild(unittest.TestCase):
                     self.assertFalse(page.select("script", attr="id", value="frank-vocabulary"))
                     self.assertEqual(page.select("meta", attr="name", value="robots")[0]["content"], "noindex, nofollow")
                     self.assertTrue(page.select("p", attr="lang", value="nl"))
-                self.assertIn('<p class="korean-title" lang="nl">Een huis</p>',
+                self.assertIn('<p class="study-title" lang="nl">Een huis</p>',
                               (path / SCENE / "index.html").read_text(encoding="utf-8"))
                 self.assertIn('<p lang="nl">De drie biggetjes</p>',
                               (path / "stories/index.html").read_text(encoding="utf-8"))

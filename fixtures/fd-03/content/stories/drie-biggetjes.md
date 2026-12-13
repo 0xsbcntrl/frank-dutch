@@ -1,5 +1,6 @@
 ---
 title: The Three Little Pigs
+description: Three pigs build three houses. Which one will still be standing when the wolf comes?
 study_title: De drie biggetjes
 collection_only: true
 level: First stories

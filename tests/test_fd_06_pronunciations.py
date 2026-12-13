@@ -54,7 +54,11 @@ class DutchReadings(unittest.TestCase):
             authored.write_text(json.dumps([row for row in rows if row["written"] != "huizen"]), encoding="utf-8")
             result = run("--check", "--authored", str(authored))
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn(f"'huizen': surface · {lesson_path}, surface · pt-br/{lesson_path}", result.stderr)
+            missing_huizen = next(line for line in result.stderr.splitlines() if line.startswith("'huizen':"))
+            sounds = "lessons/pronunciation/sounds/index.html"
+            for prefix in ("", "pt-br/"):
+                self.assertIn(f"surface · {prefix}{lesson_path}", missing_huizen)
+                self.assertIn(f"sound · {prefix}{sounds}", missing_huizen)
 
             catalog_file = work / "catalog.json"
             catalog = json.loads((ROOT / "static/word-examples.json").read_text(encoding="utf-8"))

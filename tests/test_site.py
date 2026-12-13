@@ -29,7 +29,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
-        if tag == "p" and "korean-line" in attrs.get("class", "").split():
+        if tag == "p" and "study-line" in attrs.get("class", "").split():
             self.line = ""
             self.full_line = ""
         if tag == "p" and attrs.get("class") == "recall-answer":

@@ -1,4 +1,8 @@
-# Frank Korean
+# Frank Dutch
+
+Run the bilingual Dutch pilot with `hugo server --environment pilot --baseURL http://localhost:1313/frank-dutch/`. Start at `/frank-dutch/` or `/frank-dutch/pt-br/`. See [FD-10](docs/adr/0001-migracao-para-holandes.fd-10.md) for what’s in the preview and how to verify it. The public deployment still uses the Korean corpus described below.
+
+## Frank Korean (legacy)
 
 [Open Frank Korean](https://korean.akitaonrails.com/) · [Português (Brasil)](https://korean.akitaonrails.com/pt-br/)
 

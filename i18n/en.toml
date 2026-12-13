@@ -46,6 +46,30 @@ other = "one word at a time."
 [frank-hero-intro]
 other = "Recognize the letters? Start with a few words you’ll see again in everyday Korean and in the first stories."
 
+[frank-dutch-hero-title]
+other = "Read Dutch,"
+
+[frank-dutch-hero-end]
+other = "one story at a time."
+
+[frank-dutch-start]
+other = "Start with Dutch sounds"
+
+[frank-dutch-hero-alt]
+other = "Dutch canal houses and a windmill rise from an open book."
+
+[frank-dutch-sounds-desc]
+other = "Hear the difference between man and maan."
+
+[frank-dutch-words-desc]
+other = "Say the words you’ll meet in the first story."
+
+[frank-dutch-stories-desc]
+other = "Listen to The Three Little Pigs and read along."
+
+[frank-dutch-notebook-desc]
+other = "Come back to the words you save as you read."
+
 [frank-start-words]
 other = "Start with first words"
 

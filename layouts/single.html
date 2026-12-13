@@ -6,7 +6,7 @@
       {{ if .Parent }}<a class="back-link" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>{{ end }}
       {{ if $story }}<p class="eyebrow">{{ T (printf "frank-level-%s" (.Params.level | urlize)) }}{{ with .Params.age }} · {{ . }}{{ end }}</p>{{ end }}
       <h1>{{ .Title }}</h1>
-      {{ with .Params.study_title }}<p class="korean-title" lang="{{ site.Params.study_language }}">{{ . }}</p>{{ end }}
+      {{ with .Params.study_title }}<p class="study-title" lang="{{ site.Params.study_language }}">{{ . }}</p>{{ end }}
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
       {{ if and $story .Params.content_note }}<p class="content-note">{{ .Params.content_note }}</p>{{ end }}
     </header>

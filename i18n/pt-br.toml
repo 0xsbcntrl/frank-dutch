@@ -46,6 +46,30 @@ other = "uma palavra de cada vez."
 [frank-hero-intro]
 other = "Já reconhece as letras? Comece com algumas palavras que aparecem no coreano do dia a dia e nas primeiras histórias."
 
+[frank-dutch-hero-title]
+other = "Leia em holandês,"
+
+[frank-dutch-hero-end]
+other = "um conto de cada vez."
+
+[frank-dutch-start]
+other = "Começar pelos sons do holandês"
+
+[frank-dutch-hero-alt]
+other = "Casas à beira de um canal holandês e um moinho de vento saem de um livro aberto."
+
+[frank-dutch-sounds-desc]
+other = "Ouça a diferença entre man e maan."
+
+[frank-dutch-words-desc]
+other = "Pratique as palavras que aparecem no primeiro conto."
+
+[frank-dutch-stories-desc]
+other = "Ouça Os três porquinhos e acompanhe a leitura."
+
+[frank-dutch-notebook-desc]
+other = "Reveja as palavras que você salvou durante a leitura."
+
 [frank-start-words]
 other = "Começar pelas primeiras palavras"
 

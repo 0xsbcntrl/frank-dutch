@@ -1,0 +1,40 @@
+# Reader-ready preview. The Pages workflow still builds the legacy environment.
+baseURL = 'https://example.invalid/frank-dutch/'
+title = 'Frank Dutch'
+enableRobotsTXT = false
+ignoreFiles = ['(^|/)scene-fixture\.md$']
+
+[params]
+  study_language = 'nl'
+  description = 'Learn to read Dutch with short listening lessons and illustrated stories.'
+
+[languages.en]
+  contentDir = 'fixtures/fd-03/content'
+
+[languages.pt-br]
+  contentDir = 'fixtures/fd-03/content-pt-br'
+
+[languages.pt-br.params]
+  description = 'Aprenda a ler em holandês com lições curtas de escuta e histórias ilustradas.'
+
+[module]
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+    files = ['fonts/figtree.woff2', 'fonts/instrument*.woff2', 'fonts/OFL-figtree.txt', 'fonts/OFL-instrumentserif.txt']
+  [[module.mounts]]
+    source = 'fixtures/fd-03/static'
+    target = 'static'
+    files = ['art/drie-biggetjes-*.svg', 'art/dutch-reader.svg', 'dutch-mark.svg']
+  [[module.mounts]]
+    source = 'fixtures/fd-08/audio'
+    target = 'static/audio'
+    files = ['*.bin', 'examples/*.bin', 'passages/*.mp3']
+  [[module.mounts]]
+    source = 'static'
+    target = 'assets/frank-study'
+    files = ['*.mjs', 'site.css', 'word-examples.json', 'pt-br-glosses.json']
+  [[module.mounts]]
+    source = 'fixtures/fd-08/audio'
+    target = 'assets/frank-study/audio'
+    files = ['index.json', 'examples/index.json']

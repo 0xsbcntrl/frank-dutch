@@ -38,7 +38,7 @@
         <audio controls preload="none"{{ if $enabled }} src="{{ $audio | relURL }}"{{ end }} aria-label="{{ T "frank-listen-passage" }}" data-passage="{{ $script }}"{{ with $revision }} data-passage-revision="{{ . }}" data-passage-audio="{{ $audio }}"{{ end }}></audio>
       </div>
       {{ range $paragraphs }}
-        <p class="korean-line" lang="{{ site.Params.study_language }}">{{ partial "study-line.html" .tokens }}</p>
+        <p class="study-line" lang="{{ site.Params.study_language }}">{{ partial "study-line.html" .tokens }}</p>
         <p class="pronunciation-hint story-pronunciation-hint" data-story-pronunciation="{{ .spoken }}" hidden></p>
       {{ end }}
       <details><summary>{{ T "frank-translation" }}</summary>

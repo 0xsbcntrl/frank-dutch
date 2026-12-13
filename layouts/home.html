@@ -4,6 +4,8 @@
     <h1>{{ .Title }}</h1>
     {{ .Content }}
     <ul>{{ range site.Sections }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{ else if eq site.Params.study_language "nl" }}
+    {{ partial "pilot-home.html" . }}
   {{ else }}
   <section class="hero" aria-labelledby="home-title">
     <div class="hero-copy">
@@ -22,17 +24,7 @@
       {{ end }}
     </div>
   </section>
-  {{ $stories := index hugo.Data "featured-stories" "stories" }}
-  {{ range $i, $slug := $stories }}
-    {{ with site.GetPage (printf "/stories/%s" $slug) }}
-      {{ if eq $i 0 }}
-        <section class="home-story" data-home-story data-study-language="{{ site.Params.study_language }}">{{ partial "home-story.html" . }}</section>
-      {{ end }}
-      <template data-home-story-choice="{{ $slug }}">{{ partial "home-story.html" . }}</template>
-    {{ else }}
-      {{ errorf "Featured story %q is missing in %s" $slug site.Language.Lang }}
-    {{ end }}
-  {{ end }}
+  {{ partial "featured-stories.html" (index hugo.Data "legacy-featured-stories" "stories") }}
   {{ end }}
 </main>
 {{ end }}

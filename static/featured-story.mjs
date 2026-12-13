@@ -16,7 +16,10 @@ if (card) {
   }
   const slug = pickStory([...choices.keys()], previous);
   if (slug) {
-    card.replaceChildren(choices.get(slug).content.cloneNode(true));
+    if (slug !== card.dataset.featuredSlug) {
+      card.replaceChildren(choices.get(slug).content.cloneNode(true));
+      card.dataset.featuredSlug = slug;
+    }
     try {
       sessionStorage.setItem(storageKey, slug);
     } catch {

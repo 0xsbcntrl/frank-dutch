@@ -1,7 +1,6 @@
 {{- $collection := eq hugo.Environment "collection" -}}
-{{- if $collection -}}
-<meta name="robots" content="noindex, nofollow">
-{{- else -}}
+{{- $pilot := eq hugo.Environment "pilot" -}}
+{{- if not (or $collection $pilot) -}}
 {{- if .Params.collection_only -}}{{ errorf "Collection-only page cannot be published: %s" .Path }}{{- end -}}
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7CS7PFM"></script>
 <script>
@@ -11,7 +10,9 @@
 </script>
 {{- end -}}
 {{- if or (not $collection) site.Params.audiopreview -}}
+{{- if not $pilot -}}
 <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+{{- end -}}
 {{- /* Pin the reader bundle and its fetched data to the same build as the HTML. */ -}}
 {{- $css := resources.Get "frank-study/site.css" | resources.Copy "site.css" | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">

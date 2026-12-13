@@ -1,0 +1,10 @@
+{{ range $i, $slug := . }}
+  {{ with site.GetPage (printf "/stories/%s" $slug) }}
+    {{ if eq $i 0 }}
+      <section class="home-story" data-home-story data-study-language="{{ site.Params.study_language }}" data-featured-slug="{{ $slug }}">{{ partial "home-story.html" . }}</section>
+    {{ end }}
+    <template data-home-story-choice="{{ $slug }}">{{ partial "home-story.html" . }}</template>
+  {{ else }}
+    {{ errorf "Featured story %q is missing in %s" $slug site.Language.Lang }}
+  {{ end }}
+{{ end }}
