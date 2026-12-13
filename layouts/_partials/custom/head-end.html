@@ -1,4 +1,7 @@
-{{- if ne hugo.Environment "collection" -}}
+{{- $collection := eq hugo.Environment "collection" -}}
+{{- if $collection -}}
+<meta name="robots" content="noindex, nofollow">
+{{- else -}}
 {{- if .Params.collection_only -}}{{ errorf "Collection-only page cannot be published: %s" .Path }}{{- end -}}
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7CS7PFM"></script>
 <script>
@@ -6,6 +9,8 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+{{- end -}}
+{{- if or (not $collection) site.Params.audiopreview -}}
 <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
 {{- /* Pin the reader bundle and its fetched data to the same build as the HTML. */ -}}
 {{- $css := resources.Get "frank-study/site.css" | resources.Copy "site.css" | fingerprint }}
@@ -27,8 +32,6 @@
   {{- $featured := resources.Get "frank-study/featured-story.mjs" | js.Build (merge $scriptOptions (dict "targetPath" "featured-story.mjs")) | fingerprint }}
 <script type="module" src="{{ $featured.RelPermalink }}"></script>
 {{- end }}
-{{- else }}
-<meta name="robots" content="noindex, nofollow">
 {{- end }}
 {{ if .IsTranslated }}
   {{ range .AllTranslations }}

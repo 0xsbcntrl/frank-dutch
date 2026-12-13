@@ -11,11 +11,20 @@ const indexRequests = new Map();
 
 export async function readClip(directory, entry, signal, request = fetch) {
   const [pack, start, size] = entry;
+  const end = start + size - 1;
   const response = await request(new URL(pack, directory), {
-    headers: { Range: `bytes=${start}-${start + size - 1}` },
+    headers: { Range: `bytes=${start}-${end}` },
     signal,
   });
-  if (!response.ok) throw new Error('The pronunciation clip could not be fetched.');
+  if (response.status !== 200 && response.status !== 206) {
+    throw new Error('The pronunciation clip could not be fetched.');
+  }
+  if (response.status === 206) {
+    const range = /^bytes (\d+)-(\d+)\/(\d+|\*)$/.exec(response.headers.get('Content-Range'));
+    if (!range || Number(range[1]) !== start || Number(range[2]) !== end || (range[3] !== '*' && Number(range[3]) <= end)) {
+      throw new Error('The pronunciation range does not match the requested clip.');
+    }
+  }
   const bytes = await response.arrayBuffer();
   const clip = response.status === 206 ? bytes : bytes.slice(start, start + size);
   if (clip.byteLength !== size) throw new Error('The pronunciation clip is incomplete.');
@@ -39,7 +48,7 @@ function audioIndex(indexURL) {
   return indexRequests.get(url);
 }
 
-export function stopKorean() {
+export function stopStudyAudio() {
   if (currentRequest) {
     currentRequest.controller.abort();
     currentRequest.status.textContent = '';
@@ -51,8 +60,8 @@ export function stopKorean() {
   }
 }
 
-export async function playKorean(text, status, library) {
-  stopKorean();
+export async function playStudyAudio(text, status, library) {
+  stopStudyAudio();
   status.textContent = ui.audioLoading;
   const controller = new AbortController();
   const request = { controller, status };
@@ -63,10 +72,12 @@ export async function playKorean(text, status, library) {
     audioContext ??= new AudioContext();
     // Resume while the Listen click still grants playback permission on mobile.
     const [index] = await Promise.all([audioIndex(indexURL), audioContext.resume()]);
+    if (controller.signal.aborted) return;
     const entry = Object.hasOwn(index.clips, written) ? index.clips[written] : undefined;
     if (!entry) throw new Error('No pronunciation clip for this text.');
     const [bucket, offset, length] = entry;
     const clip = await readClip(indexURL, [index.packs[bucket], offset, length], controller.signal);
+    if (controller.signal.aborted) return;
     const decoded = await audioContext.decodeAudioData(clip);
     if (controller.signal.aborted) return;
 

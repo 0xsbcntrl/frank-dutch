@@ -6,6 +6,9 @@
   {{- if reflect.IsMap $data -}}
     {{- if hasPrefix $path "audio/" -}}
       {{- $valid = and (reflect.IsSlice $data.packs) $data.packs (reflect.IsMap $data.clips) $data.clips -}}
+      {{- if eq site.Params.study_language "nl" -}}
+        {{- $valid = and $valid (eq $data.language "nl") -}}
+      {{- end -}}
     {{- else if eq $path "word-examples.json" -}}
       {{- $valid = and (reflect.IsMap $data.words) $data.words (reflect.IsMap $data.senses) $data.senses -}}
       {{- if $valid -}}

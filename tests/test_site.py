@@ -327,8 +327,8 @@ class PublishedSite(unittest.TestCase):
                 self.assertTrue(all("open" not in card for card in cards), path)
                 phrases.update(spoken)
         self.assertIn("사과 세 개 주세요.", phrases)
-        # The existing packs still contain legacy popup clips. FD-07 replaces them
-        # and verifies audio coverage against the Dutch catalog.
+        # Production still has legacy popup clips. The isolated Dutch bundle has
+        # its own exact-coverage test in test_fd_07_audio.py.
         clips = index["clips"]
         self.assertLessEqual(phrases, clips.keys())
         for bucket, start, length in clips.values():

@@ -1,5 +1,5 @@
 import { loadGlosses, localizedExample, localizedGloss, ui } from './ui-language.mjs';
-import { playKorean, stopKorean } from './korean-audio.mjs';
+import { playStudyAudio, stopStudyAudio } from './study-audio.mjs';
 import { pronunciation } from './pronunciation.mjs';
 import { examplesFor, loadWordExamples, targetIndex } from './word-examples.mjs';
 import { matches, storageKey, vocabulary, wordKey } from './vocabulary-store.mjs';
@@ -12,7 +12,7 @@ const passages = [...document.querySelectorAll('audio[data-passage]')];
 
 function speakWord(text, status, library) {
   for (const passage of passages) passage.pause();
-  playKorean(text, status, library);
+  playStudyAudio(text, status, library);
 }
 const notebook = document.querySelector('[data-notebook]');
 const results = notebook?.querySelector('[data-entries]');
@@ -204,7 +204,10 @@ if (buttons.length) {
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => activeWord?.focus());
+  dialog.addEventListener('close', () => {
+    stopStudyAudio();
+    activeWord?.focus();
+  });
   dialog.append(close, title, hint, definition, audio.controls, info, save, exampleSection);
   document.body.append(dialog);
   for (const button of buttons) {
@@ -268,7 +271,7 @@ for (const button of document.querySelectorAll('[data-say]')) {
 
 for (const passage of passages) {
   passage.addEventListener('play', () => {
-    stopKorean();
+    stopStudyAudio();
     for (const other of passages) {
       if (other !== passage) other.pause();
     }

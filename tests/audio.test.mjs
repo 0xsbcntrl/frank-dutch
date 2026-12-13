@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readClip } from '../static/korean-audio.mjs';
+import { readClip } from '../static/study-audio.mjs';
 
 const directory = new URL('https://example.org/frank-korean/audio/');
 const position = ['test.bin', 2, 3];
@@ -11,7 +11,7 @@ test('requests only the selected clip with an HTTP range', async () => {
     assert.equal(url.href, 'https://example.org/frank-korean/audio/test.bin');
     assert.equal(init.headers.Range, 'bytes=2-4');
     assert.equal(init.signal, controller.signal);
-    return new Response(new Uint8Array([2, 3, 4]), { status: 206 });
+    return new Response(new Uint8Array([2, 3, 4]), { status: 206, headers: { 'Content-Range': 'bytes 2-4/6' } });
   });
   assert.deepEqual([...new Uint8Array(clip)], [2, 3, 4]);
 });
@@ -30,5 +30,17 @@ test('rejects failed and truncated audio responses', async () => {
   await assert.rejects(
     readClip(directory, position, undefined, async () => new Response(new Uint8Array([0, 1]))),
     /incomplete/,
+  );
+  await assert.rejects(
+    readClip(directory, position, undefined, async () => new Response(new Uint8Array([2, 3]), {
+      status: 206, headers: { 'Content-Range': 'bytes 2-4/6' },
+    })),
+    /incomplete/,
+  );
+  await assert.rejects(
+    readClip(directory, position, undefined, async () => new Response(new Uint8Array([1, 2, 3]), {
+      status: 206, headers: { 'Content-Range': 'bytes 1-3/6' },
+    })),
+    /range does not match/,
   );
 });
