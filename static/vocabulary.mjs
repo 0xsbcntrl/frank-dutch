@@ -1,7 +1,7 @@
-import { loadGlosses, localizedGloss, ui } from './ui-language.mjs';
+import { loadGlosses, localizedExample, localizedGloss, ui } from './ui-language.mjs';
 import { playKorean, stopKorean } from './korean-audio.mjs';
 import { pronunciation } from './pronunciation.mjs';
-import { examplesFor, loadWordExamples } from './word-examples.mjs';
+import { examplesFor, loadWordExamples, targetIndex } from './word-examples.mjs';
 import { matches, storageKey, vocabulary, wordKey } from './vocabulary-store.mjs';
 
 let storage;
@@ -52,26 +52,23 @@ function audioControls(label = ui.listen) {
 }
 
 function exampleRow(example, number) {
-  const [korean, english, target] = example;
+  const [phrase, english, target, , portuguese] = example;
   const row = element('li');
   const line = element('p');
-  line.className = 'word-example-korean';
-  line.lang = 'ko';
-  const match = target ? korean.indexOf(target) : -1;
+  line.className = 'word-example-phrase';
+  line.lang = 'nl';
+  const match = targetIndex(phrase, target);
   if (match === -1) {
-    line.textContent = korean;
+    line.textContent = phrase;
   } else {
-    line.append(korean.slice(0, match), element('mark', target), korean.slice(match + target.length));
+    line.append(phrase.slice(0, match), element('mark', target), phrase.slice(match + target.length));
   }
-  const translation = element('p', localizedGloss(english));
-  translation.className = 'word-example-english';
-  const hint = element('p');
-  hint.className = 'pronunciation-hint';
-  writePronunciation(hint, pronunciation(korean), korean);
+  const translation = element('p', localizedExample(english, portuguese));
+  translation.className = 'word-example-translation';
   const sound = audioControls(ui.listenPhrase);
   sound.listen.setAttribute('aria-label', ui.listenExample + ' ' + number);
-  sound.listen.addEventListener('click', () => speakWord(korean, sound.status, 'examples'));
-  row.append(line, translation, hint, sound.controls);
+  sound.listen.addEventListener('click', () => speakWord(phrase, sound.status, 'examples'));
+  row.append(line, translation, sound.controls);
   return row;
 }
 
@@ -135,7 +132,6 @@ if (buttons.length) {
   dialog.setAttribute('aria-describedby', 'word-dialog-pronunciation word-dialog-definition');
   const title = element('h2');
   title.id = 'word-dialog-title';
-  title.lang = 'ko';
   const hint = element('p');
   hint.className = 'pronunciation-hint';
   hint.id = 'word-dialog-pronunciation';
@@ -151,22 +147,17 @@ if (buttons.length) {
   const exampleStatus = element('p');
   exampleStatus.setAttribute('role', 'status');
   const exampleList = element('ul');
-  const exampleCredit = element('p', ui.exampleCredit);
-  exampleCredit.className = 'word-example-credit';
-  exampleCredit.hidden = true;
-  exampleSection.append(exampleHeading, exampleStatus, exampleList, exampleCredit);
+  exampleSection.append(exampleHeading, exampleStatus, exampleList);
 
   async function showExamples(button) {
     exampleStatus.textContent = ui.loadingExamples;
     exampleStatus.hidden = false;
     exampleList.replaceChildren();
-    exampleCredit.hidden = true;
     try {
-      const [catalog] = await Promise.all([loadWordExamples(), loadGlosses()]);
+      const catalog = await loadWordExamples();
       if (activeWord !== button || !dialog.open) return;
       const examples = examplesFor(catalog, button.dataset.word, button.dataset.glossKey, button.textContent);
       exampleList.replaceChildren(...examples.map((example, index) => exampleRow(example, index + 1)));
-      exampleCredit.hidden = !examples.some(example => example[3] === 'krdict');
       exampleStatus.hidden = examples.length > 0;
       exampleStatus.textContent = examples.length ? '' : ui.noExamples;
     } catch {
@@ -215,8 +206,10 @@ if (buttons.length) {
     button.addEventListener('click', () => {
       activeWord = button;
       title.textContent = button.textContent;
-      const reading = pronunciation(button.textContent);
-      writePronunciation(hint, reading);
+      title.lang = button.lang;
+      hint.hidden = button.lang === 'nl';
+      hint.textContent = '';
+      if (!hint.hidden) writePronunciation(hint, pronunciation(button.textContent), button.textContent);
       audio.status.textContent = '';
       definition.textContent = button.dataset.gloss;
       info.hidden = true;

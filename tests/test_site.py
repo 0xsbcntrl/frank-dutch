@@ -319,17 +319,10 @@ class PublishedSite(unittest.TestCase):
                 self.assertEqual(clip[0], 0xFF)
                 self.assertEqual(clip[1] & 0xE0, 0xE0)
 
-    def test_lesson_examples_and_answers_and_popup_examples_have_full_phrase_audio(self):
-        catalog = json.loads((PUBLIC / "word-examples.json").read_text(encoding="utf-8"))
+    def test_legacy_phrase_audio_still_covers_lessons_and_answers(self):
         audio = PUBLIC / "audio" / "examples"
         index = json.loads((audio / "index.json").read_text(encoding="utf-8"))
         packs = [(audio / name).read_bytes() for name in index["packs"]]
-        headwords = {
-            word["data-word"]
-            for path in PUBLIC.rglob("index.html")
-            for word in Page(path).words
-        }
-        self.assertEqual(set(catalog["words"]), headwords)
         source = (PUBLIC / "phrase-hangul.mjs").read_text(encoding="utf-8")
         readings = json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
         phrases = set()
@@ -345,24 +338,15 @@ class PublishedSite(unittest.TestCase):
                 self.assertTrue(all("open" not in card for card in cards), path)
                 phrases.update(spoken)
         self.assertIn("사과 세 개 주세요.", phrases)
-        groups = list(catalog["words"].values())
-        groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
-        for rows in groups:
-            self.assertIn(len(rows), (2, 3))
-            for korean, english, highlight, source in rows:
-                self.assertTrue(HANGUL.search(korean))
-                self.assertRegex(english, r"[A-Za-z]")
-                self.assertTrue(highlight)
-                self.assertIn(highlight, korean)
-                self.assertIn(source, ("site", "krdict"))
-                phrases.add(" ".join(korean.split()))
+        # The existing packs still contain legacy popup clips. FD-07 replaces them
+        # and verifies audio coverage against the Dutch catalog.
+        clips = index["clips"]
+        self.assertLessEqual(phrases, clips.keys())
         story_lines = {line for path in (PUBLIC / "stories").glob("*/index.html") for line in Page(path).full_lines}
-        self.assertEqual(phrases | story_lines, readings.keys())
-        self.assertEqual(phrases, index["clips"].keys())
-        for phrase in phrases | story_lines:
+        self.assertEqual(clips.keys() | story_lines, readings.keys())
+        for phrase in clips.keys() | story_lines:
             self.assertRegex(readings[phrase], HANGUL)
-        for phrase in phrases:
-            bucket, start, length = index["clips"][phrase]
+        for bucket, start, length in clips.values():
             clip = packs[bucket][start : start + length]
             self.assertEqual(len(clip), length)
             self.assertGreater(length, 100)
@@ -442,17 +426,9 @@ class PublishedSite(unittest.TestCase):
                     if "data-browse-page" in link:
                         self.assertTrue(link["href"].startswith(BASE + "pt-br/"))
 
-    def test_brazilian_portuguese_glosses_cover_words_and_spoken_examples(self):
+    def test_brazilian_portuguese_glosses_cover_legacy_word_buttons(self):
         translations = json.loads((PUBLIC / "pt-br-glosses.json").read_text(encoding="utf-8"))
         for path in (PUBLIC / "pt-br").rglob("index.html"):
             for word in Page(path).words:
                 self.assertEqual(translations[word["data-gloss-key"]], word["data-gloss"])
-        catalog = json.loads((PUBLIC / "word-examples.json").read_text(encoding="utf-8"))
-        groups = list(catalog["words"].values())
-        groups.extend(rule["examples"] for rules in catalog["senses"].values() for rule in rules)
-        for rows in groups:
-            for _, english, _, _ in rows:
-                self.assertTrue(translations[english])
         self.assertEqual(translations["home or house"], "casa ou lar")
-        first_sentence = catalog["words"]["집"][0][1]
-        self.assertEqual(translations[first_sentence], "Vou para casa.")

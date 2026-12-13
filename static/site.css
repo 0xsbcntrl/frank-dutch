@@ -1097,26 +1097,21 @@ summary {
   padding-top: 0.7rem;
   border-top: 1px solid var(--rule);
 }
-.word-dialog .word-example-korean {
+.word-dialog .word-example-phrase {
   margin: 0 0 0.3rem;
   font-size: 1.28rem;
   line-height: 1.8;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.word-example-korean mark {
+.word-example-phrase mark {
   color: var(--green);
   background: var(--light);
   padding: 0.06em 0.14em;
   border-radius: 0.15em;
   font-weight: 700;
 }
-.word-dialog .word-example-credit {
-  color: var(--muted);
-  margin: 0;
-  font-size: 0.93rem;
-}
-.word-dialog .word-example-english {
+.word-dialog .word-example-translation {
   color: var(--muted);
   margin: 0 0 0.35rem;
   font-size: 1.04rem;

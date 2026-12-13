@@ -12,7 +12,6 @@ const english = {
   storageUnavailable: 'Browser storage is unavailable. This change applies to this page only.',
   showMeaning: 'Show meaning',
   inUse: 'In use',
-  exampleCredit: 'Some examples are from the Korean Learners’ Dictionary.',
   loadingExamples: 'Loading examples…',
   noExamples: 'No examples for this entry yet.',
   examplesUnavailable: 'Examples could not load. Reopen this word to try again.',
@@ -37,7 +36,6 @@ const brazilian = {
   storageUnavailable: 'O navegador bloqueou o armazenamento. A mudança vale só nesta página.',
   showMeaning: 'Mostrar significado',
   inUse: 'Exemplos de uso',
-  exampleCredit: 'Alguns exemplos vêm do Dicionário Coreano para Estudantes.',
   loadingExamples: 'Carregando exemplos…',
   noExamples: 'Ainda não há exemplos para esta palavra.',
   examplesUnavailable: 'Não foi possível carregar os exemplos. Abra a palavra novamente para tentar de novo.',
@@ -53,6 +51,10 @@ const brazilian = {
 };
 
 export const ui = portuguese ? brazilian : english;
+
+export function localizedExample(english, brazilian) {
+  return portuguese ? brazilian : english;
+}
 
 let pending;
 let glosses = {};
