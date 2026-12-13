@@ -71,9 +71,11 @@ async function run() {
         await popup.getByRole('heading', { name: 'kopjes', exact: true }).waitFor();
         await popup.getByText('KOP-jes', { exact: true }).waitFor();
         await popup.getByText(local ? 'xícara' : 'cup', { exact: true }).waitFor();
-        assert.deepEqual(await popup.locator('.word-example-translation').allTextContents(), local ?
+        const examples = local ?
           ['Duas xícaras de chá, por favor.', 'A xícara está vazia.', 'Pode me trazer uma xícara de chá?'] :
-          ['Two cups of tea, please.', 'The cup is empty.', 'May I have a cup of tea?']);
+          ['Two cups of tea, please.', 'The cup is empty.', 'May I have a cup of tea?'];
+        await popup.getByText(examples.at(-1), { exact: true }).waitFor();
+        assert.deepEqual(await popup.locator('.word-example-translation').allTextContents(), examples);
         await play(popup.getByRole('button', { name: local ? 'Ouvir' : 'Listen', exact: true }));
         await play(popup.getByRole('button', { name: local ? 'Ouvir exemplo 1' : 'Listen to example 1' }));
         assert.deepEqual(errors, []);

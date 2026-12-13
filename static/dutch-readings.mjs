@@ -20,9 +20,21 @@ export const dutchReadings = {
     "hint": "De KOF-fie is KLAAR.",
     "written": "De koffie is klaar."
   },
+  "De sleutel ligt op tafel.": {
+    "hint": "De SLEU-tel ligt op TA-fel.",
+    "written": "De sleutel ligt op tafel."
+  },
+  "De supermarkt is om de hoek.": {
+    "hint": "De SU-per-markt is om de HOEK.",
+    "written": "De supermarkt is om de hoek."
+  },
   "De tv-gids ligt op tafel.": {
     "hint": "De tv-GIDS ligt op TA-fel.",
     "written": "De tv-gids ligt op tafel."
+  },
+  "De voordeur staat open.": {
+    "hint": "De VOOR-deur staat O-pen.",
+    "written": "De voordeur staat open."
   },
   "De wind blaast de boom om.": {
     "hint": "De WIND blaast de BOOM OM.",
@@ -40,6 +52,10 @@ export const dutchReadings = {
     "hint": "De WOLF staat voor de DEUR.",
     "written": "De wolf staat voor de deur."
   },
+  "Die is om de hoek.": {
+    "hint": "Die is om de HOEK.",
+    "written": "Die is om de hoek."
+  },
   "Dit is een huis.": {
     "cue": {
       "en": "Listen for the quick, unstressed een before huis.",
@@ -47,6 +63,10 @@ export const dutchReadings = {
     },
     "hint": "Dit is een HUIS.",
     "written": "Dit is een huis."
+  },
+  "Doe je de voordeur dicht?": {
+    "hint": "Doe je de VOOR-deur DICHT?",
+    "written": "Doe je de voordeur dicht?"
   },
   "Drie biggetjes bouwen drie huizen.": {
     "hint": "Drie BIG-ge-tjes BOU-wen DRIE HUI-zen.",
@@ -160,6 +180,10 @@ export const dutchReadings = {
     "hint": "Ik wil ÉÉN KOF-fie.",
     "written": "Ik wil één koffie."
   },
+  "Ik woon op de hoek.": {
+    "hint": "Ik WOON op de HOEK.",
+    "written": "Ik woon op de hoek."
+  },
   "Ik zie drie huizen.": {
     "hint": "Ik zie DRIE HUI-zen.",
     "written": "Ik zie drie huizen."
@@ -192,6 +216,10 @@ export const dutchReadings = {
     "hint": "Mag ik een KOP-je THEE?",
     "written": "Mag ik een kopje thee?"
   },
+  "Pardon, waar is de supermarkt?": {
+    "hint": "par-DON, WAAR is de SU-per-markt?",
+    "written": "Pardon, waar is de supermarkt?"
+  },
   "Tafel. Banaan.": {
     "hint": "TA-fel. ba-NAAN.",
     "written": "Tafel. Banaan."
@@ -220,6 +248,10 @@ export const dutchReadings = {
     "hint": "WAAR is ’t BOEK?",
     "written": "Waar is ’t boek?"
   },
+  "Waar zijn mijn sleutels?": {
+    "hint": "WAAR zijn mijn SLEU-tels?",
+    "written": "Waar zijn mijn sleutels?"
+  },
   "We gaan morgen, d.w.z. op vrijdag.": {
     "cue": {
       "en": "Read d.w.z. as dat wil zeggen.",
@@ -227,6 +259,10 @@ export const dutchReadings = {
     },
     "hint": "We gaan MOR-gen, d.w.z. op VRIJ-dag.",
     "written": "We gaan morgen, d.w.z. op vrijdag."
+  },
+  "Ze liggen op tafel.": {
+    "hint": "Ze LIG-gen op TA-fel.",
+    "written": "Ze liggen op tafel."
   },
   "Zes, zeven, acht, negen, tien.": {
     "hint": "ZES, ZE-ven, ACHT, NE-gen, TIEN.",
@@ -311,6 +347,14 @@ export const dutchReadings = {
     },
     "hint": "het",
     "written": "het"
+  },
+  "hoek": {
+    "cue": {
+      "en": "Use the same short, rounded oe as in boek.",
+      "pt-br": "Use o mesmo oe breve e arredondado de boek, parecido com o u de tu."
+    },
+    "hint": "HOEK",
+    "written": "hoek"
   },
   "hond": {
     "cue": {
@@ -404,6 +448,22 @@ export const dutchReadings = {
     "hint": "OP-staan",
     "written": "opstaan"
   },
+  "sleutel": {
+    "cue": {
+      "en": "Hold eu steady with rounded lips. Keep the second vowel quick and relaxed.",
+      "pt-br": "Sustente o eu com os lábios arredondados, sem deslizar. Faça a segunda vogal breve e relaxada."
+    },
+    "hint": "SLEU-tel",
+    "written": "sleutel"
+  },
+  "sleutels": {
+    "cue": {
+      "en": "Keep the same rounded eu as in sleutel and listen for the final s.",
+      "pt-br": "Mantenha o eu arredondado de sleutel e ouça o s final."
+    },
+    "hint": "SLEU-tels",
+    "written": "sleutels"
+  },
   "staan": {
     "hint": "STAAN",
     "written": "staan"
@@ -411,6 +471,14 @@ export const dutchReadings = {
   "staat": {
     "hint": "STAAT",
     "written": "staat"
+  },
+  "supermarkt": {
+    "cue": {
+      "en": "For the first vowel, start with the tongue position for ee and round your lips.",
+      "pt-br": "Na primeira vogal, posicione a língua como para dizer i e arredonde os lábios."
+    },
+    "hint": "SU-per-markt",
+    "written": "supermarkt"
   },
   "tafel": {
     "cue": {
@@ -463,6 +531,14 @@ export const dutchReadings = {
     },
     "hint": "VIS",
     "written": "vis"
+  },
+  "voordeur": {
+    "cue": {
+      "en": "Stress voor. Keep the eu in deur rounded, as in sleutel.",
+      "pt-br": "Dê destaque a voor. Faça o eu de deur com os lábios arredondados, como em sleutel."
+    },
+    "hint": "VOOR-deur",
+    "written": "voordeur"
   },
   "wolf": {
     "hint": "WOLF",

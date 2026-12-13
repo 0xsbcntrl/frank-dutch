@@ -27,6 +27,12 @@
       ["Waar is ’t boek?", "Where is the book?", "’t", "Onde está o livro?"]
     ]
   },
+  "hoek": {
+    "corner": [
+      ["Die is om de hoek.", "It’s around the corner.", "hoek", "Fica logo ali, depois da esquina."],
+      ["Ik woon op de hoek.", "I live on the corner.", "hoek", "Moro na esquina."]
+    ]
+  },
   "huis": {
     "house": [
       ["Dit is een huis.", "This is a house.", "huis", "Isto é uma casa."],
@@ -58,10 +64,28 @@
       ["Ik sta om zeven uur op.", "I get up at seven.", "sta", "Eu me levanto às sete."]
     ]
   },
+  "sleutel": {
+    "key": [
+      ["Waar zijn mijn sleutels?", "Where are my keys?", "sleutels", "Onde estão minhas chaves?"],
+      ["De sleutel ligt op tafel.", "The key is on the table.", "sleutel", "A chave está em cima da mesa."]
+    ]
+  },
+  "supermarkt": {
+    "supermarket": [
+      ["Pardon, waar is de supermarkt?", "Excuse me, where’s the supermarket?", "supermarkt", "Com licença, onde fica o supermercado?"],
+      ["De supermarkt is om de hoek.", "The supermarket is around the corner.", "supermarkt", "O supermercado fica logo ali, depois da esquina."]
+    ]
+  },
   "tv-gids": {
     "TV guide": [
       ["De tv-gids ligt op tafel.", "The TV guide is on the table.", "tv-gids", "O guia de TV está na mesa."],
       ["Ik kijk in de tv-gids.", "I'm looking in the TV guide.", "tv-gids", "Estou consultando o guia de TV."]
+    ]
+  },
+  "voordeur": {
+    "front door": [
+      ["Doe je de voordeur dicht?", "Could you close the front door?", "voordeur", "Você pode fechar a porta da frente?"],
+      ["De voordeur staat open.", "The front door is open.", "voordeur", "A porta da frente está aberta."]
     ]
   },
   "wolf": {

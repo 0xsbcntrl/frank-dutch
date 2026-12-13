@@ -12,13 +12,19 @@ from test_fd_03_collection import ROOT
 from test_fd_07_audio import BUNDLE as PILOT_AUDIO, audio, collection_catalog, ffmpeg_path
 from test_site import Page
 
-BUNDLE = ROOT / "fixtures/fd-12/audio"
-NEW_LESSONS = ("pronunciation/sounds-in-words", "everyday/greetings", "everyday/numbers-and-orders")
+FD12_AUDIO = ROOT / "fixtures/fd-12/audio"
+BUNDLE = ROOT / "fixtures/fd-13/audio"
+EVERYDAY_EXPANSION = ("pronunciation/sounds-in-words", "everyday/greetings", "everyday/numbers-and-orders")
+PLACES_EXPANSION = ("places/_index", "places/home", "places/neighborhood")
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
+
+
+class PreviewServer(ThreadingHTTPServer):
+    request_queue_size = 32
 
 
 class DutchExpansion(unittest.TestCase):
@@ -45,7 +51,7 @@ class DutchExpansion(unittest.TestCase):
                              "--source", str(ROOT / "fixtures/fd-03/content"), "--output", str(localized),
                              "--translations", str(ROOT / "data/pt-br-translations.json"),
                              "--references", str(ROOT / "data/references.yaml"), "--catalog", str(catalog), cwd=work)
-            for path in [Path("pt-br/lessons") / f"{lesson}.md" for lesson in NEW_LESSONS]:
+            for path in [Path("pt-br/lessons") / f"{lesson}.md" for lesson in EVERYDAY_EXPANSION + PLACES_EXPANSION]:
                 self.assertEqual((work / path).read_bytes(),
                                  (ROOT / "fixtures/fd-03/content-pt-br" / path.relative_to("pt-br")).read_bytes(), path)
             for path in ("static/pt-br-glosses.json", "data/pt-br-copy.json"):
@@ -53,8 +59,10 @@ class DutchExpansion(unittest.TestCase):
 
             print(self.run_checked(sys.executable, "scripts/build-pronunciations.py", "--site", str(work / "out"), "--check"))
             pilot = audio["load"](PILOT_AUDIO / "manifest.json")["clips"]
+            fd12 = audio["load"](FD12_AUDIO / "manifest.json")["clips"]
             expanded = audio["load"](BUNDLE / "manifest.json")["clips"]
-            self.assertEqual({key: expanded[key] for key in pilot}, pilot)
+            self.assertEqual({key: fd12[key] for key in pilot}, pilot)
+            self.assertEqual({key: expanded[key] for key in fd12}, fd12)
             if ffmpeg_path():
                 print(self.run_checked(sys.executable, "scripts/generate-audio.py", "--site", str(work / "out"),
                                        "--check", "--output", str(BUNDLE)))
@@ -67,12 +75,20 @@ class DutchExpansion(unittest.TestCase):
                                  *(["--buildDrafts"] if drafts else []))
                 for locale in ("", "pt-br/"):
                     index = Page(preview / locale / "lessons/index.html")
-                    for lesson in NEW_LESSONS:
-                        self.assertEqual((preview / locale / f"lessons/{lesson}/index.html").exists(), drafts)
+                    lessons = preview / locale / "lessons"
+                    self.assertEqual((lessons / "places/index.html").exists(), drafts)
+                    for lesson in EVERYDAY_EXPANSION + PLACES_EXPANSION[1:]:
+                        self.assertEqual((lessons / lesson / "index.html").exists(), drafts)
                         href = f"/frank-dutch/{locale}lessons/{lesson}/"
                         self.assertEqual(bool(index.select("a", attr="href", value=href)), drafts, href)
-                    for deferred in ("animals", "colors", "directions"):
-                        self.assertFalse((preview / locale / f"lessons/everyday/{deferred}/index.html").exists())
+                    for deferred in ("everyday/animals", "everyday/colors", "everyday/directions", "travel"):
+                        self.assertFalse((lessons / deferred / "index.html").exists())
+                    if drafts:
+                        self.assertEqual({p.parent.name for p in (lessons / "places").glob("*/index.html")},
+                                         {"home", "neighborhood"})
+                        for lesson in PLACES_EXPANSION[1:]:
+                            page = Page(lessons / lesson / "index.html")
+                            self.assertFalse(page.select("figure", attr="class", value="lesson-banner"))
 
     @unittest.skipUnless(os.environ.get("PLAYWRIGHT"), "Set PLAYWRIGHT to run the expansion journey")
     def test_learn_and_recall_with_audio_in_both_languages(self):
@@ -80,12 +96,14 @@ class DutchExpansion(unittest.TestCase):
             work = Path(tmp)
             self.run_checked("hugo", "--environment", "pilot", "--buildDrafts", "--minify", "--panicOnWarning",
                              "--destination", str(work / "frank-dutch"))
-            with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=work)) as server:
+            with PreviewServer(("127.0.0.1", 0), partial(QuietHandler, directory=work)) as server:
                 thread = Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 try:
-                    print(self.run_checked("node", str(ROOT / "tests/fd-12-preview.cjs"),
-                                           f"http://127.0.0.1:{server.server_port}/frank-dutch/"))
+                    for suite in ("fd-12", "fd-13"):
+                        with self.subTest(suite=suite):
+                            print(self.run_checked("node", str(ROOT / f"tests/{suite}-preview.cjs"),
+                                                   f"http://127.0.0.1:{server.server_port}/frank-dutch/"))
                 finally:
                     server.shutdown()
                     thread.join()

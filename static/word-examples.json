@@ -64,6 +64,22 @@
         "Onde está o livro?"
       ]
     ],
+    "hoek": [
+      [
+        "Die is om de hoek.",
+        "It’s around the corner.",
+        "hoek",
+        "site",
+        "Fica logo ali, depois da esquina."
+      ],
+      [
+        "Ik woon op de hoek.",
+        "I live on the corner.",
+        "hoek",
+        "site",
+        "Moro na esquina."
+      ]
+    ],
     "huis": [
       [
         "Dit is een huis.",
@@ -151,6 +167,38 @@
         "Eu me levanto às sete."
       ]
     ],
+    "sleutel": [
+      [
+        "Waar zijn mijn sleutels?",
+        "Where are my keys?",
+        "sleutels",
+        "site",
+        "Onde estão minhas chaves?"
+      ],
+      [
+        "De sleutel ligt op tafel.",
+        "The key is on the table.",
+        "sleutel",
+        "site",
+        "A chave está em cima da mesa."
+      ]
+    ],
+    "supermarkt": [
+      [
+        "Pardon, waar is de supermarkt?",
+        "Excuse me, where’s the supermarket?",
+        "supermarkt",
+        "site",
+        "Com licença, onde fica o supermercado?"
+      ],
+      [
+        "De supermarkt is om de hoek.",
+        "The supermarket is around the corner.",
+        "supermarkt",
+        "site",
+        "O supermercado fica logo ali, depois da esquina."
+      ]
+    ],
     "tv-gids": [
       [
         "De tv-gids ligt op tafel.",
@@ -165,6 +213,22 @@
         "tv-gids",
         "site",
         "Estou consultando o guia de TV."
+      ]
+    ],
+    "voordeur": [
+      [
+        "Doe je de voordeur dicht?",
+        "Could you close the front door?",
+        "voordeur",
+        "site",
+        "Você pode fechar a porta da frente?"
+      ],
+      [
+        "De voordeur staat open.",
+        "The front door is open.",
+        "voordeur",
+        "site",
+        "A porta da frente está aberta."
       ]
     ],
     "wolf": [
@@ -330,6 +394,29 @@
         ]
       }
     ],
+    "hoek": [
+      {
+        "match": [
+          "corner"
+        ],
+        "examples": [
+          [
+            "Die is om de hoek.",
+            "It’s around the corner.",
+            "hoek",
+            "site",
+            "Fica logo ali, depois da esquina."
+          ],
+          [
+            "Ik woon op de hoek.",
+            "I live on the corner.",
+            "hoek",
+            "site",
+            "Moro na esquina."
+          ]
+        ]
+      }
+    ],
     "huis": [
       {
         "match": [
@@ -452,6 +539,52 @@
         ]
       }
     ],
+    "sleutel": [
+      {
+        "match": [
+          "key"
+        ],
+        "examples": [
+          [
+            "Waar zijn mijn sleutels?",
+            "Where are my keys?",
+            "sleutels",
+            "site",
+            "Onde estão minhas chaves?"
+          ],
+          [
+            "De sleutel ligt op tafel.",
+            "The key is on the table.",
+            "sleutel",
+            "site",
+            "A chave está em cima da mesa."
+          ]
+        ]
+      }
+    ],
+    "supermarkt": [
+      {
+        "match": [
+          "supermarket"
+        ],
+        "examples": [
+          [
+            "Pardon, waar is de supermarkt?",
+            "Excuse me, where’s the supermarket?",
+            "supermarkt",
+            "site",
+            "Com licença, onde fica o supermercado?"
+          ],
+          [
+            "De supermarkt is om de hoek.",
+            "The supermarket is around the corner.",
+            "supermarkt",
+            "site",
+            "O supermercado fica logo ali, depois da esquina."
+          ]
+        ]
+      }
+    ],
     "tv-gids": [
       {
         "match": [
@@ -471,6 +604,29 @@
             "tv-gids",
             "site",
             "Estou consultando o guia de TV."
+          ]
+        ]
+      }
+    ],
+    "voordeur": [
+      {
+        "match": [
+          "front door"
+        ],
+        "examples": [
+          [
+            "Doe je de voordeur dicht?",
+            "Could you close the front door?",
+            "voordeur",
+            "site",
+            "Você pode fechar a porta da frente?"
+          ],
+          [
+            "De voordeur staat open.",
+            "The front door is open.",
+            "voordeur",
+            "site",
+            "A porta da frente está aberta."
           ]
         ]
       }

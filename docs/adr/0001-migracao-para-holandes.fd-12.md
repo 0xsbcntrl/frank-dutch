@@ -15,6 +15,8 @@ A navegação segue **Primeiros sons → Sons nas palavras → Primeiras palavra
 
 ## Reproduzir a validação
 
+Os comandos e números abaixo registram a coleção no fim da FD-12. No checkout atual, a coleção inclui a FD-13; siga a [verificação do lote mais recente](0001-migracao-para-holandes.fd-13.md), que também testa o percurso da FD-12 e verifica a preservação de seus clipes.
+
 Na raiz do projeto, com Hugo, Node e uma venv com os requisitos de FD-02 e pt-BR:
 
 ```sh

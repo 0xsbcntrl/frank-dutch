@@ -89,9 +89,10 @@ Cada tarefa abaixo é executada **por lote aprovado** em FD-01 (ou revisão expr
   - **Aceite:** seções publicadas terminam com práticas de recall que correspondem aos objetivos, em vez de uma quantidade herdada de cartões. Ordem e navegação levam à prática e à próxima lição publicada. Anexar a matriz tema → lição → prática e a saída limpa das validações de tradução/áudio/catálogo.
   - **Entrega:** [matriz das lições, preview e validações](0001-migracao-para-holandes.fd-12.md).
 
-- [ ] **FD-13 — Ensinar situações reais em casa, no bairro e em outros lugares aprovados.** Depende de FD-11; depende de FD-12 se a lição usar conteúdo novo daquele lote como pré-requisito. Reusa `lessons/places/`, exemplos e recall.
+- [x] **FD-13 — Ensinar situações reais em casa, no bairro e em outros lugares aprovados.** Depende de FD-11; depende de FD-12 se a lição usar conteúdo novo daquele lote como pré-requisito. Reusa `lessons/places/`, exemplos e recall.
   - **Aceite:** cada lição aprovada permite responder a uma situação concreta, com vocabulário de lugar, frases e usos de artigo/preposição/composto/verbo separável quando pertinentes. O lema é explicado na forma em que aparece e os exemplos do popup mantêm o sentido usado na situação.
   - **Aceite:** apenas slugs temáticos ainda válidos são reaproveitados; sequência, prática e navegação entre grupos refletem o escopo do lote. Revisar ou substituir banners, alt e derivações EN/pt-BR no mesmo PR. Anexar evidência de ao menos um diálogo/frase e seu recall com áudio.
+  - **Entrega:** [lições, diálogos, recalls e verificação do preview](0001-migracao-para-holandes.fd-13.md).
 
 - [ ] **FD-14 — Ensinar uma situação de transporte em holandês.** Depende de FD-11 e dos pré-requisitos curriculares registrados em FD-01. Reusa `lessons/travel/`, diálogos, áudio de frase e recall.
   - **Aceite:** aeroportos, metrô, trem ou outros temas entram só conforme o escopo. A lição resolve uma ação reconhecível (por exemplo, entender o destino ou pedir a plataforma), com termos, placas e diálogo coerentes com o local. O slug descreve o tema; se trocar, atualizar links, pt-BR gerado e inventário de URLs.
