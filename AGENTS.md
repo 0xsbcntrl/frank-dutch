@@ -7,7 +7,11 @@ needed for Dutch to work, such as the speech locale (`nl-NL`).
 Use an ear-first pronunciation style in lessons and vocabulary popups. Pair
 short, clearly approximate sound hints with the original Dutch spelling and
 in-page Dutch audio. Mark stress when it helps and use the same conventions
-throughout the site. Give learners a hint for the form they clicked, such as
+throughout the site. When a sound has a useful equivalent in the learner's
+language, give a familiar example. Otherwise, keep the Dutch spelling and
+use a short listening or mouth-position cue rather than respelling the sound.
+Keep the stress markup shared across EN and pt-BR; localize the optional cue.
+Give learners a hint for the form they clicked, such as
 **huizen** rather than **huis** when the text uses the plural. Keep synthesized
 speech at the slower study pace and leave a short pause after the last sound.
 Use Dutch as spoken in the Netherlands by default and label Belgian Dutch or

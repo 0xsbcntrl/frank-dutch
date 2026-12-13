@@ -6,10 +6,11 @@ from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
-import subprocess
 
 import numpy as np
 import sherpa_onnx
+
+from audio_mp3 import make_mp3
 
 
 SPEAKING_SPEED = 0.70
@@ -65,21 +66,6 @@ def synthesize(spoken):
             samples *= min(4.0, 0.84 / peak)
             return samples, audio.sample_rate
     raise ValueError(f"No clear audio for {spoken!r}")
-
-
-def make_mp3(samples, sample_rate):
-    # Leave room around the signal so the first and last sounds are audible.
-    samples = np.pad(samples, (round(sample_rate * 0.075), round(sample_rate * 0.27)))
-    return subprocess.run(
-        [
-            "ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sample_rate),
-            "-ac", "1", "-i", "pipe:0", "-acodec", "libmp3lame", "-b:a", "40k",
-            "-write_xing", "0", "-id3v2_version", "0", "-f", "mp3", "pipe:1",
-        ],
-        input=samples.astype("<f4", copy=False).tobytes(),
-        capture_output=True,
-        check=True,
-    ).stdout
 
 
 def encode(item):

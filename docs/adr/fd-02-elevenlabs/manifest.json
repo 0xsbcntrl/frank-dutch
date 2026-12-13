@@ -1,0 +1,125 @@
+{
+  "provider": "ElevenLabs REST v1",
+  "model": "eleven_v4",
+  "voice_id": "s7Z6uboUuE4Nd8Q2nye6",
+  "language": "nl",
+  "speed": 0.95,
+  "generated_at": "2026-12-13T00:54:01+00:00",
+  "lead_ms": 75,
+  "tail_ms": 270,
+  "ffmpeg": "7.1",
+  "clips": {
+    "man.mp3": {
+      "text": "man",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 19200,
+      "mp3_sha256": "75727b2b3d58f6c86330038c25aec96b6614fbfc07cc0020e9012b28ae7a06ac",
+      "generated_at": "2026-12-13T00:53:17+00:00"
+    },
+    "maan.mp3": {
+      "text": "maan",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 21120,
+      "mp3_sha256": "079d6bed7788926fb97bb394eaf915d17e3f6d6922c5af107880998cbfa12736",
+      "generated_at": "2026-12-13T00:53:17+00:00"
+    },
+    "huis.mp3": {
+      "text": "huis",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 19200,
+      "mp3_sha256": "0ba563033150cbb5e98e8f30108018c9181ea85c43de1334dd2ba31a5a7a742e",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "huizen.mp3": {
+      "text": "huizen",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 21120,
+      "mp3_sha256": "7f00b90d8d22fbb3ff9cb247ea21e853fb314d86f92d2a2787c447f56e3af9dc",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "een-huis-article.mp3": {
+      "text": "een huis",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 24960,
+      "mp3_sha256": "0befbf788fc32deda665271e29ca1b9fae2d2a9e456f006ef8d8957d5ff7cde8",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "een-huis-number.mp3": {
+      "text": "één huis",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 24960,
+      "mp3_sha256": "aa865bcfefffc9504f3724be426c603a077d98eddf1140fba6b726bcf5adabf3",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "utrecht.mp3": {
+      "text": "Utrecht",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 23040,
+      "mp3_sha256": "0d38479b0bb14ad4e4cef25bf9ff2d1650892db82b1ba5da10ffc5518c5bb9f0",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "twee.mp3": {
+      "text": "twee",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 15360,
+      "mp3_sha256": "d674757ef46d092e4307acbdf8a526cf522e03d7c35e7749a724cc002eb22406",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "drie.mp3": {
+      "text": "drie",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 15360,
+      "mp3_sha256": "50d86beeeafde2420e2768fd7dce836bde7a13aaae8c817cd425de083caa870b",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "first-words-article.mp3": {
+      "text": "Dit is een huis.",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 36480,
+      "mp3_sha256": "672d8c631d5d1fd240fcf23f979f22763f231e59d24cf6383a138f595aa81bf5",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "s1-1.mp3": {
+      "text": "Drie biggetjes bouwen drie huizen.",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 57600,
+      "mp3_sha256": "79e3b5bbc743ef0ad3afcb640a6587179d33f4ee7aeb9bb0c7505f2a395d8556",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "s1-2.mp3": {
+      "text": "Kijk, een huis van steen!",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 49920,
+      "mp3_sha256": "3b5646ba5db6148ca46a3c601e0a69484a6b6fd0baec96e2b3d9653019e65c8a",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "s1-3.mp3": {
+      "text": "Daar is de wolf.",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 30720,
+      "mp3_sha256": "abcf2ed00571f2ce59e907e6fd6151947678dc411ef40b4bb0c8944925f5ffda",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "s2-1-r3.mp3": {
+      "text": "De wolf blaast twee huizen om.",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 59520,
+      "mp3_sha256": "24f3ab5726d55cbcc4947282fd662c8520aeae59ad8d40d49d48babc79f91dcc",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "s2-2-r2.mp3": {
+      "text": "Eén huis blijft staan.",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 38400,
+      "mp3_sha256": "de9f3fa212cbea8f8ad7bec4f611590742bf1f9bac25eae93a3b74480111cce0",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    },
+    "s2-3.mp3": {
+      "text": "De drie biggetjes zitten veilig in het huis.",
+      "sample_rate": 24000,
+      "pcm_samples_before_padding": 65280,
+      "mp3_sha256": "11597fb5b95864c199288f89627c824d18ef4e7d25afe86a47ee1a1ac2700cf8",
+      "generated_at": "2026-12-13T00:54:01+00:00"
+    }
+  }
+}
