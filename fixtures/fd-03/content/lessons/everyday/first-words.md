@@ -1,6 +1,5 @@
 ---
 title: First words
-collection_only: true
 sequence: 3
 weight: 1
 ---

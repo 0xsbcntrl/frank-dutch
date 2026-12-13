@@ -1,0 +1,2 @@
+# The candidate uses published pages only; the collection keeps its test fixture.
+ignoreFiles = ['(^|/)scene-fixture\.md$']

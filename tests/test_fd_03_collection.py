@@ -35,6 +35,13 @@ def stage(target, *directories):
         shutil.copyfile(ROOT / "data/passage_audio.json", target / "data/passage_audio.json")
 
 
+def stage_release_assets(source):
+    shutil.copytree(ROOT / "release-data", source / "release-data")
+    (source / "static").mkdir(exist_ok=True)
+    for path in [*(ROOT / "static").glob("*.mjs"), ROOT / "static/site.css"]:
+        shutil.copyfile(path, source / "static" / path.name)
+
+
 def build(source, environment, *options):
     return subprocess.run(
         ["hugo", "--environment", environment, "--panicOnWarning", "--destination", "out", *options],
@@ -133,23 +140,17 @@ class CollectionBuild(unittest.TestCase):
     def test_publication_rejects_fixture_and_incomplete_reader_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp)
-            stage(source, "content", "content-pt-br", "data")
-            assets = list((ROOT / "static").glob("*.mjs")) + [ROOT / "static" / path for path in (
-                "site.css", "audio/index.json", "audio/examples/index.json", "word-examples.json", "pt-br-glosses.json",
-            )]
-            for asset in assets:
-                target = source / asset.relative_to(ROOT)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(asset, target)
-            fixture = source / "content/stories/scene-fixture.md"
+            stage(source, "config", "fixtures", "data")
+            stage_release_assets(source)
+            fixture = source / "fixtures/fd-03/content/stories/unauthorized-scene.md"
             shutil.copyfile(ROOT / "fixtures/fd-03/content" / SCENE.with_suffix(".md"), fixture)
             result = build(source, "production")
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Collection-only page cannot be published", result.stderr)
 
             fixture.unlink()
-            (source / "static/audio/index.json").write_text('{"packs": ["test.bin"]}', encoding="utf-8")
-            (source / "static/word-examples.json").write_text('{"words": {}}', encoding="utf-8")
+            (source / "release-data/audio/index.json").write_text('{"packs": ["test.bin"]}', encoding="utf-8")
+            (source / "release-data/word-examples.json").write_text('{"words": {}}', encoding="utf-8")
             result = build(source, "production")
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Empty or incomplete reader data: audio/index.json", result.stderr)

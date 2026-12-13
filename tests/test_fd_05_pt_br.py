@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from test_fd_03_collection import ROOT, LESSON, SCENE, build, stage, word_keys
+from test_fd_03_collection import ROOT, LESSON, SCENE, build, stage, stage_release_assets, word_keys
 from test_site import Page
 
 PILOT = Path("fixtures/fd-03")
@@ -198,14 +198,9 @@ class PortugueseStudyBuild(unittest.TestCase):
             self.assertIn("'bank' / 'bench'", result.stderr)
             self.assertIn("Ik zit op de bank in het park.", result.stderr)
 
-            shutil.copytree(ROOT / "content", root / "content")
-            shutil.copytree(ROOT / "content-pt-br", root / "content-pt-br")
-            assets = [path.relative_to(ROOT) for path in (ROOT / "static").glob("*.mjs")]
-            assets += [Path("static") / name for name in ("site.css", "audio/index.json", "audio/examples/index.json")]
-            for path in [*assets, GLOSSES]:
-                target = root / path
-                target.parent.mkdir(exist_ok=True, parents=True)
-                shutil.copyfile(ROOT / path, target)
+            stage_release_assets(root)
+            shutil.copytree(ROOT / PILOT / "content-pt-br", root / PILOT / "content-pt-br", dirs_exist_ok=True)
+            write(root / "release-data/word-examples.json", catalog)
             result = build(root, "production")
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('Missing pt-BR catalog meaning for "bank" / "bench"', result.stderr)

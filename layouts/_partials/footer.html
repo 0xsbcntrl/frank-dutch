@@ -2,11 +2,7 @@
 <footer class="site-footer">
   <div>
     {{ partial "brand.html" . }}
-    {{ if eq site.Params.study_language "nl" }}
-      <a href="{{ (site.GetPage "/lessons/pronunciation/sounds").RelPermalink }}">{{ T "frank-dutch-start" }}</a>
-    {{ else }}
-      <a href="{{ (site.GetPage "/lessons/hangul/alphabet").RelPermalink }}">{{ T "frank-start-hangul" }}</a>
-    {{ end }}
+    <a href="{{ (site.GetPage "/lessons/pronunciation/sounds").RelPermalink }}">{{ T "frank-dutch-start" }}</a>
   </div>
 </footer>
 {{ end }}

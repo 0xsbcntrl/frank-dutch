@@ -2,6 +2,10 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8416/frank-dutch/');
+const candidate = process.argv.includes('--candidate');
+const canonicalArg = process.argv.find(arg => arg.startsWith('--canonical-base='));
+const canonical = new URL(canonicalArg ? canonicalArg.split('=')[1] : base.href);
+assert.equal(base.pathname, canonical.pathname, 'Serve the unmodified artifact at its built prefix');
 const source = 'https://en.wikisource.org/wiki/English_Fairy_Tales/The_Story_of_the_Three_Little_Pigs';
 const embed = 'https://archive.org/embed/englishfairytal00jacogoog';
 const telemetry = /GTM-W7CS7PFM|googletagmanager\.com|google-analytics\.com/i;
@@ -30,9 +34,9 @@ async function run() {
 
     const internal = href => {
       const url = new URL(href, base);
-      assert.equal(url.origin, base.origin, href);
+      assert.ok([base.origin, canonical.origin].includes(url.origin), href);
       assert.ok(url.pathname.startsWith(base.pathname), `Escapes project prefix: ${href}`);
-      return url;
+      return new URL(url.pathname + url.search, base);
     };
     const get = async href => {
       const response = await page.request.get(internal(href).href, { maxRedirects: 0 });
@@ -45,20 +49,23 @@ async function run() {
         .getElementsByTagName('loc'), loc => loc.textContent), xml);
     };
     const absolute = path => new URL(path, base).href;
-    assert.deepEqual((await locations('sitemap.xml')).sort(), [absolute('en/sitemap.xml'), absolute('pt-br/sitemap.xml')]);
+    const published = path => new URL(path, canonical).href;
+    assert.deepEqual((await locations('sitemap.xml')).sort(), [published('en/sitemap.xml'), published('pt-br/sitemap.xml')]);
     const assets = new Set();
     for (const [locale, mount, sitemap] of [['en', '', 'en'], ['pt-BR', 'pt-br/', 'pt-br']]) {
       const urls = await locations(`${sitemap}/sitemap.xml`);
       for (const path of ['', 'lessons/', 'lessons/pronunciation/sounds/', 'stories/', 'stories/drie-biggetjes/', 'vocabulary/']) {
-        assert.ok(urls.includes(absolute(mount + path)), `Missing from sitemap: ${mount + path}`);
+        assert.ok(urls.includes(published(mount + path)), `Missing from sitemap: ${mount + path}`);
       }
       for (const href of urls) {
         const url = internal(href);
         assert.equal(url.pathname.startsWith(base.pathname + 'pt-br/'), locale === 'pt-BR');
-        assert.equal((await page.goto(href)).status(), 200, href);
+        assert.equal((await page.goto(url.href)).status(), 200, href);
         assert.equal((await page.locator('html').getAttribute('lang')).toLowerCase(), locale.toLowerCase());
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), href);
-        assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /\bnoindex\b/);
+        const robots = await page.locator('meta[name=robots]').evaluateAll(nodes => nodes.map(node => node.content).join(' '));
+        if (candidate) assert.doesNotMatch(robots, /\bnoindex\b/);
+        else assert.match(robots, /\bnoindex\b/);
         assert.doesNotMatch(await page.content(), telemetry);
         const linked = await page.locator('a[href], link[href], script[src], img[src], audio[src], source[src], #frank-vocabulary')
           .evaluateAll(nodes => nodes.flatMap(node => ['href', 'src', 'data-audio-index', 'data-phrase-audio-index', 'data-examples', 'data-glosses']
@@ -66,8 +73,8 @@ async function run() {
         for (const href of linked) {
           const { hostname, origin } = new URL(href);
           assert.notEqual(hostname, 'korean.akitaonrails.com');
-          if (hostname === '0xsbcntrl.github.io') assert.equal(origin, base.origin, href);
-          if (origin === base.origin) {
+          if (hostname === '0xsbcntrl.github.io') assert.equal(origin, canonical.origin, href);
+          if (origin === base.origin || origin === canonical.origin) {
             const url = internal(href);
             url.hash = '';
             assets.add(url.href);
@@ -77,7 +84,7 @@ async function run() {
       const slug = 'stories/drie-biggetjes/';
       await page.goto(absolute(mount + slug));
       for (const [lang, part] of [['en', ''], ['pt-BR', 'pt-br/']]) {
-        assert.equal(await page.locator(`link[rel=alternate][hreflang="${lang}"]`).getAttribute('href'), absolute(part + slug));
+        assert.equal(await page.locator(`link[rel=alternate][hreflang="${lang}"]`).getAttribute('href'), published(part + slug));
       }
       const link = page.locator('#behind-the-story a[aria-haspopup=dialog]');
       const dialog = page.locator('#reference-dialog');
@@ -110,8 +117,17 @@ async function run() {
       console.log('Live BookReader: a scanned page decoded inside the sandbox.');
     }
     for (const url of assets) await get(url);
-    await page.goto(absolute('en/'));
-    await page.waitForURL(base.href);
+    if (canonical.origin === base.origin) {
+      await page.goto(absolute('en/'));
+      await page.waitForURL(base.href);
+    }
+    if (candidate) {
+      assert.match(await (await get('robots.txt')).text(), /User-agent: \*/);
+      for (const [file, text] of [['404.html', /Page not found/], ['pt-br/404.html', /Página não encontrada/],
+        ['fonts/OFL-figtree.txt', /SIL OPEN FONT LICENSE/], ['fonts/OFL-instrumentserif.txt', /SIL OPEN FONT LICENSE/]]) {
+        assert.match(await (await get(file)).text(), text);
+      }
+    }
     const missing = await page.request.get(absolute('does-not-exist/'));
     assert.equal(missing.status(), 404);
     assert.match(await missing.text(), /Page not found/);

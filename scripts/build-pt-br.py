@@ -234,6 +234,9 @@ def main():
     parser.add_argument("--translations", type=Path, default=Path("data/pt-br-translations.json"))
     parser.add_argument("--references", type=Path, default=Path("data/references.yaml"))
     parser.add_argument("--catalog", type=Path, default=Path("static/word-examples.json"))
+    parser.add_argument("--published-only", action="store_true", help="skip drafts and collection-only sources")
+    parser.add_argument("--glosses-output", type=Path, default=Path("static/pt-br-glosses.json"))
+    parser.add_argument("--copy-output", type=Path, default=Path("data/pt-br-copy.json"))
     args = parser.parse_args()
     try:
         localizer = Portuguese({} if args.collect else load_json(args.translations))
@@ -242,7 +245,12 @@ def main():
         pages = {}
         for path in sorted(args.source.rglob("*.md")):
             try:
-                pages[path.relative_to(args.source)] = localizer.page(path.read_text(encoding="utf-8"))
+                text = path.read_text(encoding="utf-8")
+                if args.published_only:
+                    header = yaml.safe_load(text.split("---\n", 2)[1]) or {} if text.startswith("---\n") else {}
+                    if header.get("draft") or header.get("collection_only"):
+                        continue
+                pages[path.relative_to(args.source)] = localizer.page(text)
             except (ValueError, yaml.YAMLError) as error:
                 raise ValueError(f"{path}: {error}") from error
         copy = localizer.references(yaml.safe_load(args.references.read_text(encoding="utf-8")) or {})
@@ -254,7 +262,7 @@ def main():
         if localizer.missing:
             raise ValueError(f"Missing {len(localizer.missing)} translations: {sorted(localizer.missing)}")
         generate_pages(args.source, args.output, pages)
-        for path, value in [(Path("static/pt-br-glosses.json"), localizer.glosses), (Path("data/pt-br-copy.json"), copy)]:
+        for path, value in [(args.glosses_output, localizer.glosses), (args.copy_output, copy)]:
             path.write_text(dump_json(value), encoding="utf-8")
     except (OSError, ValueError, yaml.YAMLError) as error:
         parser.exit(1, f"{error}\n")

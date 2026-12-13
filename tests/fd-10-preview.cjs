@@ -6,6 +6,7 @@ const { chromium, devices } = require(process.env.PLAYWRIGHT || 'playwright');
 
 const output = resolve(process.argv[2]);
 const prefix = '/frank-dutch/';
+const candidate = process.argv.includes('--candidate');
 const pronunciation = 'lessons/pronunciation/';
 const sounds = pronunciation + 'sounds/';
 const words = 'lessons/everyday/first-words/';
@@ -44,7 +45,8 @@ async function run() {
       await page.goto(home);
       assert.equal(await page.title(), 'Frank Dutch');
       assert.match(await page.locator('meta[name=description]').getAttribute('content'), local ? /holandês/ : /Dutch/);
-      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),
+        candidate ? 'index, follow' : 'noindex, nofollow');
       assert.equal(await page.locator('link[rel=icon]').getAttribute('href'), prefix + 'dutch-mark.svg');
       assert.equal((await page.request.get(url + 'dutch-mark.svg')).status(), 200);
       const hero = page.locator('.hero-picture img');

@@ -1,0 +1,201 @@
+{
+  "words": {
+    "biggetje": [
+      [
+        "Het biggetje ziet de wolf.",
+        "The little pig sees the wolf.",
+        "biggetje",
+        "site",
+        "O porquinho vê o lobo."
+      ],
+      [
+        "Drie biggetjes bouwen drie huizen.",
+        "Three little pigs build three houses.",
+        "biggetjes",
+        "site",
+        "Três porquinhos constroem três casas."
+      ]
+    ],
+    "huis": [
+      [
+        "Dit is een huis.",
+        "This is a house.",
+        "huis",
+        "site",
+        "Isto é uma casa."
+      ],
+      [
+        "Ik zie drie huizen.",
+        "I see three houses.",
+        "huizen",
+        "site",
+        "Vejo três casas."
+      ]
+    ],
+    "omblazen": [
+      [
+        "De wolf blaast twee huizen om.",
+        "The wolf blows down two houses.",
+        "blaast",
+        "site",
+        "O lobo derruba duas casas com um sopro."
+      ],
+      [
+        "De wind blaast de boom om.",
+        "The wind blows down the tree.",
+        "blaast",
+        "site",
+        "O vento derruba a árvore."
+      ]
+    ],
+    "wolf": [
+      [
+        "De wolf staat voor de deur.",
+        "The wolf is standing in front of the door.",
+        "wolf",
+        "site",
+        "O lobo está na frente da porta."
+      ],
+      [
+        "Het biggetje ziet de wolf.",
+        "The little pig sees the wolf.",
+        "wolf",
+        "site",
+        "O porquinho vê o lobo."
+      ]
+    ],
+    "één": [
+      [
+        "Ik wil één koffie.",
+        "I want one coffee.",
+        "één",
+        "site",
+        "Quero um café."
+      ],
+      [
+        "Eén huis blijft staan.",
+        "One house is still standing.",
+        "Eén",
+        "site",
+        "Uma casa continua de pé."
+      ]
+    ]
+  },
+  "senses": {
+    "biggetje": [
+      {
+        "match": [
+          "little pig"
+        ],
+        "examples": [
+          [
+            "Het biggetje ziet de wolf.",
+            "The little pig sees the wolf.",
+            "biggetje",
+            "site",
+            "O porquinho vê o lobo."
+          ],
+          [
+            "Drie biggetjes bouwen drie huizen.",
+            "Three little pigs build three houses.",
+            "biggetjes",
+            "site",
+            "Três porquinhos constroem três casas."
+          ]
+        ]
+      }
+    ],
+    "huis": [
+      {
+        "match": [
+          "house"
+        ],
+        "examples": [
+          [
+            "Dit is een huis.",
+            "This is a house.",
+            "huis",
+            "site",
+            "Isto é uma casa."
+          ],
+          [
+            "Ik zie drie huizen.",
+            "I see three houses.",
+            "huizen",
+            "site",
+            "Vejo três casas."
+          ]
+        ]
+      }
+    ],
+    "omblazen": [
+      {
+        "match": [
+          "blow down"
+        ],
+        "examples": [
+          [
+            "De wolf blaast twee huizen om.",
+            "The wolf blows down two houses.",
+            "blaast",
+            "site",
+            "O lobo derruba duas casas com um sopro."
+          ],
+          [
+            "De wind blaast de boom om.",
+            "The wind blows down the tree.",
+            "blaast",
+            "site",
+            "O vento derruba a árvore."
+          ]
+        ]
+      }
+    ],
+    "wolf": [
+      {
+        "match": [
+          "wolf"
+        ],
+        "examples": [
+          [
+            "De wolf staat voor de deur.",
+            "The wolf is standing in front of the door.",
+            "wolf",
+            "site",
+            "O lobo está na frente da porta."
+          ],
+          [
+            "Het biggetje ziet de wolf.",
+            "The little pig sees the wolf.",
+            "wolf",
+            "site",
+            "O porquinho vê o lobo."
+          ]
+        ]
+      }
+    ],
+    "één": [
+      {
+        "match": [
+          "one"
+        ],
+        "examples": [
+          [
+            "Ik wil één koffie.",
+            "I want one coffee.",
+            "één",
+            "site",
+            "Quero um café."
+          ],
+          [
+            "Eén huis blijft staan.",
+            "One house is still standing.",
+            "Eén",
+            "site",
+            "Uma casa continua de pé."
+          ]
+        ]
+      }
+    ]
+  }
+}
