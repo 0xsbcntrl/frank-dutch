@@ -6,6 +6,22 @@
   embed_publisher: Internet Archive
   embed_note: If the scan does not load, you can still read the transcribed chapter at the original-source link below.
 
+"https://visit.antwerpen.be/en/grote-markt":
+  title: The Brabo fountain on the Grote Markt
+  publisher: Visit Antwerpen
+  note: The fountain by Jef Lambeaux shows the moment Brabo throws the giant’s hand into the Scheldt.
+  embed: "https://en.wikipedia.org/wiki/Brabo_Fountain"
+  embed_publisher: Wikipedia
+  embed_note: If the preview does not load, open the Visit Antwerpen source below.
+
+"https://www.friesmuseum.nl/collectie/objecten-verhalen/de-frouwe-van-starum":
+  title: De frouwe van Starum
+  publisher: Fries Museum
+  note: The museum connects its painting to a Frisian folktale collected by storyteller Mindert Wijnstra.
+  embed: "https://nl.wikisource.org/wiki/Echt_verhaal_van_het_Vrouwtje_van_Stavoren"
+  embed_publisher: Wikisource
+  embed_note: The preview is an older ballad in Dutch, transcribed by Wikisource. If the preview does not load, open the Fries Museum source below.
+
 "https://folkency.nfm.go.kr/en/topic/detail/6016":
   title: The tiger and the dried persimmon
   publisher: National Folk Museum of Korea

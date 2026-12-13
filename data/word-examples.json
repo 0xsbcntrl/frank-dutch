@@ -21,6 +21,30 @@
       ["Ik kom om 8 uur, d.w.z. over één uur.", "I'll be there at 8, that is, in one hour.", "d.w.z.", "Chego às oito, ou seja, daqui a uma hora."]
     ]
   },
+  "geld": {
+    "money": [
+      ["Ik heb geen geld.", "I don’t have any money.", "geld", "Não tenho dinheiro."],
+      ["Heb je geld bij je?", "Do you have any money on you?", "geld", "Você está com dinheiro?"]
+    ]
+  },
+  "reus": {
+    "giant": [
+      ["Daar staat een reus.", "There’s a giant.", "reus", "Tem um gigante ali."],
+      ["De reus loopt weg.", "The giant walks away.", "reus", "O gigante vai embora."]
+    ]
+  },
+  "graan": {
+    "grain": [
+      ["Het schip zit vol graan.", "The ship is full of grain.", "graan", "O navio está cheio de grãos."],
+      ["Van graan maak je meel.", "You make flour from grain.", "graan", "É dos grãos que se faz a farinha."]
+    ]
+  },
+  "schip": {
+    "ship": [
+      ["Het schip vertrekt uit de haven.", "The ship leaves the harbor.", "schip", "O navio sai do porto."],
+      ["We zien een schip op zee.", "We see a ship at sea.", "schip", "A gente vê um navio no mar."]
+    ]
+  },
   "het": {
     "the, informal": [
       ["Ik zie ’t huis.", "I see the house.", "’t", "Vejo a casa."],

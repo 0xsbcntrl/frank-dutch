@@ -28,12 +28,15 @@ ignoreFiles = ['(^|/)scene-fixture\.md$']
   [[module.mounts]]
     source = 'fixtures/fd-03/static'
     target = 'static'
-    files = ['art/drie-biggetjes-*.svg', 'art/dutch-reader.svg', 'dutch-mark.svg']
+    files = ['art/drie-biggetjes-*.svg', 'art/brabo-en-antigoon-*.svg', 'art/vrouwtje-van-stavoren-*.svg', 'art/dutch-reader.svg', 'dutch-mark.svg']
   [[module.mounts]]
     source = 'fixtures/fd-08/audio/passages'
     target = 'static/audio/passages'
   [[module.mounts]]
-    source = 'fixtures/fd-14/audio'
+    source = 'fixtures/fd-15/audio/passages'
+    target = 'static/audio/passages'
+  [[module.mounts]]
+    source = 'fixtures/fd-15/audio'
     target = 'static/audio'
     files = ['*.bin', 'examples/*.bin']
   [[module.mounts]]
@@ -41,6 +44,6 @@ ignoreFiles = ['(^|/)scene-fixture\.md$']
     target = 'assets/frank-study'
     files = ['*.mjs', 'site.css', 'word-examples.json', 'pt-br-glosses.json']
   [[module.mounts]]
-    source = 'fixtures/fd-14/audio'
+    source = 'fixtures/fd-15/audio'
     target = 'assets/frank-study/audio'
     files = ['index.json', 'examples/index.json']

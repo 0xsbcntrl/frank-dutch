@@ -48,24 +48,16 @@ def plan_passages(site):
     if not stories:
         raise ValueError(f"No Dutch story passages found in {site}")
     plan = {}
-    revisions = set()
     for route, locales in stories.items():
         if set(locales) != {"en", "pt-br"} or locales["en"] != locales["pt-br"]:
             raise ValueError(f"Passage scripts or order differ between EN and pt-BR: {route}")
         for revision, filename, script in locales["en"]:
-            revisions.add(revision)
-            if plan.setdefault(filename, script) != script:
+            if plan.setdefault(filename, (revision, script)) != (revision, script):
                 raise ValueError(f"Passage fingerprint collision: {filename}")
-    if len(revisions) != 1:
-        raise ValueError(f"Expected a single passage voice revision, got {sorted(revisions)}")
-    return revisions.pop(), plan
+    return plan
 
 
-def read_recordings(manifest_path, revision, scripts):
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    archived_revision = "elevenlabs-fd02-lines-v1" if manifest_path.resolve() == FD02 else manifest["revision"]
-    if archived_revision != revision:
-        raise ValueError(f"Recordings are for {archived_revision}, not {revision}")
+def read_recordings(manifest_path, manifest, scripts):
     if (manifest["language"], manifest["lead_ms"], manifest["tail_ms"]) != ("nl", 75, 270):
         raise ValueError("Expected Dutch study recordings with the study lead and tail")
     wanted = {line for script in scripts for line in script.split("\n")}
@@ -108,15 +100,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path, required=True, help="clean bilingual Hugo collection build")
     parser.add_argument("--output", type=Path, required=True, help="new or empty audio/passages directory (or existing with --check)")
-    parser.add_argument("--recordings", type=Path, default=FD02, help="manifest for a different approved voice revision")
+    parser.add_argument("--recordings", type=Path, action="append",
+                        help="recording manifest per revision; include FD-02 explicitly when supplying multiple archives")
+    parser.add_argument("--revision", help="build or check only this revision's passages")
     parser.add_argument("--check", action="store_true", help="validate existing passages instead of rebuilding")
     args = parser.parse_args()
     try:
         from imageio_ffmpeg import get_ffmpeg_exe
         ffmpeg = get_ffmpeg_exe()
-        revision, plan = plan_passages(args.site)
-        clips = read_recordings(args.recordings, revision, plan.values())
-        passages = {name: b"".join(clips[line] for line in script.split("\n")) for name, script in plan.items()}
+        by_revision = defaultdict(dict)
+        for name, (revision, script) in plan_passages(args.site).items():
+            by_revision[revision][name] = script
+        if args.revision:
+            if args.revision not in by_revision:
+                raise ValueError(f"No Dutch passages for {args.revision}")
+            by_revision = {args.revision: by_revision[args.revision]}
+        manifests = {}
+        for path in args.recordings or [FD02]:
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            revision = "elevenlabs-fd02-lines-v1" if path.resolve() == FD02 else manifest["revision"]
+            if revision in manifests:
+                raise ValueError(f"Duplicate recordings for {revision}")
+            manifests[revision] = (path, manifest)
+        passages = {}
+        for revision, scripts in by_revision.items():
+            if revision not in manifests:
+                raise ValueError(f"Recordings are for {', '.join(manifests)}, not {revision}")
+            path, manifest = manifests[revision]
+            clips = read_recordings(path, manifest, scripts.values())
+            for name, script in scripts.items():
+                passages[name] = b"".join(clips[line] for line in script.split("\n"))
         if args.check:
             check_output(args.output, passages, ffmpeg)
         else:
@@ -130,7 +143,7 @@ def main():
                     (staging / name).write_bytes(audio)
                 check_output(staging, passages, ffmpeg)
                 staging.rename(args.output)
-        print(f"Validated {len(passages)} Dutch passages ({revision}).")
+        print(f"Validated {len(passages)} Dutch passages ({', '.join(sorted(by_revision))}).")
     except (ImportError, OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
 

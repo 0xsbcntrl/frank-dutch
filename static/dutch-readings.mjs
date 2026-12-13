@@ -12,6 +12,14 @@ export const dutchReadings = {
     "hint": "DAAR is de WOLF.",
     "written": "Daar is de wolf."
   },
+  "Daar staat een reus.": {
+    "hint": "DAAR staat een REUS.",
+    "written": "Daar staat een reus."
+  },
+  "Dan komt Brabo.": {
+    "hint": "Dan komt BRA-bo.",
+    "written": "Dan komt Brabo."
+  },
   "De bank is dicht.": {
     "hint": "De BANK is DICHT.",
     "written": "De bank is dicht."
@@ -23,6 +31,14 @@ export const dutchReadings = {
   "De koffie is klaar.": {
     "hint": "De KOF-fie is KLAAR.",
     "written": "De koffie is klaar."
+  },
+  "De reus Antigoon staat bij de rivier.": {
+    "hint": "De REUS An-ti-GOON staat bij de ri-VIER.",
+    "written": "De reus Antigoon staat bij de rivier."
+  },
+  "De reus loopt weg.": {
+    "hint": "De REUS loopt WEG.",
+    "written": "De reus loopt weg."
   },
   "De sleutel ligt op tafel.": {
     "hint": "De SLEU-tel ligt op TA-fel.",
@@ -112,6 +128,18 @@ export const dutchReadings = {
     "hint": "ÉÉN, TWEE, DRIE, VIER, VIJF.",
     "written": "Eén, twee, drie, vier, vijf."
   },
+  "Geld": {
+    "cue": {
+      "en": "Listen for the rough opening g and the t sound at the end.",
+      "pt-br": "Ouça o g áspero no começo e o som de t no fim."
+    },
+    "hint": "GELD",
+    "synthesis": {
+      "reason": "Capitalization in the dialogue does not change pronunciation.",
+      "text": "geld"
+    },
+    "written": "Geld"
+  },
   "Goed, dank je.": {
     "hint": "GOED, DANK je.",
     "written": "Goed, dank je."
@@ -128,13 +156,41 @@ export const dutchReadings = {
     "hint": "Goe-de-MOR-gen!",
     "written": "Goedemorgen!"
   },
+  "Graan": {
+    "cue": {
+      "en": "Start with the rough g and hold the aa.",
+      "pt-br": "Comece com o g áspero e sustente o aa."
+    },
+    "hint": "GRAAN",
+    "synthesis": {
+      "reason": "Capitalization at the start of the question does not change pronunciation.",
+      "text": "graan"
+    },
+    "written": "Graan"
+  },
+  "Heb je geld bij je?": {
+    "hint": "Heb je GELD bij je?",
+    "written": "Heb je geld bij je?"
+  },
   "Het biggetje ziet de wolf.": {
     "hint": "Het BIG-ge-tje ziet de WOLF.",
     "written": "Het biggetje ziet de wolf."
   },
+  "Het graan verdwijnt in het water.": {
+    "hint": "Het GRAAN ver-DWIJNT in het WA-ter.",
+    "written": "Het graan verdwijnt in het water."
+  },
   "Het kopje is leeg.": {
     "hint": "Het KOP-je is LEEG.",
     "written": "Het kopje is leeg."
+  },
+  "Het schip vertrekt uit de haven.": {
+    "hint": "Het SCHIP ver-TREKT uit de HA-ven.",
+    "written": "Het schip vertrekt uit de haven."
+  },
+  "Het schip zit vol graan.": {
+    "hint": "Het SCHIP zit vol GRAAN.",
+    "written": "Het schip zit vol graan."
   },
   "Hij staat vroeg op.": {
     "hint": "Hij staat VROEG OP.",
@@ -159,6 +215,10 @@ export const dutchReadings = {
   "Hond. Honden.": {
     "hint": "HOND. HON-den.",
     "written": "Hond. Honden."
+  },
+  "Ik heb geen geld.": {
+    "hint": "Ik heb geen GELD.",
+    "written": "Ik heb geen geld."
   },
   "Ik kijk in de tv-gids.": {
     "hint": "Ik kijk in de tv-GIDS.",
@@ -208,6 +268,10 @@ export const dutchReadings = {
     "hint": "Ik zit op de BANK.",
     "written": "Ik zit op de bank."
   },
+  "In Stavoren woont een rijke vrouw.": {
+    "hint": "In Sta-VO-ren woont een RIJ-ke VROUW.",
+    "written": "In Stavoren woont een rijke vrouw."
+  },
   "Kijk, een huis van steen!": {
     "hint": "KIJK, een huis van STEEN!",
     "written": "Kijk, een huis van steen!"
@@ -216,6 +280,10 @@ export const dutchReadings = {
     "hint": "KRAB. KRAB-ben.",
     "written": "Krab. Krabben."
   },
+  "Later raakt de vrouw al haar geld kwijt en sterft ze arm.": {
+    "hint": "LA-ter raakt de VROUW al haar GELD KWIJT en sterft ze ARM.",
+    "written": "Later raakt de vrouw al haar geld kwijt en sterft ze arm."
+  },
   "Mag ik een kopje thee?": {
     "cue": {
       "en": "Listen for the quick, unstressed article een.",
@@ -223,6 +291,14 @@ export const dutchReadings = {
     },
     "hint": "Mag ik een KOP-je THEE?",
     "written": "Mag ik een kopje thee?"
+  },
+  "Na een lange reis komt het schip terug met graan.": {
+    "hint": "Na een LANG-e REIS komt het SCHIP te-RUG met GRAAN.",
+    "written": "Na een lange reis komt het schip terug met graan."
+  },
+  "Nu kan iedereen naar de stad.": {
+    "hint": "NU kan IE-de-reen naar de STAD.",
+    "written": "Nu kan iedereen naar de stad."
   },
   "Pardon, van welk spoor vertrekt de trein naar Utrecht Centraal?": {
     "cue": {
@@ -272,6 +348,10 @@ export const dutchReadings = {
     "hint": "U-trecht",
     "written": "Utrecht"
   },
+  "Van graan maak je meel.": {
+    "hint": "Van GRAAN maak je MEEL.",
+    "written": "Van graan maak je meel."
+  },
   "Vis. Vies.": {
     "hint": "VIS. VIES.",
     "written": "Vis. Vies."
@@ -292,9 +372,17 @@ export const dutchReadings = {
     "hint": "We gaan MOR-gen, d.w.z. op VRIJ-dag.",
     "written": "We gaan morgen, d.w.z. op vrijdag."
   },
+  "We zien een schip op zee.": {
+    "hint": "We zien een SCHIP op ZEE.",
+    "written": "We zien een schip op zee."
+  },
   "Ze liggen op tafel.": {
     "hint": "Ze LIG-gen op TA-fel.",
     "written": "Ze liggen op tafel."
+  },
+  "Ze zegt tegen een schipper: “Breng me het kostbaarste dat je kunt vinden.”": {
+    "hint": "Ze zegt tegen een SCHIP-per: “BRENG me het KOST-baar-ste dat je kunt VIN-den.”",
+    "written": "Ze zegt tegen een schipper: “Breng me het kostbaarste dat je kunt vinden.”"
   },
   "Zes, zeven, acht, negen, tien.": {
     "hint": "ZES, ZE-ven, ACHT, NE-gen, TIEN.",
@@ -371,6 +459,22 @@ export const dutchReadings = {
     },
     "hint": "een HUIS",
     "written": "een huis"
+  },
+  "geld": {
+    "cue": {
+      "en": "Listen for the rough opening g and the t sound at the end.",
+      "pt-br": "Ouça o g áspero no começo e o som de t no fim."
+    },
+    "hint": "GELD",
+    "written": "geld"
+  },
+  "graan": {
+    "cue": {
+      "en": "Start with the rough g and hold the aa.",
+      "pt-br": "Comece com o g áspero e sustente o aa."
+    },
+    "hint": "GRAAN",
+    "written": "graan"
   },
   "het": {
     "cue": {
@@ -479,6 +583,22 @@ export const dutchReadings = {
   "opstaan": {
     "hint": "OP-staan",
     "written": "opstaan"
+  },
+  "reus": {
+    "cue": {
+      "en": "Hold eu with rounded lips; keep one vowel sound.",
+      "pt-br": "Mantenha os lábios arredondados no eu, sem separar o som em duas vogais."
+    },
+    "hint": "REUS",
+    "written": "reus"
+  },
+  "schip": {
+    "cue": {
+      "en": "Start with s and follow it with the rough ch; keep i short.",
+      "pt-br": "Comece com s, passe para o ch áspero e faça um i breve."
+    },
+    "hint": "SCHIP",
+    "written": "schip"
   },
   "sleutel": {
     "cue": {
@@ -636,8 +756,28 @@ export const dutchReadings = {
     "hint": "’t",
     "written": "’t"
   },
+  "“Geld, alstublieft,” zegt de reus.": {
+    "hint": "“GELD, als-tu-BLIEFT,” zegt de REUS.",
+    "written": "“Geld, alstublieft,” zegt de reus."
+  },
+  "“Graan? Gooi het maar in zee,” zegt de vrouw.": {
+    "hint": "“GRAAN? GOOI het maar in ZEE,” zegt de VROUW.",
+    "written": "“Graan? Gooi het maar in zee,” zegt de vrouw."
+  },
+  "“Het hele schip zit vol graan,” zegt de schipper.": {
+    "hint": "“Het HE-le SCHIP zit vol GRAAN,” zegt de SCHIP-per.",
+    "written": "“Het hele schip zit vol graan,” zegt de schipper."
+  },
+  "“Ik heb geen geld,” zegt een man.": {
+    "hint": "“Ik heb geen GELD,” zegt een MAN.",
+    "written": "“Ik heb geen geld,” zegt een man."
+  },
   "“Ik zie een huis,” zegt het biggetje.": {
     "hint": "“Ik zie een HUIS,” zegt het BIG-ge-tje.",
     "written": "“Ik zie een huis,” zegt het biggetje."
+  },
+  "“Nee,” zegt Brabo. Hij jaagt de reus weg.": {
+    "hint": "“NEE,” zegt BRA-bo. Hij jaagt de REUS WEG.",
+    "written": "“Nee,” zegt Brabo. Hij jaagt de reus weg."
   }
 };

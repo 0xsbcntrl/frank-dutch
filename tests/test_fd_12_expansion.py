@@ -14,7 +14,10 @@ from test_site import Page
 
 FD12_AUDIO = ROOT / "fixtures/fd-12/audio"
 FD13_AUDIO = ROOT / "fixtures/fd-13/audio"
-BUNDLE = ROOT / "fixtures/fd-14/audio"
+FD14_AUDIO = ROOT / "fixtures/fd-14/audio"
+FD15 = ROOT / "fixtures/fd-15"
+BUNDLE = FD15 / "audio"
+STORY_EXPANSION = ("brabo-en-antigoon", "vrouwtje-van-stavoren")
 EVERYDAY_EXPANSION = ("pronunciation/sounds-in-words", "everyday/greetings", "everyday/numbers-and-orders")
 PLACES_EXPANSION = ("places/_index", "places/home", "places/neighborhood")
 TRAVEL_EXPANSION = ("travel/_index", "travel/train-platform")
@@ -53,8 +56,10 @@ class DutchExpansion(unittest.TestCase):
                              "--source", str(ROOT / "fixtures/fd-03/content"), "--output", str(localized),
                              "--translations", str(ROOT / "data/pt-br-translations.json"),
                              "--references", str(ROOT / "data/references.yaml"), "--catalog", str(catalog), cwd=work)
-            for lesson in EVERYDAY_EXPANSION + PLACES_EXPANSION + TRAVEL_EXPANSION:
-                path = Path("pt-br/lessons") / f"{lesson}.md"
+            pages = [f"lessons/{name}" for name in EVERYDAY_EXPANSION + PLACES_EXPANSION + TRAVEL_EXPANSION]
+            pages += [f"stories/{name}" for name in STORY_EXPANSION]
+            for page in pages:
+                path = Path("pt-br") / f"{page}.md"
                 self.assertEqual((work / path).read_bytes(),
                                  (ROOT / "fixtures/fd-03/content-pt-br" / path.relative_to("pt-br")).read_bytes(), path)
             for path in ("static/pt-br-glosses.json", "data/pt-br-copy.json"):
@@ -64,13 +69,23 @@ class DutchExpansion(unittest.TestCase):
             pilot = audio["load"](PILOT_AUDIO / "manifest.json")["clips"]
             fd12 = audio["load"](FD12_AUDIO / "manifest.json")["clips"]
             fd13 = audio["load"](FD13_AUDIO / "manifest.json")["clips"]
+            fd14 = audio["load"](FD14_AUDIO / "manifest.json")["clips"]
             expanded = audio["load"](BUNDLE / "manifest.json")["clips"]
             self.assertEqual({key: fd12[key] for key in pilot}, pilot)
             self.assertEqual({key: fd13[key] for key in fd12}, fd12)
-            self.assertEqual({key: expanded[key] for key in fd13}, fd13)
+            self.assertEqual({key: fd14[key] for key in fd13}, fd13)
+            self.assertEqual({key: expanded[key] for key in fd14}, fd14)
             if ffmpeg_path():
                 print(self.run_checked(sys.executable, "scripts/generate-audio.py", "--site", str(work / "out"),
                                        "--check", "--output", str(BUNDLE)))
+                combined = work / "passages"
+                archives = ("--recordings", str(ROOT / "docs/adr/fd-02-elevenlabs/manifest.json"),
+                            "--recordings", str(FD15 / "lines/manifest.json"))
+                print(self.run_checked(sys.executable, "scripts/build-passages.py", "--site", str(work / "out"),
+                                       "--output", str(combined), *archives))
+                published = {p.name: p.read_bytes() for bundle in (PILOT_AUDIO, BUNDLE)
+                             for p in (bundle / "passages").glob("*.mp3")}
+                self.assertEqual({p.name: p.read_bytes() for p in combined.glob("*.mp3")}, published)
 
     def test_expansion_is_opt_in_and_present_in_both_browse_lists(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -99,6 +114,28 @@ class DutchExpansion(unittest.TestCase):
                             page = Page(lessons / lesson / "index.html")
                             self.assertFalse(page.select("figure", attr="class", value="lesson-banner"))
 
+    def test_story_groups_are_nonempty_ordered_and_localized(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for drafts in (False, True):
+                preview = Path(tmp) / str(drafts)
+                self.run_checked("hugo", "--environment", "pilot", "--panicOnWarning", "--destination", str(preview),
+                                 *(["--buildDrafts"] if drafts else []))
+                for locale in ("", "pt-br/"):
+                    root = preview / locale
+                    index = Page(root / "stories/index.html")
+                    groups = index.select("section", attr="class", value="story-group")
+                    self.assertEqual([g["id"] for g in groups], ["first-stories", "growing-readers"] if drafts else ["first-stories"])
+                    stories = ("drie-biggetjes", *STORY_EXPANSION) if drafts else ("drie-biggetjes",)
+                    self.assertEqual([a["href"] for a in index.select("a", attr="class", value="story-card")],
+                                     [f"/frank-dutch/{locale}stories/{slug}/" for slug in stories])
+                    for slug in STORY_EXPANSION:
+                        self.assertEqual((root / "stories" / slug / "index.html").exists(), drafts)
+                    for slug in stories:
+                        page = Page(root / "stories" / slug / "index.html")
+                        players = page.select("audio")
+                        self.assertEqual(len(players), 2)
+                        self.assertTrue(all((preview / p["src"].removeprefix("/frank-dutch/")).is_file() for p in players))
+
     @unittest.skipUnless(os.environ.get("PLAYWRIGHT"), "Set PLAYWRIGHT to run the expansion journey")
     def test_learn_and_recall_with_audio_in_both_languages(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -109,7 +146,7 @@ class DutchExpansion(unittest.TestCase):
                 thread = Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 try:
-                    for suite in ("fd-12", "fd-13", "fd-14"):
+                    for suite in ("fd-12", "fd-13", "fd-14", "fd-15"):
                         with self.subTest(suite=suite):
                             print(self.run_checked("node", str(ROOT / f"tests/{suite}-preview.cjs"),
                                                    f"http://127.0.0.1:{server.server_port}/frank-dutch/"))

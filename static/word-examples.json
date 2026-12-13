@@ -48,6 +48,38 @@
         "Chego às oito, ou seja, daqui a uma hora."
       ]
     ],
+    "geld": [
+      [
+        "Ik heb geen geld.",
+        "I don’t have any money.",
+        "geld",
+        "site",
+        "Não tenho dinheiro."
+      ],
+      [
+        "Heb je geld bij je?",
+        "Do you have any money on you?",
+        "geld",
+        "site",
+        "Você está com dinheiro?"
+      ]
+    ],
+    "graan": [
+      [
+        "Het schip zit vol graan.",
+        "The ship is full of grain.",
+        "graan",
+        "site",
+        "O navio está cheio de grãos."
+      ],
+      [
+        "Van graan maak je meel.",
+        "You make flour from grain.",
+        "graan",
+        "site",
+        "É dos grãos que se faz a farinha."
+      ]
+    ],
     "het": [
       [
         "Ik zie ’t huis.",
@@ -165,6 +197,38 @@
         "sta",
         "site",
         "Eu me levanto às sete."
+      ]
+    ],
+    "reus": [
+      [
+        "Daar staat een reus.",
+        "There’s a giant.",
+        "reus",
+        "site",
+        "Tem um gigante ali."
+      ],
+      [
+        "De reus loopt weg.",
+        "The giant walks away.",
+        "reus",
+        "site",
+        "O gigante vai embora."
+      ]
+    ],
+    "schip": [
+      [
+        "Het schip vertrekt uit de haven.",
+        "The ship leaves the harbor.",
+        "schip",
+        "site",
+        "O navio sai do porto."
+      ],
+      [
+        "We zien een schip op zee.",
+        "We see a ship at sea.",
+        "schip",
+        "site",
+        "A gente vê um navio no mar."
       ]
     ],
     "sleutel": [
@@ -403,6 +467,52 @@
         ]
       }
     ],
+    "geld": [
+      {
+        "match": [
+          "money"
+        ],
+        "examples": [
+          [
+            "Ik heb geen geld.",
+            "I don’t have any money.",
+            "geld",
+            "site",
+            "Não tenho dinheiro."
+          ],
+          [
+            "Heb je geld bij je?",
+            "Do you have any money on you?",
+            "geld",
+            "site",
+            "Você está com dinheiro?"
+          ]
+        ]
+      }
+    ],
+    "graan": [
+      {
+        "match": [
+          "grain"
+        ],
+        "examples": [
+          [
+            "Het schip zit vol graan.",
+            "The ship is full of grain.",
+            "graan",
+            "site",
+            "O navio está cheio de grãos."
+          ],
+          [
+            "Van graan maak je meel.",
+            "You make flour from grain.",
+            "graan",
+            "site",
+            "É dos grãos que se faz a farinha."
+          ]
+        ]
+      }
+    ],
     "het": [
       {
         "match": [
@@ -567,6 +677,52 @@
             "sta",
             "site",
             "Eu me levanto às sete."
+          ]
+        ]
+      }
+    ],
+    "reus": [
+      {
+        "match": [
+          "giant"
+        ],
+        "examples": [
+          [
+            "Daar staat een reus.",
+            "There’s a giant.",
+            "reus",
+            "site",
+            "Tem um gigante ali."
+          ],
+          [
+            "De reus loopt weg.",
+            "The giant walks away.",
+            "reus",
+            "site",
+            "O gigante vai embora."
+          ]
+        ]
+      }
+    ],
+    "schip": [
+      {
+        "match": [
+          "ship"
+        ],
+        "examples": [
+          [
+            "Het schip vertrekt uit de haven.",
+            "The ship leaves the harbor.",
+            "schip",
+            "site",
+            "O navio sai do porto."
+          ],
+          [
+            "We zien een schip op zee.",
+            "We see a ship at sea.",
+            "schip",
+            "site",
+            "A gente vê um navio no mar."
           ]
         ]
       }

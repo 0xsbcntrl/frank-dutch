@@ -20,7 +20,7 @@
   {{- $revision := "" -}}
   {{- if $dutch -}}
     {{- if not .Page.Params.passage_fixture -}}
-      {{- $revision = hugo.Data.passage_audio.revision | default "" -}}
+      {{- $revision = .Page.Params.passage_revision | default hugo.Data.passage_audio.revision | default "" -}}
       {{- if not (findRE `^[a-z0-9][a-z0-9-]*$` $revision) -}}
         {{- errorf "Invalid Dutch passage audio revision at %s" .Position -}}
       {{- end -}}
